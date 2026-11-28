@@ -261,6 +261,34 @@ const COURSE_CONFIG = {
         {
           name: "範本3",
           url: "https://www.desmos.com/calculator/jsesxbjozc"
+        },
+        {
+          name: "範本4", // 周杰倫《晴天》
+          url: "https://www.desmos.com/calculator/0qhrawbizs"
+        },
+        {
+          name: "範本5", // 周杰倫《夜曲》
+          url: "https://www.desmos.com/calculator/7orjcpf2lb"
+        },
+        {
+          name: "範本6", // 陳奕迅《富士山下》
+          url: "https://www.desmos.com/calculator/zmnmer6isw"
+        },
+        {
+          name: "範本7", // 灌籃高手《好想大聲說喜歡你》
+          url: "https://www.desmos.com/calculator/yqslxylj5o"
+        },
+        {
+          name: "範本8", // 胡夏《那些年》
+          url: "https://www.desmos.com/calculator/f4i6zl5u7c"
+        },
+        {
+          name: "範本9", // TFBOYS《青春修煉手冊》
+          url: "https://www.desmos.com/calculator/jymzy8dv3t"
+        },
+        {
+          name: "範本10", // 東方 Project《Bad Apple!!》
+          url: "https://www.desmos.com/calculator/nnqpwy8tne"
         }
       ]
     }
