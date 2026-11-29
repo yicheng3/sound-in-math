@@ -289,6 +289,10 @@ const COURSE_CONFIG = {
         {
           name: "範本10", // 東方 Project《Bad Apple!!》
           url: "https://www.desmos.com/calculator/nnqpwy8tne"
+        },
+        {
+          name: "範本11", // 2012 高中畢業歌《風箏》
+          url: "https://www.desmos.com/calculator/bstrkfaa9n"
         }
       ]
     }
