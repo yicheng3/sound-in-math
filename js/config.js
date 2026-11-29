@@ -297,6 +297,10 @@ const COURSE_CONFIG = {
         {
           name: "範本12", // HoneyWorks《可愛くてごめん》
           url: "https://www.desmos.com/calculator/sfgdiv862v"
+        },
+        {
+          name: "範本13", // 芒果醬 Mango Jump《我喜歡你》
+          url: "https://www.desmos.com/calculator/m1noc93lh5"
         }
       ]
     }
