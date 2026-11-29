@@ -264,11 +264,11 @@ const COURSE_CONFIG = {
         },
         {
           name: "範本4", // 周杰倫《晴天》
-          url: "https://www.desmos.com/calculator/0qhrawbizs"
+          url: "https://www.desmos.com/calculator/to5wiloqm1"
         },
         {
           name: "範本5", // 周杰倫《夜曲》
-          url: "https://www.desmos.com/calculator/7orjcpf2lb"
+          url: "https://www.desmos.com/calculator/epdotz9bwv"
         },
         {
           name: "範本6", // 陳奕迅《富士山下》
