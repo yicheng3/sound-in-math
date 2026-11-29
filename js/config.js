@@ -251,15 +251,15 @@ const COURSE_CONFIG = {
       category: "音樂作品成果展示",
       items: [
         {
-          name: "範本1（春日影(90小節)）",
+          name: "範本1（春日影）",
           url: "https://www.desmos.com/calculator/eodq3asol4"
         },
         {
-          name: "範本2（rickroll）",
+          name: "範本2（誰會被騙）",
           url: "https://www.desmos.com/calculator/lp4hwddbnf"
         },
         {
-          name: "範本3（魷魚魷魚起來）",
+          name: "範本3（魷魚）",
           url: "https://www.desmos.com/calculator/jsesxbjozc"
         },
         {
