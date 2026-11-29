@@ -293,6 +293,10 @@ const COURSE_CONFIG = {
         {
           name: "範本11", // 2012 高中畢業歌《風箏》
           url: "https://www.desmos.com/calculator/bstrkfaa9n"
+        },
+        {
+          name: "範本12", // HoneyWorks《可愛くてごめん》
+          url: "https://www.desmos.com/calculator/sfgdiv862v"
         }
       ]
     }
