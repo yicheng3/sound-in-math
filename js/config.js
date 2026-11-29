@@ -284,7 +284,7 @@ const COURSE_CONFIG = {
         },
         {
           name: "範本9（左手右手）", // TFBOYS《青春修煉手冊》
-          url: "https://www.desmos.com/calculator/qvxypswydy"
+          url: "https://www.desmos.com/calculator/uic8zjpqnx"
         },
         {
           name: "範本10（壞蘋果）", // 東方 Project《Bad Apple!!》
@@ -482,7 +482,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
   <a href="https://www.desmos.com/calculator/jsesxbjozc" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本3（魷魚） ↗</a>
   <a href="https://www.desmos.com/calculator/to5wiloqm1" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本4（MiSolSolSiDoSiLaSol） ↗</a>
   <a href="https://www.desmos.com/calculator/f4i6zl5u7c" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本8（大笨蛋） ↗</a>
-  <a href="https://www.desmos.com/calculator/qvxypswydy" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本9（左手右手） ↗</a>
+  <a href="https://www.desmos.com/calculator/uic8zjpqnx" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本9（左手右手） ↗</a>
   <a href="https://www.desmos.com/calculator/m1noc93lh5" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本13（我喜歡你） ↗</a>
 </div>`,
             options: [
