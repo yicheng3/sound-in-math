@@ -461,7 +461,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
         "1. 同時播放雙音：開啟右上角 Desmos 範本，點亮第一行 $\\operatorname{tone}([440, 880], 1)$，聽聽看兩個音疊在一起的和聲。",
         "2. 整個列表同時發聲：點亮 $\\operatorname{tone}(L)$，聽聽看列表 $L = [440, 880, 220, 110, 1760]$ 五個音全部同時響起的效果。",
         "3. 讓時間當唱針依序播放：關閉 $\\operatorname{tone}(L)$，改點亮 $\\operatorname{tone}(L[t])$ 並按下時間滑桿 $t$ 的播放鍵，觀察 $L[t]$ 依序播出單音。",
-        "4. 課堂猜歌：聽「範本總覽」底部的範本 1、2、3（或由老師播放），猜猜看是哪 3 首歌，並在下方學習單記錄你猜中幾首。"
+        "4. 課堂猜歌：聽下方或「範本總覽」底部的 6 首指定作品——**範本2（誰會被騙）**、**範本3（魷魚）**、**範本4（MiSolSolSiDoSiLaSol）**、**範本8（大笨蛋）**、**範本9（左手右手）**、**範本13（我喜歡你）**（或由老師播放），猜猜看是哪 6 首歌，並在下方學習單記錄你猜中幾首。"
       ],
       formula: `// 1. 同時播放多個音符 (和弦)\n\\operatorname{tone}([440, 880], 1)\n\n// 2. 定義列表 L (直接寫 tone(L) 會同時發出全部聲音)\nL = [440, 880, 220, 110, 1760]\n\\operatorname{tone}(L)\n\n// 3. 列表旋律依序播放 (L[t] 代表只輸出列表中第 t 個音符)\nt = 1\n\\operatorname{tone}(L[t])`,
       tips: `
@@ -475,14 +475,32 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             id: "q1_songs",
             title: "你猜中幾首歌？",
             type: "radio",
-            prompt: "聽課堂播放的 3 首旋律（範本 1、範本 2、範本 3），請記錄你猜中了幾首：",
+            prompt: `聽課堂播放的 6 首旋律，請記錄你猜中了幾首：
+
+<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">
+  <a href="https://www.desmos.com/calculator/lp4hwddbnf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本2（誰會被騙） ↗</a>
+  <a href="https://www.desmos.com/calculator/jsesxbjozc" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本3（魷魚） ↗</a>
+  <a href="https://www.desmos.com/calculator/to5wiloqm1" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本4（MiSolSolSiDoSiLaSol） ↗</a>
+  <a href="https://www.desmos.com/calculator/f4i6zl5u7c" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本8（大笨蛋） ↗</a>
+  <a href="https://www.desmos.com/calculator/qvxypswydy" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本9（左手右手） ↗</a>
+  <a href="https://www.desmos.com/calculator/m1noc93lh5" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本13（我喜歡你） ↗</a>
+</div>`,
             options: [
-              "一首都沒有ＱＡＱ",
-              "就猜到一首",
-              "差一點點，只猜到兩首",
-              "我超強，3首都猜中"
+              "一首都沒有ＱＡＱ（0 首）",
+              "小試身手，猜中 1～2 首",
+              "不錯喔！猜中 3～4 首",
+              "差一點點滿分，猜中 5 首",
+              "我超強，6 首全部猜中！"
             ],
-            solution: "3 首旋律分別是：範本 1《春日影》、範本 2《Rickroll》與範本 3《Lemon》。\n在 Desmos 裡，只要把頻率存成列表 $L$，配上時間滑桿 $t$ 與 `tone(L[t])`，電腦就能依序讀取頻率，自動播出一整首歌。",
+            solution: `6 首旋律分別是：
+- **範本2（誰會被騙）**：《Rickroll》（Never Gonna Give You Up）
+- **範本3（魷魚）**：米津玄師《Lemon》
+- **範本4（MiSolSolSiDoSiLaSol）**：周杰倫《晴天》
+- **範本8（大笨蛋）**：胡夏《那些年》
+- **範本9（左手右手）**：TFBOYS《青春修煉手冊》
+- **範本13（我喜歡你）**：芒果醬 Mango Jump《我喜歡你》
+
+在 Desmos 裡，只要把頻率存成列表 $L$，配上時間滑桿 $t$ 與 \`tone(L[t])\`，電腦就能依序讀取頻率，自動播出一整首歌。`,
             formatAnswer: (ans) => `課堂猜歌成果：【${ans}】。\n解析：在 Desmos 中透過列表 L 與時間變數 t，電腦能依序讀出頻率發聲，自動演奏旋律。`
           }
         ]
