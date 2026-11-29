@@ -284,11 +284,11 @@ const COURSE_CONFIG = {
         },
         {
           name: "範本9", // TFBOYS《青春修煉手冊》
-          url: "https://www.desmos.com/calculator/jymzy8dv3t"
+          url: "https://www.desmos.com/calculator/qvxypswydy"
         },
         {
           name: "範本10", // 東方 Project《Bad Apple!!》
-          url: "https://www.desmos.com/calculator/nnqpwy8tne"
+          url: "https://www.desmos.com/calculator/t0epzawmtr"
         },
         {
           name: "範本11", // 2012 高中畢業歌《風箏》
