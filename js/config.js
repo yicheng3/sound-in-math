@@ -301,6 +301,10 @@ const COURSE_CONFIG = {
         {
           name: "範本13（我喜歡你）", // 芒果醬 Mango Jump《我喜歡你》
           url: "https://www.desmos.com/calculator/m1noc93lh5"
+        },
+        {
+          name: "範本14（不在乎）", // icyball 冰球樂團《不在乎》
+          url: "https://www.desmos.com/calculator/0flsynpa2r"
         }
       ]
     }
