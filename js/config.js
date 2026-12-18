@@ -419,11 +419,9 @@ $$\\operatorname{tone}(\\text{頻率}, \\text{音量})$$
 2. 算式左側圓圈內的「音符小圖示」有沒有點亮（反灰代表靜音）？
       `,
       tasks: [
-        "1. 開啟並登入 Desmos：點右上角「Desmos ↗」另開分頁，登入個人 Google 帳號並將圖形命名為「01_聲音實驗」存檔。",
-        "2. 第一個聲音：在第一行輸入 $\\operatorname{tone}(440)$ 聽聽看標準 A 音（可改 $\\operatorname{tone}(440, 0.5)$ 調整音量）。",
-        "3. 建立滑桿：輸入 $\\operatorname{tone}(a, b)$ 並建立滑桿，設定 $a$ 範圍 $50 \\sim 2000$、$b$ 範圍 $0 \\sim 1$，拉拉看感受音高與音量變化。",
-        "4. 手動定音：將音量 $b$ 固定在 $0.5$，手動拉動頻率 $a$，看看能否剛好停在 $440\\text{Hz}$。",
-        "5. 資料夾整理：點「+」新增資料夾命名為「單音與發聲」，把算式收合進去保持乾淨。"
+        "1. 讓 Desmos 出聲：登入 Desmos（卡住可參考右上角範本），輸入 $\\operatorname{tone}(440)$ 確認耳機有聲音，再改成 $\\operatorname{tone}(a, b)$ 建立滑桿，拉拉看 $a$（頻率）和 $b$（音量）。",
+        "2. 分段測聽力上下限：先把音量 $b$ 調小（例如 $0.1$ 免得刺耳），把 $a$ 的範圍先設 $20 \\sim 100$、再設 $8000 \\sim 20000$，找看看自己跟耳機最低、最高還能聽到幾 Hz，順便跟旁邊同學比一下。",
+        "3. 同樣加 100 Hz，跳起來一樣高嗎？：開兩行輸入 $\\operatorname{tone}(100)$ 和 $\\operatorname{tone}(200)$，輪流點開聽看看音高跳了多少；接著改成 $\\operatorname{tone}(1000)$ 和 $\\operatorname{tone}(1100)$ 再輪流聽一次，感受兩組同樣差 $100\\text{Hz}$ 的音高落差一不一樣。"
       ],
       formula: `// 1. 最簡單發聲 (省略音量，系統以預設音量發聲)\n\\operatorname{tone}(440)\n\n// 2. 雙參數滑桿發聲\na = 440\nb = 0.5\n\\operatorname{tone}(a, b)`,
       tips: `
@@ -462,10 +460,9 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
 - 隨時間滑桿 $t$ 自動往前跑，音符就依序輪流演奏出來。
       `,
       tasks: [
-        "1. 同時播放雙音：開啟右上角 Desmos 範本，點亮第一行 $\\operatorname{tone}([440, 880], 1)$，聽聽看兩個音疊在一起的和聲。",
-        "2. 整個列表同時發聲：點亮 $\\operatorname{tone}(L)$，聽聽看列表 $L = [440, 880, 220, 110, 1760]$ 五個音全部同時響起的效果。",
-        "3. 讓時間當唱針依序播放：關閉 $\\operatorname{tone}(L)$，改點亮 $\\operatorname{tone}(L[t])$ 並按下時間滑桿 $t$ 的播放鍵，觀察 $L[t]$ 依序播出單音。",
-        "4. 課堂猜歌：聽下方或「範本總覽」底部的 6 首指定作品——**範本2（誰會被騙）**、**範本3（魷魚）**、**範本4（MiSolSolSiDoSiLaSol）**、**範本8（大笨蛋）**、**範本9（左手右手）**、**範本13（我喜歡你）**（或由老師播放），猜猜看是哪 6 首歌，並在下方學習單記錄你猜中幾首。"
+        "1. 比較「同時響」跟「依序響」：開啟右上角 Desmos 範本，分別點亮 $\\operatorname{tone}(L)$ 與 $\\operatorname{tone}(L[t])$（按下 $t$ 旁的播放鍵 ▶），聽看看「全部一起響」和「一個一個照順序播」的差別。",
+        "2. 自己改一串列表 $L$：直接修改範本裡的 $L = [440, 880, 220, 110, 1760]$，把數字換掉、多加幾個數字讓它變長，並在中間插一個 $0$ 聽看看會發生什麼事（加長後若後面的音沒播到，自己把滑桿 $t$ 的上限調大，也可試著調快或調慢 $t$ 的播放速度）。",
+        "3. 課堂猜歌並挑 1 首動手改：先看下方 5 首作品的名稱猜歌、再點進去播放確認，完成第 1 題；接著隨便挑 1 首打開，試著關資料夾、調速度或改幾個音，把觀察記在第 2 題。"
       ],
       formula: `// 1. 同時播放多個音符 (和弦)\n\\operatorname{tone}([440, 880], 1)\n\n// 2. 定義列表 L (直接寫 tone(L) 會同時發出全部聲音)\nL = [440, 880, 220, 110, 1760]\n\\operatorname{tone}(L)\n\n// 3. 列表旋律依序播放 (L[t] 代表只輸出列表中第 t 個音符)\nt = 1\n\\operatorname{tone}(L[t])`,
       tips: `
@@ -479,7 +476,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             id: "q1_songs",
             title: "你猜中幾首歌？",
             type: "radio",
-            prompt: `聽課堂播放的 6 首旋律，請記錄你猜中了幾首：
+            prompt: `先看下方 5 首作品的名稱猜猜看是哪幾首歌，再點進去播放確認，記錄你猜中了幾首：
 
 <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">
   <a href="https://www.desmos.com/calculator/lp4hwddbnf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本2（誰會被騙） ↗</a>
@@ -487,25 +484,32 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
   <a href="https://www.desmos.com/calculator/to5wiloqm1" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本4（MiSolSolSiDoSiLaSol） ↗</a>
   <a href="https://www.desmos.com/calculator/f4i6zl5u7c" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本8（大笨蛋） ↗</a>
   <a href="https://www.desmos.com/calculator/uic8zjpqnx" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本9（左手右手） ↗</a>
-  <a href="https://www.desmos.com/calculator/yezjxnmigr" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本13（我喜歡你） ↗</a>
 </div>`,
             options: [
               "一首都沒有ＱＡＱ（0 首）",
               "小試身手，猜中 1～2 首",
-              "不錯喔！猜中 3～4 首",
-              "差一點點滿分，猜中 5 首",
-              "我超強，6 首全部猜中！"
+              "不錯喔！猜中 3 首",
+              "差一點點滿分，猜中 4 首",
+              "我超強，5 首全部猜中！"
             ],
-            solution: `6 首旋律分別是：
+            solution: `5 首旋律分別是：
 - **範本2（誰會被騙）**：《Rickroll》（Never Gonna Give You Up）
 - **範本3（魷魚）**：米津玄師《Lemon》
 - **範本4（MiSolSolSiDoSiLaSol）**：周杰倫《晴天》
 - **範本8（大笨蛋）**：胡夏《那些年》
 - **範本9（左手右手）**：TFBOYS《青春修煉手冊》
-- **範本13（我喜歡你）**：芒果醬 Mango Jump《我喜歡你》
 
 在 Desmos 裡，只要把頻率存成列表 $L$，配上時間滑桿 $t$ 與 \`tone(L[t])\`，電腦就能依序讀取頻率，自動播出一整首歌。`,
             formatAnswer: (ans) => `課堂猜歌成果：【${ans}】。\n解析：在 Desmos 中透過列表 L 與時間變數 t，電腦能依序讀出頻率發聲，自動演奏旋律。`
+          },
+          {
+            id: "q2_modify",
+            title: "動手修改一首作品",
+            type: "textarea",
+            prompt: "從上面的作品裡任選 1 首打開，試著做一兩項小修改（例如關閉某個資料夾只聽單一聲部、把 `t` 的播放速度改成 `0.5x` 或 `2x`，或改動列表裡的幾個音；直接改不會影響原本的範本）：\n1. 你挑了哪一首？改了哪裡，聽起來有什麼變化？\n2. 打開左側算式看過之後，裡面有哪一個效果或寫法是你目前還不知道怎麼做的？",
+            placeholder: "例如：我打開範本 4，把低音伴奏關掉後只剩主旋律；裡面看到 tone(..., q) 的 q 不知道是做什麼的...",
+            solution: "這題沒有標準答案。直接修改範本並不會覆蓋原本的作品，後面幾個單元會陸續介紹裡面的音符公式、斷音寫法與下落視覺是怎麼做出來的。",
+            formatAnswer: (ans) => `作品修改與觀察記錄：\n${ans}`
           }
         ]
       }
