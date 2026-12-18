@@ -11,8 +11,52 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidebarOverlay = document.getElementById('sidebar-overlay');
   const btnCloseSidebar = document.getElementById('btn-close-sidebar');
   const toastMsg = document.getElementById('toast-msg');
+  const btnBackToTop = document.getElementById('btn-back-to-top');
 
   let currentUnitId = "1-1";
+  let toastTimer = null;
+
+  // 實作任務勾選進度本機讀寫
+  function getTaskProgress(unitId) {
+    try {
+      const raw = localStorage.getItem(`sound_math_tasks_${unitId}`);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveTaskProgress(unitId, indices) {
+    try {
+      if (indices.length === 0) {
+        localStorage.removeItem(`sound_math_tasks_${unitId}`);
+      } else {
+        localStorage.setItem(`sound_math_tasks_${unitId}`, JSON.stringify(indices));
+      }
+    } catch (e) { /* ignore storage errors */ }
+  }
+
+  function updateSidebarTaskBadge(unitId) {
+    const badgeEl = document.getElementById(`nav-done-${unitId}`);
+    const unit = COURSE_CONFIG.units[unitId];
+    if (!badgeEl || !unit || !unit.tasks || !unit.tasks.length) return;
+    const total = unit.tasks.length;
+    const doneCount = getTaskProgress(unitId).filter(i => i >= 0 && i < total).length;
+    if (doneCount === total) {
+      badgeEl.textContent = '✓';
+      badgeEl.className = 'unit-done-mark';
+      badgeEl.title = `本單元 ${total} 項操作已完成`;
+    } else if (doneCount > 0) {
+      badgeEl.textContent = `${doneCount}/${total}`;
+      badgeEl.className = 'unit-done-mark partial';
+      badgeEl.title = `已完成 ${doneCount} / ${total} 項操作`;
+    } else {
+      badgeEl.textContent = '';
+      badgeEl.className = 'unit-done-mark';
+      badgeEl.title = '';
+    }
+  }
 
   // 行動版側邊欄抽屜開關邏輯
   function openMobileSidebar() {
@@ -158,6 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="unit-item-row">
             <span class="unit-id">${unit.id}</span>
             <span class="unit-title">${unit.title}</span>
+            <span class="unit-done-mark" id="nav-done-${unitKey}"></span>
           </div>
         `;
 
@@ -175,6 +220,9 @@ document.addEventListener('DOMContentLoaded', () => {
       groupEl.appendChild(listEl);
       sidebarNav.appendChild(groupEl);
     });
+
+    // 初始化所有單元的任務進度標示
+    Object.keys(COURSE_CONFIG.units).forEach(updateSidebarTaskBadge);
   }
 
   // 2. 簡易 Markdown 轉換器（支援段落、條列、區塊引用、加粗、HTML 與 KaTeX 數學區塊保護）
@@ -218,6 +266,14 @@ document.addEventListener('DOMContentLoaded', () => {
     text = text.replace(/\$\$([\s\S]*?)\$\$/g, (match, formula) => {
       const token = `@@DISPLAY_MATH_${displayMathBlocks.length}@@`;
       displayMathBlocks.push(`<div class="math-display">$$${formula.trim()}$$</div>`);
+      return token;
+    });
+
+    // 2.5 抽取並保護 inline math: $...$（避免公式中的 * 或反引號被 Markdown 語法干擾）
+    const inlineMathBlocks = [];
+    text = text.replace(/\$([^$\n]+?)\$/g, (match) => {
+      const token = `@@INLINEMATH${inlineMathBlocks.length}@@`;
+      inlineMathBlocks.push(match);
       return token;
     });
 
@@ -330,7 +386,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let outputHtml = result.join('\n');
 
-    // 6. 還原 display math 區塊（重要：使用函數回傳避免 $$ 被 String.replace 吃掉）
+    // 6. 還原 inline math 與 display math 區塊（使用函數回傳避免 $$ 被 String.replace 吃掉）
+    inlineMathBlocks.forEach((mathStr, idx) => {
+      outputHtml = outputHtml.replace(`@@INLINEMATH${idx}@@`, () => mathStr);
+    });
+
     displayMathBlocks.forEach((block, idx) => {
       outputHtml = outputHtml.replace(`@@DISPLAY_MATH_${idx}@@`, () => block);
     });
@@ -627,7 +687,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             lines.push(`【問題 ${idx + 1}：${q.title || '課堂任務'}】`);
             lines.push(`題目說明：`);
-            const cleanPrompt = q.prompt.replace(/\*\*/g, '').replace(/\\/g, '');
+            const cleanPrompt = String(q.prompt || '')
+              .replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, (_, label) => `・${label.replace(/\s*↗\s*/g, '').trim()}`)
+              .replace(/<\/?(?:div|span|p|br|ul|ol|li|strong|em|code)\b[^>]*>/gi, '')
+              .replace(/\*\*/g, '')
+              .replace(/\\/g, '')
+              .split('\n')
+              .map(l => l.trim())
+              .filter((l, i, arr) => l !== '' || (i > 0 && arr[i - 1] !== ''))
+              .join('\n')
+              .trim();
             lines.push(cleanPrompt);
             lines.push(``);
             lines.push(`【作答內容】：`);
@@ -756,9 +825,9 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     } else {
       desmosButtonsHtml = `
-        <span class="btn-desmos-pending" title="範本製作中">
-          ${unit.id} 範本製作中
-        </span>
+        <a href="${COURSE_CONFIG.defaultDesmosUrl || 'https://www.desmos.com/calculator'}" target="_blank" rel="noopener noreferrer" class="btn-banner-desmos" title="開啟空白 Desmos 計算機跟著講義實作">
+          開啟空白 Desmos 實作 ↗
+        </a>
       `;
     }
 
@@ -814,14 +883,17 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- 課堂實作 -->
       ${unit.tasks && unit.tasks.length ? `
         <section class="teaching-card">
-          <div class="card-header">
+          <div class="card-header task-card-header">
             <h2 class="card-title">課堂動手操作</h2>
+            <div class="task-progress-meta">
+              <span class="task-progress-badge" id="task-progress-${unit.id}">0 / ${unit.tasks.length} 已完成</span>
+            </div>
           </div>
           <div class="card-body">
             <ul class="task-checklist">
               ${unit.tasks.map((task, idx) => `
                 <li class="task-checklist-item">
-                  <input type="checkbox" id="task-${unit.id}-${idx}" class="task-checkbox">
+                  <input type="checkbox" id="task-${unit.id}-${idx}" class="task-checkbox" data-task-idx="${idx}">
                   <label for="task-${unit.id}-${idx}" class="task-text">${parseInlineMarkdown(task)}</label>
                 </li>
               `).join('')}
@@ -871,16 +943,41 @@ document.addEventListener('DOMContentLoaded', () => {
     // 觸發 KaTeX 渲染數學公式（支援非同步重試機制）
     triggerMathRender(mainContent);
 
-    // 綁定實作任務勾選效果
+    // 綁定實作任務勾選效果與本機進度存檔
     const checkboxes = mainContent.querySelectorAll('.task-checkbox');
+    const taskProgressBadge = document.getElementById(`task-progress-${unit.id}`);
+    const savedTasks = new Set(getTaskProgress(unitId));
+
+    function refreshTaskProgressUI() {
+      const checkedIndices = [];
+      checkboxes.forEach(cb => {
+        const idx = Number(cb.dataset.taskIdx);
+        const label = cb.parentElement.querySelector('.task-text');
+        if (label) label.classList.toggle('done', cb.checked);
+        if (cb.checked && !Number.isNaN(idx)) checkedIndices.push(idx);
+      });
+      if (taskProgressBadge) {
+        const total = checkboxes.length;
+        taskProgressBadge.textContent = checkedIndices.length === total && total > 0
+          ? `✓ 全部完成（${total}/${total}）`
+          : `${checkedIndices.length} / ${total} 已完成`;
+        taskProgressBadge.classList.toggle('all-done', checkedIndices.length === total && total > 0);
+      }
+      return checkedIndices;
+    }
+
     checkboxes.forEach(cb => {
-      cb.addEventListener('change', (e) => {
-        const label = e.target.parentElement.querySelector('.task-text');
-        if (label) {
-          label.classList.toggle('done', e.target.checked);
-        }
+      const idx = Number(cb.dataset.taskIdx);
+      if (savedTasks.has(idx)) cb.checked = true;
+      cb.addEventListener('change', () => {
+        const checkedIndices = refreshTaskProgressUI();
+        saveTaskProgress(unitId, checkedIndices);
+        updateSidebarTaskBadge(unitId);
       });
     });
+    if (checkboxes.length > 0) {
+      refreshTaskProgressUI();
+    }
 
     // 初始化隨堂線上互動學習單
     initWorksheet(unit);
@@ -1046,61 +1143,21 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 3.8 渲染全課程 Desmos 範本總覽頁面
+  // 3.8 渲染全課程 Desmos 範本總覽頁面（支援分類篩選與關鍵字搜尋）
   function renderTemplates() {
     document.title = 'Desmos 範本總覽 | 音符中的數學';
 
     const groups = COURSE_CONFIG.desmosTemplates || [];
     const totalCount = groups.reduce((acc, g) => acc + (g.items ? g.items.length : 0), 0);
 
-    const groupsHtml = groups.map(group => {
-      const rowsHtml = (group.items || []).map((item, idx) => `
-        <div class="template-item-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--border-color); background: var(--bg-card);">
-          <div style="flex: 1 1 320px; min-width: 240px;">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 0.3rem;">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="font-size: 1.12rem; font-weight: 700; color: var(--accent-sage); text-decoration: none;">
-                ${idx + 1}. ${escapeHtml(item.name)} ↗
-              </a>
-              ${item.unitKey ? `
-                <a href="#${item.unitKey}" style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 999px; padding: 0.12rem 0.6rem; text-decoration: none;" title="前往對應講義單元">
-                  對應單元：${escapeHtml(item.unitLabel || item.unitKey)}
-                </a>
-              ` : `
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--accent-amber); background: rgba(192, 105, 51, 0.12); border: 1px solid var(--accent-amber); border-radius: 999px; padding: 0.12rem 0.6rem;">
-                  成果展示
-                </span>
-              `}
-            </div>
-            ${item.desc ? `
-              <div style="font-size: 0.96rem; color: var(--text-muted); line-height: 1.5;">
-                ${escapeHtml(item.desc)}
-              </div>
-            ` : ''}
-            <div style="margin-top: 0.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem;">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-indigo); text-decoration: underline;">
-                ${escapeHtml(item.url)}
-              </a>
-            </div>
-          </div>
-          <div style="flex-shrink: 0;">
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-banner-desmos">
-              ${item.unitKey ? '開啟 Desmos 範本 ↗' : '開啟展示作品 ↗'}
-            </a>
-          </div>
-        </div>
-      `).join('');
-
-      return `
-        <section class="teaching-card" style="padding: 0; overflow: hidden;">
-          <div class="card-header" style="padding: 1rem 1.25rem; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
-            <h2 class="card-title" style="margin: 0; font-size: 1.15rem;">${escapeHtml(group.category)}</h2>
-          </div>
-          <div class="card-body" style="padding: 0;">
-            ${rowsHtml}
-          </div>
-        </section>
-      `;
-    }).join('');
+    const catButtonsHtml = [
+      `<button type="button" class="tpl-cat-btn active" data-cat-idx="all">全部（${totalCount}）</button>`,
+      ...groups.map((g, gIdx) => `
+        <button type="button" class="tpl-cat-btn" data-cat-idx="${gIdx}">
+          ${escapeHtml(g.category)}（${(g.items || []).length}）
+        </button>
+      `)
+    ].join('');
 
     mainContent.innerHTML = `
       <section class="unit-banner">
@@ -1116,7 +1173,20 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </section>
 
-      ${groupsHtml}
+      <section class="tpl-filter-bar" aria-label="範本搜尋與分類篩選">
+        <div class="tpl-search-row">
+          <div class="tpl-search-wrap">
+            <input type="search" id="tpl-search-input" class="tpl-search-input" placeholder="搜尋歌名、單元編號、關鍵字或連結（例：小星星、春日影、4-1、傅立葉）...">
+            <button type="button" id="tpl-search-clear" class="tpl-search-clear" title="清除搜尋" aria-label="清除搜尋">✕</button>
+          </div>
+          <span class="tpl-filter-count" id="tpl-filter-count">顯示 ${totalCount} / ${totalCount} 項</span>
+        </div>
+        <div class="tpl-cat-tabs" id="tpl-cat-tabs">
+          ${catButtonsHtml}
+        </div>
+      </section>
+
+      <div id="tpl-groups-container"></div>
 
       <nav class="unit-nav-footer">
         <a class="btn-nav-unit" href="#home">
@@ -1130,6 +1200,127 @@ document.addEventListener('DOMContentLoaded', () => {
       </nav>
     `;
 
+    const container = document.getElementById('tpl-groups-container');
+    const searchInput = document.getElementById('tpl-search-input');
+    const searchClear = document.getElementById('tpl-search-clear');
+    const filterCount = document.getElementById('tpl-filter-count');
+    const catTabs = document.getElementById('tpl-cat-tabs');
+
+    let selectedCat = 'all';
+    let keyword = '';
+
+    function renderFilteredGroups() {
+      const q = keyword.trim().toLowerCase();
+      let shownCount = 0;
+
+      const htmlParts = [];
+      groups.forEach((group, gIdx) => {
+        if (selectedCat !== 'all' && String(gIdx) !== selectedCat) return;
+
+        const matchedItems = (group.items || []).filter(item => {
+          if (!q) return true;
+          const haystack = [
+            group.category,
+            item.name,
+            item.desc,
+            item.unitKey,
+            item.unitLabel,
+            item.url
+          ].filter(Boolean).join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (matchedItems.length === 0) return;
+        shownCount += matchedItems.length;
+
+        const rowsHtml = matchedItems.map((item, idx) => `
+          <div class="template-item-row">
+            <div class="template-item-info">
+              <div class="template-item-head">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="template-item-title">
+                  ${idx + 1}. ${escapeHtml(item.name)} ↗
+                </a>
+                ${item.unitKey ? `
+                  <a href="#${item.unitKey}" class="template-unit-badge" title="前往對應講義單元">
+                    對應單元：${escapeHtml(item.unitLabel || item.unitKey)}
+                  </a>
+                ` : `
+                  <span class="template-showcase-badge">成果展示</span>
+                `}
+              </div>
+              ${item.desc ? `<div class="template-item-desc">${escapeHtml(item.desc)}</div>` : ''}
+              <div class="template-item-url">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a>
+              </div>
+            </div>
+            <div class="template-item-action">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-banner-desmos">
+                ${item.unitKey ? '開啟 Desmos 範本 ↗' : '開啟展示作品 ↗'}
+              </a>
+            </div>
+          </div>
+        `).join('');
+
+        htmlParts.push(`
+          <section class="teaching-card template-card">
+            <div class="card-header template-card-header">
+              <h2 class="card-title">${escapeHtml(group.category)}</h2>
+              <span class="template-cat-count">${matchedItems.length} 項</span>
+            </div>
+            <div class="card-body template-card-body">
+              ${rowsHtml}
+            </div>
+          </section>
+        `);
+      });
+
+      if (htmlParts.length === 0) {
+        container.innerHTML = `
+          <section class="teaching-card">
+            <div class="tpl-empty-state">找不到符合「${escapeHtml(keyword.trim())}」的範本或作品，試著換個關鍵字或切換回「全部」分類。</div>
+          </section>
+        `;
+      } else {
+        container.innerHTML = htmlParts.join('');
+      }
+
+      if (filterCount) {
+        filterCount.textContent = `顯示 ${shownCount} / ${totalCount} 項`;
+      }
+      if (searchClear) {
+        searchClear.classList.toggle('visible', keyword.length > 0);
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        keyword = e.target.value;
+        renderFilteredGroups();
+      });
+    }
+
+    if (searchClear) {
+      searchClear.addEventListener('click', () => {
+        keyword = '';
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+        }
+        renderFilteredGroups();
+      });
+    }
+
+    if (catTabs) {
+      catTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tpl-cat-btn');
+        if (!btn) return;
+        selectedCat = btn.dataset.catIdx || 'all';
+        catTabs.querySelectorAll('.tpl-cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderFilteredGroups();
+      });
+    }
+
+    renderFilteredGroups();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1140,7 +1331,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.title = `${guide.title} | 音符中的數學`;
 
     const sectionsHtml = (guide.sections || []).map(sec => `
-      <section class="content-card">
+      <section class="teaching-card">
         <div class="card-header">
           <h2 class="card-title">${escapeHtml(sec.title)}</h2>
         </div>
@@ -1151,7 +1342,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `).join('');
 
     const formulaHtml = guide.formula ? `
-      <section class="content-card">
+      <section class="teaching-card">
         <div class="card-header">
           <h2 class="card-title">常用語法對照</h2>
         </div>
@@ -1163,8 +1354,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mainContent.innerHTML = `
       <section class="unit-banner">
-        <div class="banner-top-row">
-          <div class="banner-module">課堂操作參考</div>
+        <div class="banner-top-meta">
+          <span class="banner-module-tag">課堂操作參考</span>
           <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer" class="btn-banner-desmos">
             開啟空白 Desmos ↗
           </a>
@@ -1175,7 +1366,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </section>
 
-      <section class="content-card">
+      <section class="teaching-card">
         <div class="card-body">
           ${parseMarkdown(guide.intro)}
         </div>
@@ -1196,16 +1387,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </nav>
     `;
 
-    // 觸發 KaTeX 數學式排版
-    if (window.renderMathInElement) {
-      window.renderMathInElement(mainContent, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ],
-        throwOnError: false
-      });
-    }
+    // 觸發 KaTeX 數學式排版（含非同步重試機制）
+    triggerMathRender(mainContent);
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1305,8 +1488,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!toastMsg) return;
     toastMsg.textContent = msg;
     toastMsg.classList.add('show');
-    setTimeout(() => {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
       toastMsg.classList.remove('show');
+      toastTimer = null;
     }, 3000);
   }
 
@@ -1335,6 +1520,23 @@ document.addEventListener('DOMContentLoaded', () => {
       closeMobileSidebar();
     }
   });
+
+  // Esc 鍵關閉行動版側邊欄
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar && sidebar.classList.contains('mobile-open')) {
+      closeMobileSidebar();
+    }
+  });
+
+  // 回到頂端按鈕顯示與滾動
+  if (btnBackToTop) {
+    window.addEventListener('scroll', () => {
+      btnBackToTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    btnBackToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
   // 8. 監聽 Hash 改變（支援上一頁/下一頁、課程首頁、範本總覽、常用技巧與直達連結）
   window.addEventListener('hashchange', () => {

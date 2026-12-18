@@ -252,7 +252,7 @@ const COURSE_CONFIG = {
       items: [
         {
           name: "範本1（春日影）",
-          url: "https://www.desmos.com/calculator/eodq3asol4"
+          url: "https://www.desmos.com/calculator/oawsmfzdyj"
         },
         {
           name: "範本2（誰會被騙）",
@@ -300,11 +300,11 @@ const COURSE_CONFIG = {
         },
         {
           name: "範本13（我喜歡你）", // 芒果醬 Mango Jump《我喜歡你》
-          url: "https://www.desmos.com/calculator/m1noc93lh5"
+          url: "https://www.desmos.com/calculator/yezjxnmigr"
         },
         {
           name: "範本14（不在乎）", // icyball 冰球樂團《不在乎》
-          url: "https://www.desmos.com/calculator/0flsynpa2r"
+          url: "https://www.desmos.com/calculator/5p85x2xqsf"
         }
       ]
     }
@@ -487,7 +487,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
   <a href="https://www.desmos.com/calculator/to5wiloqm1" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本4（MiSolSolSiDoSiLaSol） ↗</a>
   <a href="https://www.desmos.com/calculator/f4i6zl5u7c" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本8（大笨蛋） ↗</a>
   <a href="https://www.desmos.com/calculator/uic8zjpqnx" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本9（左手右手） ↗</a>
-  <a href="https://www.desmos.com/calculator/m1noc93lh5" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本13（我喜歡你） ↗</a>
+  <a href="https://www.desmos.com/calculator/yezjxnmigr" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本13（我喜歡你） ↗</a>
 </div>`,
             options: [
               "一首都沒有ＱＡＱ（0 首）",
@@ -881,14 +881,13 @@ $$
 $$
 \\dfrac{3^{12}}{2^{19}} = \\dfrac{531441}{524288} \\approx \\mathbf{1.0136}
 $$
-因為 $3^{12} \\approx 2^{19}$（$531441 \\approx 524288$），這個數值跟起點 1 只差了**約 1.3%**。
-單獨聽一個音時，人耳很難分辨這麼小的差距，因此古人便在算滿 12 個音時停下來，定出「十二律」。
+因為 $3^{12} \\approx 2^{19}$（$531441 \\approx 524288$），算到第 12 次時已經很接近起點 1（只多出約 1.36%，要算到第 53 次才會更接近），所以古人便在滿 12 個音時停下來，定出「十二律」。
 
-但這在數學上也留下了一個問題：
+但這在數學上留下了一個問題：
 $$
 3^{12} \\neq 2^{19} \\quad (\\mathbf{\\text{奇數} \\neq \\text{偶數}})
 $$
-3 的次方永遠是奇數，2 的次方永遠是偶數，兩邊在數學上不可能相等。五度相生無法剛好回到起點，這多出來約 1.3% 的誤差，就稱為**「畢達哥拉斯音差」**。
+3 的次方永遠是奇數，2 的次方永遠是偶數，兩邊不可能相等。加上前面 2-1 測過，人耳連不到 1% 的音差都分得出來，這多出來的約 1.36% 在比對、合奏或換調時就會聽出走音，稱為**「畢達哥拉斯音差」**。
       `,
       mathModel: `
 **一、 用相同的規則繼續算下去（生律順序）**：
@@ -898,7 +897,7 @@ $$
 1, \\quad \\dfrac{3}{2}, \\quad \\dfrac{9}{8}, \\quad \\dfrac{27}{16}, \\quad \\dfrac{81}{64}, \\quad \\dfrac{243}{128}, \\quad \\dfrac{729}{512}, \\quad \\dfrac{2187}{2048}, \\quad \\dfrac{6561}{4096}, \\quad \\dfrac{19683}{16384}, \\quad \\dfrac{59049}{32768}, \\quad \\dfrac{177147}{131072}, \\quad \\mathbf{\\dfrac{531441}{524288}}
 $$
 
-*(算到第 12 次相生時為 $\\dfrac{531441}{524288} \\approx 1.0136$，非常靠近起點 1，但存在約 1.3% 的畢氏音差)*
+*(算到第 12 次相生時為 $\\dfrac{531441}{524288} \\approx 1.0136$，非常靠近起點 1，但存在約 1.36% 的畢氏音差)*
 
 ---
 
@@ -961,7 +960,7 @@ $$
       ],
       formula: `// 1. 畢達哥拉斯十二律相生音階清單 (範本第一資料夾)\n\\operatorname{tone}(261.63 \\cdot 1)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{2187}{2048}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{9}{8}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{19683}{16384}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{81}{64}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{177147}{131072}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{729}{512}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{3}{2}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{6561}{4096}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{27}{16}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{59049}{32768}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{243}{128}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot 2\\right)\n\n// 2. 算式驗算\n\\frac{3^{12}}{2^{19}}`,
       tips: `
-- **12 的由來**：因為 $3^{12} \\approx 2^{19}$（$\\dfrac{531441}{524288} \\approx 1.0136$），相生到第 12 次時非常逼近起點（誤差約 1.3%），因此各文化普遍採用 12 個音建立律制。
+- **12 的由來**：因為 $3^{12} \\approx 2^{19}$（$\\dfrac{531441}{524288} \\approx 1.0136$），相生到第 12 次時非常逼近起點（誤差約 1.36%），因此各文化普遍採用 12 個音建立律制。
 - **轉調限制**：畢氏十二律相鄰半音比例不均勻，換調演奏時會產生走音。
       `
     },
