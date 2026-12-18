@@ -479,11 +479,11 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             prompt: `先看下方 5 首作品的名稱猜猜看是哪幾首歌，再點進去播放確認，記錄你猜中了幾首：
 
 <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">
-  <a href="https://www.desmos.com/calculator/lp4hwddbnf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本2（誰會被騙） ↗</a>
-  <a href="https://www.desmos.com/calculator/jsesxbjozc" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本3（魷魚） ↗</a>
-  <a href="https://www.desmos.com/calculator/to5wiloqm1" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本4（MiSolSolSiDoSiLaSol） ↗</a>
-  <a href="https://www.desmos.com/calculator/f4i6zl5u7c" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本8（大笨蛋） ↗</a>
-  <a href="https://www.desmos.com/calculator/uic8zjpqnx" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">範本9（左手右手） ↗</a>
+  <a href="https://www.desmos.com/calculator/lp4hwddbnf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">誰會被騙 ↗</a>
+  <a href="https://www.desmos.com/calculator/jsesxbjozc" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">魷魚 ↗</a>
+  <a href="https://www.desmos.com/calculator/to5wiloqm1" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">MiSolSolSiDoSiLaSol ↗</a>
+  <a href="https://www.desmos.com/calculator/f4i6zl5u7c" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">大笨蛋 ↗</a>
+  <a href="https://www.desmos.com/calculator/uic8zjpqnx" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">左手右手 ↗</a>
 </div>`,
             options: [
               "一首都沒有ＱＡＱ（0 首）",
@@ -493,11 +493,11 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
               "我超強，5 首全部猜中！"
             ],
             solution: `5 首旋律分別是：
-- **範本2（誰會被騙）**：《Rickroll》（Never Gonna Give You Up）
-- **範本3（魷魚）**：米津玄師《Lemon》
-- **範本4（MiSolSolSiDoSiLaSol）**：周杰倫《晴天》
-- **範本8（大笨蛋）**：胡夏《那些年》
-- **範本9（左手右手）**：TFBOYS《青春修煉手冊》
+- **誰會被騙**：《Rickroll》（Never Gonna Give You Up）
+- **魷魚**：米津玄師《Lemon》
+- **MiSolSolSiDoSiLaSol**：周杰倫《晴天》
+- **大笨蛋**：胡夏《那些年》
+- **左手右手**：TFBOYS《青春修煉手冊》
 
 在 Desmos 裡，只要把頻率存成列表 $L$，配上時間滑桿 $t$ 與 \`tone(L[t])\`，電腦就能依序讀取頻率，自動播出一整首歌。`,
             formatAnswer: (ans) => `課堂猜歌成果：【${ans}】。\n解析：在 Desmos 中透過列表 L 與時間變數 t，電腦能依序讀出頻率發聲，自動演奏旋律。`
@@ -507,7 +507,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             title: "動手修改一首作品",
             type: "textarea",
             prompt: "從上面的作品裡任選 1 首打開，試著做一兩項小修改（例如關閉某個資料夾只聽單一聲部、把 `t` 的播放速度改成 `0.5x` 或 `2x`，或改動列表裡的幾個音；直接改不會影響原本的範本）：\n1. 你挑了哪一首？改了哪裡，聽起來有什麼變化？\n2. 打開左側算式看過之後，裡面有哪一個效果或寫法是你目前還不知道怎麼做的？",
-            placeholder: "例如：我打開範本 4，把低音伴奏關掉後只剩主旋律；裡面看到 tone(..., q) 的 q 不知道是做什麼的...",
+            placeholder: "例如：我打開 MiSolSolSiDoSiLaSol，把低音伴奏關掉後只剩主旋律；裡面看到 tone(..., q) 的 q 不知道是做什麼的...",
             solution: "這題沒有標準答案。直接修改範本並不會覆蓋原本的作品，後面幾個單元會陸續介紹裡面的音符公式、斷音寫法與下落視覺是怎麼做出來的。",
             formatAnswer: (ans) => `作品修改與觀察記錄：\n${ans}`
           }
@@ -698,19 +698,19 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             id: "q2_ratio",
             title: "雙音頻率比實驗",
             type: "textarea",
-            prompt: "請問你自己覺得兩個音頻率比為何的時候聲音最好聽？（答案範例：我覺得1:3.14的時候好聽）\n在 Desmos 第 1 個資料夾【和諧音】中播放 `tone([220, 220a])`，拉動比例滑桿 $a$（從 1 到 4），停在 $a = 2$（$1:2$）、$a = 3$（$1:3$）與 $a = 1.5$（$2:3$）聽聽看，寫下你的聽感觀察：為什麼簡單整數比聽起來特別融合？",
-            placeholder: "請寫下你覺得最好聽的比例，以及整數比與非整數比時聽到的聲音特性...",
-            solution: "當頻率比為簡單整數比（如 1:2、1:3、2:3）時，兩道聲波每隔很短的週期就會同步重合一次，合成波形規律平穩，聽起來融合和諧；若為非整數或複雜比例，波形無法規律重合，聽起來比較刺耳。",
+            prompt: "請問你自己覺得兩個音頻率比為何的時候聲音最好聽？（答案範例：我覺得 1:3.14 的時候好聽）\n在 Desmos 第 1 個資料夾【和諧音】中播放 `tone([220, 220a])`，拉動比例滑桿 $a$（從 1 到 4），除了 $a = 2, 3, 1.5$ 之外，你還有找到哪個聽起來順耳（或特別刺耳）的數值？",
+            placeholder: "請寫下你覺得順耳或刺耳的比例，以及聽起來的感覺...",
+            solution: "這題沒有標準答案。當頻率比為簡單整數比（如 1:2、1:3、2:3，或像 4/3 ≈ 1.33、5/4 = 1.25 等）時，兩道聲波每隔很短的週期就會重合，聽起來較融合；比例越複雜通常越容易覺得刺耳。",
             formatAnswer: (ans) => `雙音頻率比聽感記錄：\n${ans}\n\n（解析：頻率比為簡單整數比時，波形在短時間內規律重合，聲音平穩融合。）`
           },
           {
             id: "q3_jnd",
             title: "人耳聲音分辨極限盲測與拍音",
             type: "textarea",
-            prompt: "你能聽出差異的頻率倍率最小為何？（答案範例：1:1.002）\n同桌合作盲測：一人戴耳機閉眼，夥伴在第 2 個資料夾【人耳聲音分辨程度】隨機個別播放 `tone(442)` 與 `tone(442b)`。\n記錄你們測出「還能分辨高低差異的最小比例 $b$」是多少？另外，當把這兩個差一點點的音「同時播放」時，你聽到了什麼現象？",
-            placeholder: "請記錄測出的最小比例 b，並描述兩音差一點點同時播放時聽到的聲音起伏...",
-            solution: "在 442Hz 附近，一般人耳辨識高低差異的極限約在 2~3Hz（比例約 $b = 1.005$）。當兩音頻率非常接近且同時發聲時，兩波會產生週期性的建設性干涉與破壞性干涉，形成忽大忽小的拍音（Beats）。",
-            formatAnswer: (ans) => `同桌盲測結果與聽感：\n${ans}\n\n（解析：一般人耳辨識高低極限約 2~3Hz。差異極小時，同時播放會產生忽大忽小的拍音現象。）`
+            prompt: "同桌合作盲測：一人戴耳機閉眼，夥伴在第 2 個資料夾【人耳聲音分辨程度】隨機個別播放 `tone(442)` 與 `tone(442b)`。\n1. 你能聽出高低差異的最小比例 $b$ 大約是多少？（答案範例：1:1.002）\n2. 把這兩個差一點點的音「同時播放」時，你聽到了什麼現象？當 $b$ 越靠近 $1$，這個變化的速度會變快還是變慢？",
+            placeholder: "1. 最小比例 b 大約是...\n2. 同時播放時聽到...，b 越靠近 1 會變...",
+            solution: "在 442Hz 附近，一般人耳辨識高低差異約在比例 $b = 1.005$ 左右（戴耳機、環境安靜時，不少人能分得更細）。兩音頻率非常接近且同時發聲時，會產生忽大忽小的拍音（Beats）；$b$ 越靠近 $1$、兩音頻率差越小，忽大忽小的速度會變慢。",
+            formatAnswer: (ans) => `同桌盲測結果與聽感：\n${ans}\n\n（解析：兩音頻率差極小時，同時播放會產生忽大忽小的拍音；比例越靠近 1，起伏速度越慢。）`
           }
         ]
       }
@@ -861,9 +861,9 @@ $$
             id: "q4_pentatonic",
             title: "五聲音階規則推導",
             type: "text",
-            prompt: "五聲音階規則：規則一從 1 開始乘 3/2，規則二大於 2 除以 2。（答案範例：1:2:3:4:5，當然不是這個答案）\n請寫出前 5 個音的推導步驟，並將這 5 個分數由小到大排列（寫成分數比值）：",
-            placeholder: "請依由小到大順序填入比值，格式範例：1 : ... : ... : ... : ...",
-            expected: "1 : 9/8 : 81/64 : 3/2 : 27/16 | 1:9/8:81/64:3/2:27/16",
+            prompt: "五聲音階規則：規則一從 1 開始乘 3/2，規則二大於 2 除以 2。\n請算出前 5 個音的分數比值，並依由小到大的順序填入（用逗號、頓號或冒號隔開皆可）：",
+            placeholder: "請依由小到大順序填入 5 個分數（如 1, ..., ..., ..., ...）",
+            expected: "1:9/8:81/64:3/2:27/16 | 1,9/8,81/64,3/2,27/16 | 1、9/8、81/64、3/2、27/16 | 1<9/8<81/64<3/2<27/16",
             solution: "推導過程：\n1. 第 1 音：$1$\n2. 第 2 音：$1 \\times \\dfrac{3}{2} = \\dfrac{3}{2}$（小於 2，保留）\n3. 第 3 音：$\\dfrac{3}{2} \\times \\dfrac{3}{2} = \\dfrac{9}{4} > 2$，除以 2 折回 $\\longrightarrow \\dfrac{9}{8}$\n4. 第 4 音：$\\dfrac{9}{8} \\times \\dfrac{3}{2} = \\dfrac{27}{16}$（小於 2，保留）\n5. 第 5 音：$\\dfrac{27}{16} \\times \\dfrac{3}{2} = \\dfrac{81}{32} > 2$，除以 2 折回 $\\longrightarrow \\dfrac{81}{64}$\n\n**由小到大排序**：$1 < \\dfrac{9}{8} < \\dfrac{81}{64} < \\dfrac{3}{2} < \\dfrac{27}{16}$（依序對應宮、商、角、徵、羽）。",
             formatAnswer: (ans) => `五度相生推導步驟：\n1. 第 1 音：1\n2. 第 2 音：1 × (3/2) = 3/2（小於 2 保留）\n3. 第 3 音：(3/2) × (3/2) = 9/4 > 2，除以 2 得 9/8\n4. 第 4 音：(9/8) × (3/2) = 27/16（小於 2 保留）\n5. 第 5 音：(27/16) × (3/2) = 81/32 > 2，除以 2 得 81/64\n\n排序結果：\n學生填答：${ans}\n標準比例：1 : 9/8 : 81/64 : 3/2 : 27/16（依序對應宮、商、角、徵、羽）`
           }
@@ -1322,7 +1322,7 @@ $$
             title: "十二平均律函數的意義",
             type: "text",
             prompt: "在課堂發聲函數 $f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}$ 中，這個函數代表什麼意思？自變數 $x$ 每增加 $1$、以及每增加 $12$，音高與頻率分別會如何變化？",
-            placeholder: "例如：x 每增加 1 代表音高升高一個半音...",
+            placeholder: "請說明 f(x) 代表什麼，以及 x 增加 1、增加 12 時的變化...",
             solution: "$f(x)$ 代表距離中央 C 相差 $x$ 個半音的頻率。$x$ 每增加 $1$，代表音高升高「一個半音」（頻率乘以 $2^{\\frac{1}{12}} \\approx 1.05946$）；當 $x$ 增加 $12$ 時，頻率乘以 $2^{\\frac{12}{12}} = 2$，剛好升高一個八度。",
             formatAnswer: (ans) => `十二平均律函數意義：\n• 學生回答：${ans}\n• 解析：x 每增加 1 代表音高升高一個半音（頻率乘以 2^(1/12)）；每增加 12 代表升高一個八度（頻率變為 2 倍）。`
           },
@@ -1331,7 +1331,7 @@ $$
             title: "為什麼十二平均律可以自由轉調",
             type: "textarea",
             prompt: "在鍵盤上，從 $C$ 到 $D$（Do 到 Re）與從 $G$ 到 $A$（Sol 到 La）都相隔 $1$ 個全音（$2$ 個半音）。\n1. 利用課堂發聲函數 $f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}$，分別算出頻率比 $\\frac{D}{C}$ 與 $\\frac{A}{G}$（以 $2$ 的次方表示）。這兩個比值相等嗎？\n2. 進一步思考：在十二平均律中，任意兩個相距 $d$ 個半音的音，它們的頻率比會跟起點位置有關嗎？這如何解決前面畢氏律與純律「換調會走音」的問題？",
-            placeholder: "例如：D/C = 2^(2/12)，A/G = ...；任意兩音相距 d 個半音時...",
+            placeholder: "請寫下 D/C 與 A/G 的比值，以及任意相距 d 個半音時的推論...",
             solution: "**1.** 對照鍵盤，$C = f(0)$、$D = f(2)$、$G = f(7)$、$A = f(9)$，代入發聲函數相除：\n$$\\frac{D}{C} = \\frac{261.63 \\cdot 2^{\\frac{2}{12}}}{261.63 \\cdot 2^{\\frac{0}{12}}} = 2^{\\frac{2}{12}} = 2^{\\frac{1}{6}}, \\qquad \\frac{A}{G} = \\frac{261.63 \\cdot 2^{\\frac{9}{12}}}{261.63 \\cdot 2^{\\frac{7}{12}}} = 2^{\\frac{9 - 7}{12}} = 2^{\\frac{2}{12}} = 2^{\\frac{1}{6}}$$\n兩者完全相等。\n**2.** 設兩個音的位置分別為 $x$ 與 $x + d$，相除得 $\\frac{f(x + d)}{f(x)} = 2^{\\frac{d}{12}}$，基準值與起點 $x$ 都會約掉，頻率比**只跟相差的半音數 $d$ 有關，與起點位置無關**。因此不管把曲子移到哪個調性，所有音程比例都維持不變，不會走音。",
             formatAnswer: (ans) => `十二平均律與自由轉調：\n• 學生回答：${ans}\n• 參考解析：D/C = f(2)/f(0) = 2^(2/12) = 2^(1/6)，A/G = f(9)/f(7) = 2^(2/12) = 2^(1/6)，兩者相等；任意相距 d 個半音的兩音頻率比皆為 2^(d/12)，與起點無關，因此移調不會走音。`
           }
@@ -2087,7 +2087,7 @@ q = \\left\\{t - \\operatorname{floor}(t) < 0.2: 0, \\; 1\\right\\}
             title: "調整斷音比例與改成拍尾靜音",
             type: "textarea",
             prompt: "已知斷音開關為 `q = {t - floor(t) < 0.2 : 0, 1}`：\n1. 如果希望每拍改為「前 $15\\%$ 靜音、後 $85\\%$ 發聲」，算式要怎麼修改？\n2. 如果想改成「前 $80\\%$ 發聲、**最後 $20\\%$（拍尾）靜音**」，分類討論的條件應該怎麼寫？",
-            placeholder: "例如：1. 把 0.2 改成...  2. {t - floor(t) > ... : 0, 1}",
+            placeholder: "請分別寫出兩小題修改後的 q 算式...",
             solution: "**1.** 直接把小數門檻改成 `0.15`：`q = {t - floor(t) < 0.15 : 0, 1}`。\n**2.** 前 $80\\%$ 是 $0 \\sim 0.8$，最後 $20\\%$ 是 $0.8 \\sim 1$，因此可寫成 `q = {t - floor(t) > 0.8 : 0, 1}`（或寫成 `{t - floor(t) < 0.8 : 1, 0}`）。",
             formatAnswer: (ans) => `調整斷音比例與改成拍尾靜音：\n• 學生回答：${ans}\n• 參考解析：前 15% 靜音為 {t - floor(t) < 0.15 : 0, 1}；最後 20% 拍尾靜音為 {t - floor(t) > 0.8 : 0, 1}（或 {t - floor(t) < 0.8 : 1, 0}）。`
           },
@@ -2096,7 +2096,7 @@ q = \\left\\{t - \\operatorname{floor}(t) < 0.2: 0, \\; 1\\right\\}
             title: "反轉鋸齒波：從漸強改為漸弱",
             type: "textarea",
             prompt: "將 `t - floor(t)` 直接放進音量 `tone(440, t - floor(t))` 時，每一拍音量會從 $0$ 均勻上升到 $1$（線性漸強）。\n如果想反過來，讓每一拍開頭**最大聲（音量為 $1$）**、接著均勻**漸弱**到拍尾無聲（音量為 $0$），可以怎麼改寫 `t - floor(t)`？寫出你的算式，並到 Desmos 畫圖與試聽確認。",
-            placeholder: "例如：1 - (t - floor(t)) ...",
+            placeholder: "請寫出讓音量每拍由 1 線性漸弱到 0 的算式...",
             solution: "用 $1$ 減去拍內小數，寫成 $1 - (t - \\operatorname{floor}(t))$（展開為 $\\operatorname{floor}(t) + 1 - t$）。當拍內小數由 $0$ 跑到 $1$ 時，這個算式會由 $1$ 均勻降到 $0$，每拍開頭最大聲、接著線性漸弱。",
             formatAnswer: (ans) => `反轉鋸齒波：\n• 學生回答：${ans}\n• 參考解析：1 - (t - floor(t))（或 floor(t) + 1 - t），每一拍由 1 線性漸弱到 0。`
           }
@@ -2647,7 +2647,7 @@ X_{2}=\\operatorname{mod}\\left(\\operatorname{floor}\\left(t\\right)+12\\cdot K
             title: "改寫成「永無止境往下掉」",
             type: "textarea",
             prompt: "範本中【上升滑音】的橫坐標公式為 `X_1 = mod(t + 12 * K, 72)`，播放時 6 顆點會一直往右移、音高不斷上升。\n如果想改成「永無止境往下掉」，應該怎麼修改 `X_1` 的算式？在 Desmos 改寫並播放確認。",
-            placeholder: "例如：把 t 改成 -t，寫成 mod(-t + 12 * K, 72)...",
+            placeholder: "請寫出修改後的 X_1 算式與試聽確認結果...",
             solution: "將 `t` 改為 `-t`，寫成 `X_1 = mod(-t + 12 * K, 72)`（或 `mod(72 - t + 12 * K, 72)`）。當 `t` 增加時，6 顆點會一起往左移動，最低音在左側歸零後從右側無聲補進來，聽起來就會不斷往下掉。",
             formatAnswer: (ans) => `改寫成無限下降：\n• 學生回答：${ans}\n• 參考解析：mod(-t + 12 * K, 72)（或 mod(72 - t + 12 * K, 72)），使 6 顆點向左循環移動。`
           },
