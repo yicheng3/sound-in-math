@@ -244,63 +244,63 @@ const COURSE_CONFIG = {
       category: "音樂作品成果展示",
       items: [
         {
-          name: "範本1（春日影）",
+          name: "春日影",
           url: "https://www.desmos.com/calculator/eqrjgljtbl"
         },
         {
-          name: "範本2（誰會被騙）",
+          name: "誰會被騙",
           url: "https://www.desmos.com/calculator/49qdr6bckt"
         },
         {
-          name: "範本3（魷魚魷魚起來）",
+          name: "魷魚魷魚起來",
           url: "https://www.desmos.com/calculator/ij2sfiwqwf"
         },
         {
-          name: "範本4（MiSolSolSiDoSiLaSol）", // 周杰倫《晴天》
+          name: "MiSolSolSiDoSiLaSol", // 周杰倫《晴天》
           url: "https://www.desmos.com/calculator/h3gzrsl7fo"
         },
         {
-          name: "範本5（夜曲）", // 周杰倫《夜曲》
+          name: "夜曲", // 周杰倫《夜曲》
           url: "https://www.desmos.com/calculator/kwnwhjzsvu"
         },
         {
-          name: "範本6（富士山下）", // 陳奕迅《富士山下》
+          name: "富士山下", // 陳奕迅《富士山下》
           url: "https://www.desmos.com/calculator/1h3az1wzog"
         },
         {
-          name: "範本7（灌籃高手）", // 灌籃高手《好想大聲說喜歡你》
+          name: "灌籃高手", // 灌籃高手《好想大聲說喜歡你》
           url: "https://www.desmos.com/calculator/73vgbjf65t"
         },
         {
-          name: "範本8（大笨蛋）", // 胡夏《那些年》
+          name: "大笨蛋", // 胡夏《那些年》
           url: "https://www.desmos.com/calculator/z0qr0ymlnc"
         },
         {
-          name: "範本9（左手右手）", // TFBOYS《青春修煉手冊》
+          name: "左手右手", // TFBOYS《青春修煉手冊》
           url: "https://www.desmos.com/calculator/0zfhpkhj13"
         },
         {
-          name: "範本10（壞蘋果）", // 東方 Project《Bad Apple!!》
+          name: "壞蘋果", // 東方 Project《Bad Apple!!》
           url: "https://www.desmos.com/calculator/lujiqahs5p"
         },
         {
-          name: "範本11（風箏）", // 2012 高中畢業歌《風箏》
+          name: "風箏", // 2012 高中畢業歌《風箏》
           url: "https://www.desmos.com/calculator/heknucfuqx"
         },
         {
-          name: "範本12（可愛）", // HoneyWorks《可愛くてごめん》
+          name: "可愛", // HoneyWorks《可愛くてごめん》
           url: "https://www.desmos.com/calculator/wpxm2fvxoz"
         },
         {
-          name: "範本13（我喜歡你）", // 芒果醬 Mango Jump《我喜歡你》
+          name: "我喜歡你", // 芒果醬 Mango Jump《我喜歡你》
           url: "https://www.desmos.com/calculator/zlkyszqykw"
         },
         {
-          name: "範本14（不在乎）", // icyball 冰球樂團《不在乎》
+          name: "不在乎", // icyball 冰球樂團《不在乎》
           url: "https://www.desmos.com/calculator/rdbqjooe7i"
         },
         {
-          name: "範本15（rushE）", // Sheet Music Boss《Rush E》
+          name: "rushE", // Sheet Music Boss《Rush E》
           url: "https://www.desmos.com/calculator/bex0jemzo1"
         }
       ]
