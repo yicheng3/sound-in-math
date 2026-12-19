@@ -298,6 +298,10 @@ const COURSE_CONFIG = {
         {
           name: "範本14（不在乎）", // icyball 冰球樂團《不在乎》
           url: "https://www.desmos.com/calculator/5p85x2xqsf"
+        },
+        {
+          name: "範本15（rushE）", // Sheet Music Boss《Rush E》
+          url: "https://www.desmos.com/calculator/bex0jemzo1"
         }
       ]
     }
