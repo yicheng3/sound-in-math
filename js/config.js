@@ -38,7 +38,7 @@ const COURSE_CONFIG = {
     {
       id: "module-5",
       title: "五、數學音樂創意應用",
-      units: ["5-1", "5-2", "5-3", "supp-relay", "5-4", "5-5"]
+      units: ["5-1", "5-2", "5-3", "supp-relay", "5-4", "5-5", "5-6"]
     },
     {
       id: "module-phys",
@@ -218,13 +218,6 @@ const COURSE_CONFIG = {
           unitLabel: "5-3 薛帕德無限音階（Shepard Tone）",
           desc: "6 個八度層同餘爬升與鐘形音量濾鏡，含兩資料夾：1. 上升滑音、2. 上升半音",
           url: "https://www.desmos.com/calculator/mgwmtlv53l"
-        },
-        {
-          name: "轉移矩陣與音樂",
-          unitKey: "5-5",
-          unitLabel: "5-5 演算法自動作曲：隨機取樣與轉移矩陣（選學）",
-          desc: "含兩資料夾：1. 五聲音階隨機作曲（發聲演奏）、2. 五階轉移矩陣（馬可夫鏈演化，僅繪圖無發聲）",
-          url: "https://www.desmos.com/calculator/a2aqrsf1gn"
         }
       ]
     },
@@ -358,7 +351,8 @@ const COURSE_CONFIG = {
 - **取餘數 \`mod(x, n)\`**：索引超過 \`n\` 時繞回循環（補充 4）。
 - **對數 \`log_2(x)\`**：可從小鍵盤的「函數」選單找到對數（第 5 章）。
 - **聽取圖像（Audio Trace）**：選取函數列後按 \`Alt + T\`（Mac 為 \`Option + T\`），再按 \`H\` 播放（5-2）。
-- **計時器（Ticker）與 Action（\`->\`）**：登入帳號後點 \`+\` 可開啟計時器，配合箭頭 \`->\` 自動更新變數（5-5）。
+- **遞迴函數與亂數 \`random(n, s)\`**：定義基準項 \`h(1) = 1\` 與遞迴式 \`h(k) = ...\` 可產生狀態序列；\`random(n, s)\` 會依種子 \`s\` 產生 \`n\` 個介於 \`0\` 到 \`1\` 的亂數，固定同一個 \`s\` 會得到相同結果（5-5、5-6）。
+- **矩陣 \`matrix\` 索引**：矩陣元素使用分號隔開列與行，例如 \`T[1; 2]\` 代表第 \`1\` 列第 \`2\` 行（5-6）。
         `
       },
       {
@@ -2775,122 +2769,531 @@ M = [1 ... 80]
       id: "5-5",
       moduleId: "module-5",
       moduleName: "五、數學音樂創意應用",
-      title: "演算法自動作曲：隨機取樣與轉移矩陣（選學）",
-      conceptTitle: "從隨機抽籤到馬可夫轉移矩陣",
-      modelTitle: "五聲音階隨機抽樣與轉移矩陣",
-      status: "ready",
-      desmosUrl: "https://www.desmos.com/calculator/a2aqrsf1gn",
+      title: "音樂骰子遊戲：排列組合與加權機率",
+      conceptTitle: "把隨機放進和弦框架裡",
+      modelTitle: "四小節積木拼接、乘法原理與兩顆骰子分布",
+      status: "pending",
+      desmosUrl: null,
       motivation: `
-1787 年，莫札特設計過《音樂骰子遊戲》（*Musikalisches Würfelspiel*）：
-準備一張 $11 \\times 16$ 的小節對照表，每小節擲兩顆骰子（點數 $2 \\sim 12$），依點數拼湊樂譜，總共能組合出 $11^{16} \\approx 4.6 \\times 10^{16}$ 首小步舞曲。
+18 世紀末有一款很受歡迎的音樂桌遊《音樂骰子遊戲》（*Musikalisches Würfelspiel*，K. 516f，一般歸於莫札特名下，1792／1793 年出版）：玩家每一小節擲兩顆骰子（點數和 $2 \\sim 12$），再對照表格把預先寫好的 16 小節圓舞曲片段拼起來。即使完全不懂樂理，拼出來的曲子也能順暢好聽，粗估組合數高達 $11^{16} \\approx 4.59 \\times 10^{16}$ 首。
 
-在電腦中自動生成旋律時，常見三種做法：
-1. **十二半音完全隨機盲抽**：在所有 12 個半音中等機率隨機抽取，容易頻繁出現小二度（差 1 半音）與三全音（差 6 半音），聽起來不和諧。
-2. **五聲音階隨機抽取**：只從五聲音階（宮、商、角、徵、羽）裡抽音符，因為沒有半音與三全音音程，隨機抽取排列時較容易保持和諧（下方資料夾一不需矩陣基礎，任何年級都能操作發聲）。
-3. **馬可夫鏈（轉移矩陣）**：讓「下一個音出現的機率」取決於「目前的音符」，對應高二下數 A 的轉移矩陣，適合作為學過矩陣後的進階延伸。
+如果直接從 12 個半音裡完全亂抽單音，常出現小二度或三全音，聽起來很容易不和諧。音樂骰子遊戲換了一個思路：**先搭好「和弦骨架」，再把隨機交給每一小節的樂句積木。**
+
+就像樂高積木一樣，只要每一格的卡榫（和弦）都對齊，中間不管抽到哪一塊都能順順接在一起，最後一定有完整的起承轉合。
       `,
       mathModel: `
-點擊右上角「5-5 範本 ↗」，範本內分為兩個資料夾：
+### 一、 固定和弦骨架：四小節積木設計
+沿用「補充 4」的萬用流行和弦進行 **$C \\to G \\to Am \\to F$**（共 4 小節、16 拍），每小節各準備 6 條 4 拍旋律積木（使用 \`3-1\` 的音名與 \`0\` 休止符）：
+- **第 1 小節（C 和弦）**：圍繞 C 大調五聲（\`C, D, E, G, A\`）
+- **第 2 小節（G 和弦）**：圍繞 G 大調五聲（\`G, A, B, D, E\`）
+- **第 3 小節（Am 和弦）**：圍繞 a 小調五聲（\`A, C, D, E, G\`）
+- **第 4 小節（F 和弦）**：圍繞 F 大調五聲（\`F, G, A, C\`），順接回第 1 小節
+
+每一小節都避開容易跟和弦打架的音，因此 **6 條 × 6 條 × 6 條 × 6 條 = $6^4 = 1{,}296$ 種組合**都能順暢播放。如果拓展到 8 小節，組合數就會躍升到 $6^8 = 1{,}679{,}616$ 首。
+
+<div class="piano-card">
+  <svg class="piano-svg" viewBox="0 0 740 285" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <style>
+        .dg-hdr { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .dg-sub { font-size: 11px; fill: #6e675f; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .dg-cell { fill: #faf8f5; stroke: #d8d0c5; stroke-width: 1.2; rx: 6; }
+        .dg-pick { fill: #456854; stroke: #456854; stroke-width: 1.4; rx: 6; }
+        .dg-ssr { fill: #fff3eb; stroke: #c06933; stroke-width: 1.3; stroke-dasharray: 4,2; rx: 6; }
+        .dg-ssr-pick { fill: #c06933; stroke: #c06933; stroke-width: 1.4; rx: 6; }
+        .dg-txt { font-size: 11.5px; fill: #45403a; text-anchor: middle; font-family: ui-monospace, monospace; }
+        .dg-txt-w { font-size: 11.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; font-family: ui-monospace, monospace; }
+        .dg-txt-s { font-size: 11.5px; font-weight: 700; fill: #c06933; text-anchor: middle; font-family: ui-monospace, monospace; }
+        .dg-row { font-size: 11.5px; font-weight: 700; fill: #6e675f; text-anchor: end; font-family: -apple-system, sans-serif; }
+        .dg-bar { fill: #f1ede6; stroke: #d8d0c5; stroke-width: 1.2; rx: 8; }
+      </style>
+    </defs>
+    <text x="370" y="22" class="dg-hdr">示範：擲出 d₁ = 3、d₂ = 5、d₃ = 2、d₄ = 6，拼成一首 16 拍旋律</text>
+    <!-- Column headers -->
+    <text x="155" y="46" class="dg-hdr">第 1 小節（C）</text>
+    <text x="305" y="46" class="dg-hdr">第 2 小節（G）</text>
+    <text x="455" y="46" class="dg-hdr">第 3 小節（Am）</text>
+    <text x="605" y="46" class="dg-hdr">第 4 小節（F）</text>
+    <!-- Row labels -->
+    <text x="72" y="76" class="dg-row">1 號</text>
+    <text x="72" y="106" class="dg-row">2 號</text>
+    <text x="72" y="136" class="dg-row">3 號</text>
+    <text x="72" y="166" class="dg-row">4 號</text>
+    <text x="72" y="196" class="dg-row">5 號</text>
+    <text x="72" y="226" class="dg-row" fill="#c06933">6 號彩蛋</text>
+    <!-- Col 1: C (pick 3) -->
+    <rect x="85" y="58" width="140" height="24" class="dg-cell"/><text x="155" y="74" class="dg-txt">E  G  E  C</text>
+    <rect x="85" y="88" width="140" height="24" class="dg-cell"/><text x="155" y="104" class="dg-txt">G  G  E  G</text>
+    <rect x="85" y="118" width="140" height="24" class="dg-pick"/><text x="155" y="134" class="dg-txt-w">E  0  G  E</text>
+    <rect x="85" y="148" width="140" height="24" class="dg-cell"/><text x="155" y="164" class="dg-txt">C  D  E  G</text>
+    <rect x="85" y="178" width="140" height="24" class="dg-cell"/><text x="155" y="194" class="dg-txt">C5 G  E  G</text>
+    <rect x="85" y="208" width="140" height="24" class="dg-ssr"/><text x="155" y="224" class="dg-txt-s">C  E  G  C5</text>
+    <!-- Col 2: G (pick 5) -->
+    <rect x="235" y="58" width="140" height="24" class="dg-cell"/><text x="305" y="74" class="dg-txt">D  G  A  G</text>
+    <rect x="235" y="88" width="140" height="24" class="dg-cell"/><text x="305" y="104" class="dg-txt">G  B  D5 B</text>
+    <rect x="235" y="118" width="140" height="24" class="dg-cell"/><text x="305" y="134" class="dg-txt">B  0  A  G</text>
+    <rect x="235" y="148" width="140" height="24" class="dg-cell"/><text x="305" y="164" class="dg-txt">D5 B  A  G</text>
+    <rect x="235" y="178" width="140" height="24" class="dg-pick"/><text x="305" y="194" class="dg-txt-w">G  A  B  D5</text>
+    <rect x="235" y="208" width="140" height="24" class="dg-ssr"/><text x="305" y="224" class="dg-txt-s">G  B  D5 G5</text>
+    <!-- Col 3: Am (pick 2) -->
+    <rect x="385" y="58" width="140" height="24" class="dg-cell"/><text x="455" y="74" class="dg-txt">A  C5 A  E</text>
+    <rect x="385" y="88" width="140" height="24" class="dg-pick"/><text x="455" y="104" class="dg-txt-w">E  A  C5 A</text>
+    <rect x="385" y="118" width="140" height="24" class="dg-cell"/><text x="455" y="134" class="dg-txt">C5 0  A  E</text>
+    <rect x="385" y="148" width="140" height="24" class="dg-cell"/><text x="455" y="164" class="dg-txt">E  G  A  C5</text>
+    <rect x="385" y="178" width="140" height="24" class="dg-cell"/><text x="455" y="194" class="dg-txt">C5 A  G  E</text>
+    <rect x="385" y="208" width="140" height="24" class="dg-ssr"/><text x="455" y="224" class="dg-txt-s">E5 C5 A  E</text>
+    <!-- Col 4: F (pick 6) -->
+    <rect x="535" y="58" width="140" height="24" class="dg-cell"/><text x="605" y="74" class="dg-txt">F  A  G  C</text>
+    <rect x="535" y="88" width="140" height="24" class="dg-cell"/><text x="605" y="104" class="dg-txt">A  A  F  G</text>
+    <rect x="535" y="118" width="140" height="24" class="dg-cell"/><text x="605" y="134" class="dg-txt">A  0  G  F</text>
+    <rect x="535" y="148" width="140" height="24" class="dg-cell"/><text x="605" y="164" class="dg-txt">C  F  G  A</text>
+    <rect x="535" y="178" width="140" height="24" class="dg-cell"/><text x="605" y="194" class="dg-txt">C5 A  G  F</text>
+    <rect x="535" y="208" width="140" height="24" class="dg-ssr-pick"/><text x="605" y="224" class="dg-txt-w">F  A  C5 F5</text>
+    <!-- Combined output bar -->
+    <rect x="85" y="246" width="590" height="28" class="dg-bar"/>
+    <text x="380" y="264" class="dg-txt" style="font-weight:700;">拼接結果：E 0 G E  |  G A B D5  |  E A C5 A  |  F A C5 F5</text>
+  </svg>
+</div>
 
 ---
 
-### 一、 資料夾【一、五聲音階隨機作曲（發聲演奏）】：獨立隨機抽樣
-**1. 五聲音階列表**：
-$$P = [0, 2, 4, 7, 9, 12] \\quad (\\text{Do, Re, Mi, Sol, La, 高音 Do})$$
-五個音之間沒有小二度（$1$ 個半音）與三全音（$6$ 個半音），最小音程為大二度（$2$ 半音）與小三度（$3$ 半音）。
+### 二、 在 Desmos 用「扁平列表」查表播放
+Desmos 的列表不能巢狀包覆，因此我們把同一小節的 6 條 4 拍樂句接成一條 **長度 24 的扁平列表**（\`M_1, M_2, M_3, M_4\`）。
 
-**2. 用 random 隨機抽出 16 個音**：
-時間滑桿 $t=0$，種子滑桿 $s=1$（$1 \\le s \\le 100$），隨機抽出 16 個五聲音符：
-$$I = \\operatorname{floor}\\big(6 \\cdot \\operatorname{random}(16, s)\\big) + 1$$
-$$S = P[I]$$
+以第 \`p\` 拍（\`1 ~ 16\`循環）拆分出「第幾小節 \`m\`」與「小節內第幾拍 \`b\`」：
+$$p = \\operatorname{mod}\\big(\\operatorname{floor}(t - 1), 16\\big) + 1$$
+$$m = \\operatorname{floor}\\left(\\frac{p - 1}{4}\\right) + 1, \\qquad b = \\operatorname{mod}(p - 1, 4) + 1$$
+如果該小節骰到 \`d\` 號樂句（\`1 ~ 6\`），它在 24 格列表中的位置就是：
+$$k = 4(d - 1) + b$$
+- 擲到 \`d = 1\` 時，依序讀出第 \`1, 2, 3, 4\` 格。
+- 擲到 \`d = 6\` 時，依序讀出第 \`21, 22, 23, 24\` 格。
 
-**3. 畫出音符位置並依序播放**：
-當前演奏拍數 $p$ 與音高 $n$：
-$$p = \\operatorname{mod}\\big(\\operatorname{floor}(t), 16\\big) + 1$$
-$$n = S[p]$$
-$$\\operatorname{tone}\\left(261.63 \\cdot 2^{\\frac{n}{12}}, \\; 0.35\\right)$$
-畫出 16 拍的坐標點 $(B, S)$ 與目前位置 $(p, n)$，按下 $t$ 播放鍵即可播放，拉動種子 $s$ 可切換不同隨機旋律。
+主旋律加上 \`4-2\` 的拍尾斷音避免同音黏連，同時疊上 \`補充 4\` 的循環低音根音 \`C_bass = [C_3, G_3, A_3, F_3]\`：
+$$u = t - \\operatorname{floor}(t)$$
+$$\\operatorname{tone}\\left(n, \\; \\{u > 0.85 : 0, \\; 0.35\\}\\right), \\qquad \\operatorname{tone}\\left(C_{\\text{bass}}[m], \\; 0.22\\right)$$
 
 ---
 
-### 二、 課綱二階轉移矩陣（Do 與 Sol 兩狀態）
-假設音樂只有兩個狀態：
-- **狀態 1**：$D$（主音 $\\text{Do}$）
-- **狀態 2**：$S$（五度音 $\\text{Sol}$）
+### 三、 一顆骰子 vs. 兩顆骰子：把機率分布變成「稀有度」
+- **單顆骰子（均勻分布）**：\`D = floor(6 · random(4, s)) + 1\`，1～6 號出現機率都是 $\\frac{1}{6} \\approx 16.7\\%$，抽到 6 號彩蛋句太容易，驚喜感有限。
+- **兩顆骰子點數和（三角形分布）**：一次擲兩顆骰子相加（\`2 ~ 12\`）：
+  $$R = \\operatorname{floor}(6 \\cdot \\operatorname{random}(4, s)) + \\operatorname{floor}(6 \\cdot \\operatorname{random}(4, s + 100)) + 2$$
+  再用一行絕對值距離把 \`2 ~ 12\` 對應回 \`1 ~ 6\` 號卡池：
+  $$D = \\left|R - 7\\right| + 1$$
 
-定義轉移矩陣 $T_{2\\times 2}$（每一直行機率和為 $1$）：
-$$T_{2\\times 2} = \\begin{bmatrix} 0.8 & 0.7 \\\\ 0.2 & 0.3 \\end{bmatrix}$$
-*(代表目前在 Do 時有 $80\\%$ 機率留在 Do；目前在 Sol 時有 $70\\%$ 機率回到 Do)*
+<div class="piano-card">
+  <svg class="piano-svg" viewBox="0 0 740 230" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <style>
+        .pb-title { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .pb-lbl { font-size: 11px; fill: #45403a; text-anchor: middle; font-family: ui-monospace, monospace; }
+        .pb-sub { font-size: 10px; fill: #6e675f; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .pb-axis { stroke: #b5ada4; stroke-width: 1.2; }
+        .pb-bar { fill: #456854; rx: 3; }
+        .pb-bar-m { fill: #6c8c78; rx: 3; }
+        .pb-bar-r { fill: #c06933; rx: 3; }
+      </style>
+    </defs>
+    <text x="370" y="22" class="pb-title">兩顆骰子點數和 R 的機率分布（對應 D = |R - 7| + 1）</text>
+    <line x1="65" y1="168" x2="675" y2="168" class="pb-axis"/>
+    <!-- 11 bars, x centers from 95 to 645 step 55, max height 120 for 6/36 (20px per 1/36) -->
+    <!-- R=2: 1/36 -->
+    <rect x="78" y="148" width="34" height="20" class="pb-bar-r"/><text x="95" y="142" class="pb-lbl">1/36</text><text x="95" y="186" class="pb-lbl">2</text><text x="95" y="203" class="pb-sub" fill="#c06933">6 號</text>
+    <!-- R=3: 2/36 -->
+    <rect x="133" y="128" width="34" height="40" class="pb-bar-m"/><text x="150" y="122" class="pb-lbl">2/36</text><text x="150" y="186" class="pb-lbl">3</text><text x="150" y="203" class="pb-sub">5 號</text>
+    <!-- R=4: 3/36 -->
+    <rect x="188" y="108" width="34" height="60" class="pb-bar-m"/><text x="205" y="102" class="pb-lbl">3/36</text><text x="205" y="186" class="pb-lbl">4</text><text x="205" y="203" class="pb-sub">4 號</text>
+    <!-- R=5: 4/36 -->
+    <rect x="243" y="88" width="34" height="80" class="pb-bar-m"/><text x="260" y="82" class="pb-lbl">4/36</text><text x="260" y="186" class="pb-lbl">5</text><text x="260" y="203" class="pb-sub">3 號</text>
+    <!-- R=6: 5/36 -->
+    <rect x="298" y="68" width="34" height="100" class="pb-bar"/><text x="315" y="62" class="pb-lbl">5/36</text><text x="315" y="186" class="pb-lbl">6</text><text x="315" y="203" class="pb-sub">2 號</text>
+    <!-- R=7: 6/36 -->
+    <rect x="353" y="48" width="34" height="120" class="pb-bar"/><text x="370" y="42" class="pb-lbl">6/36</text><text x="370" y="186" class="pb-lbl">7</text><text x="370" y="203" class="pb-sub">1 號</text>
+    <!-- R=8: 5/36 -->
+    <rect x="408" y="68" width="34" height="100" class="pb-bar"/><text x="425" y="62" class="pb-lbl">5/36</text><text x="425" y="186" class="pb-lbl">8</text><text x="425" y="203" class="pb-sub">2 號</text>
+    <!-- R=9: 4/36 -->
+    <rect x="463" y="88" width="34" height="80" class="pb-bar-m"/><text x="480" y="82" class="pb-lbl">4/36</text><text x="480" y="186" class="pb-lbl">9</text><text x="480" y="203" class="pb-sub">3 號</text>
+    <!-- R=10: 3/36 -->
+    <rect x="518" y="108" width="34" height="60" class="pb-bar-m"/><text x="535" y="102" class="pb-lbl">3/36</text><text x="535" y="186" class="pb-lbl">10</text><text x="535" y="203" class="pb-sub">4 號</text>
+    <!-- R=11: 2/36 -->
+    <rect x="573" y="128" width="34" height="40" class="pb-bar-m"/><text x="590" y="122" class="pb-lbl">2/36</text><text x="590" y="186" class="pb-lbl">11</text><text x="590" y="203" class="pb-sub">5 號</text>
+    <!-- R=12: 1/36 -->
+    <rect x="628" y="148" width="34" height="20" class="pb-bar-r"/><text x="645" y="142" class="pb-lbl">1/36</text><text x="645" y="186" class="pb-lbl">12</text><text x="645" y="203" class="pb-sub" fill="#c06933">6 號</text>
+    <text x="370" y="222" class="pb-sub">最常見：1、2 號合計 16/36（44.4%）　｜　最稀有：6 號彩蛋（2 或 12 點）合計僅 2/36（5.6%）</text>
+  </svg>
+</div>
 
-**【手算求穩定狀態】**：
-$$\\begin{bmatrix} 0.8 & 0.7 \\\\ 0.2 & 0.3 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\quad \\text{且} \\quad x + y = 1$$
-展開第一式：
-$$0.8x + 0.7y = x \\implies 0.7y = 0.2x \\implies 2x = 7y$$
-代入 $x + y = 1$ 解得：
-$$x = \\frac{7}{9} \\approx 77.8\\%, \\quad y = \\frac{2}{9} \\approx 22.2\\%$$
-
----
-
-### 三、 資料夾【二、五階轉移矩陣（馬可夫鏈演化）】：Desmos Matrix 實作
-利用 Desmos 的 \`matrix\` 功能，改用五聲音階的五階轉移矩陣。
-5 個狀態分別為：$1 \\to \\text{Do}, \\; 2 \\to \\text{Re}, \\; 3 \\to \\text{Mi}, \\; 4 \\to \\text{Sol}, \\; 5 \\to \\text{La}$。
-
-（註：本資料夾只繪製 5 顆音符機率點的收斂過程，裡面沒有 \`tone()\` 發聲算式，因此不會出聲。）
-
-**1. 五階轉移矩陣 $T$**（每一直行和為 $1$）：
-$$T = \\begin{bmatrix}
-0.1 & 0.3 & 0.1 & 0.2 & 0.4 \\\\
-0.4 & 0.1 & 0.3 & 0.1 & 0.1 \\\\
-0.1 & 0.4 & 0.1 & 0.2 & 0.1 \\\\
-0.3 & 0.1 & 0.4 & 0.1 & 0.3 \\\\
-0.1 & 0.1 & 0.1 & 0.4 & 0.1
-\\end{bmatrix}$$
-
-**2. 起始狀態向量 $X_0$**（從 Do 出發）：
-$$X_0 = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$$
-
-**3. 矩陣冪次與穩定狀態**（步數滑桿 $k \\in [1, 20]$）：
-$$X_k = T^k \\cdot X_0$$
-取出 5 個音符在第 $k$ 步的機率：
-$$Y_k = \\left[X_k[1; 1], X_k[2; 1], X_k[3; 1], X_k[4; 1], X_k[5; 1]\\right]$$
-$$X = [1, 2, 3, 4, 5], \\quad (X, Y_k)$$
-拉動 $k$，觀察 5 顆機率點在 $k \\ge 8$ 後逐漸趨近穩定狀態。
+*(註：莫札特名下 1792／1793 年出版的《音樂骰子遊戲》有些版本會固定第 8 或第 16 小節作為收尾，實務組合數會略小於 $11^{16}$。)*
       `,
       tasks: [
-        "1. 五聲隨機發聲：在 Desmos 展開【一、五聲音階隨機作曲（發聲演奏）】，按下時間 $t$ 播放鍵聽聽看 16 拍旋律，並拉動種子 $s$（$1 \\sim 100$）切換隨機旋律。",
-        "2. 二階手算驗證：手算求解 $T = \\begin{bmatrix} 0.8 & 0.7 \\\\ 0.2 & 0.3 \\end{bmatrix}$ 的穩定狀態機率 $(x, y)$，驗證結果為 $x = \\frac{7}{9} \\approx 77.8\\%$。",
-        "3. 五階矩陣收斂觀察：在 Desmos 展開【二、五階轉移矩陣（馬可夫鏈演化）】，拉動步數滑桿 $k$（$1 \\sim 20$），觀察 5 顆音符機率點 $(X, Y_k)$ 慢慢接近穩定狀態的過程（本資料夾僅看圖形收斂、不會發聲）。"
+        "1. 手動擲骰拼歌：在 Desmos 設定 4 個整數滑桿 $d_1, d_2, d_3, d_4$（範圍 $1 \\sim 6$、步長 $1$），按下時間 $t$ 播放（也可拿實體骰子擲 4 次填入）。試著把 4 個滑桿都調成 $6$，聽聽看四段彩蛋樂句連在一起的感覺。",
+        "2. 改寫成自動兩顆骰子版：切換成 $R = \\operatorname{floor}(6\\cdot \\operatorname{random}(4, s)) + \\operatorname{floor}(6\\cdot \\operatorname{random}(4, s+100)) + 2$ 與 $D = |R - 7| + 1$，拉動種子 $s$（$1 \\sim 100$）連抽 10 次，紀錄抽到幾次 $6$ 號彩蛋句。",
+        "3. 自創樂句積木：在 $M_1$（C 和弦）或 $M_4$（F 和弦）裡改寫其中一組 4 拍樂句（例如第 21～24 格的 6 號彩蛋），重新播放確認是否與低音伴奏和諧。"
       ],
-      formula: `// 資料夾【一、五聲音階隨機作曲（發聲演奏）】
-t = 0
+      formula: `// 音名與時間（中央 C = 261.63Hz）
+f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}
+C_3 = f(-12), F_3 = f(-7), G_3 = f(-5), A_3 = f(-3)
+C = f(0), D = f(2), E = f(4), F = f(5), G = f(7), A = f(9), B = f(11)
+C_5 = f(12), D_5 = f(14), E_5 = f(16), F_5 = f(17), G_5 = f(19)
+
+t = 1
+p = \\operatorname{mod}(\\operatorname{floor}(t - 1), 16) + 1
+m = \\operatorname{floor}\\left(\\frac{p - 1}{4}\\right) + 1
+b = \\operatorname{mod}(p - 1, 4) + 1
+
+// 4 小節樂句池（每小節 6 組 × 4 拍 = 24 格）
+M_1 = [E,G,E,C, G,G,E,G, E,0,G,E, C,D,E,G, C_5,G,E,G, C,E,G,C_5]
+M_2 = [D,G,A,G, G,B,D_5,B, B,0,A,G, D_5,B,A,G, G,A,B,D_5, G,B,D_5,G_5]
+M_3 = [A,C_5,A,E, E,A,C_5,A, C_5,0,A,E, E,G,A,C_5, C_5,A,G,E, E_5,C_5,A,E]
+M_4 = [F,A,G,C, A,A,F,G, A,0,G,F, C,F,G,A, C_5,A,G,F, F,A,C_5,F_5]
+
+// 骰子（手動版：d_1~d_4 範圍 1~6 步長 1）
+d_1 = 3, d_2 = 5, d_3 = 2, d_4 = 6
+n = \\{m=1: M_1[4(d_1-1)+b], m=2: M_2[4(d_2-1)+b], m=3: M_3[4(d_3-1)+b], M_4[4(d_4-1)+b]\\}
+
+// 兩顆骰子加權版（替換 d_1~d_4 為 D[1]~D[4]）
 s = 1
-P = \\left[0, 2, 4, 7, 9, 12\\right]
-I = \\operatorname{floor}\\left(6 \\cdot \\operatorname{random}\\left(16, s\\right)\\right) + 1
-S = P\\left[I\\right]
+R = \\operatorname{floor}(6\\cdot \\operatorname{random}(4, s)) + \\operatorname{floor}(6\\cdot \\operatorname{random}(4, s+100)) + 2
+D = |R - 7| + 1
 
-p = \\operatorname{mod}\\left(\\operatorname{floor}\\left(t\\right), 16\\right) + 1
-n = S\\left[p\\right]
-\\operatorname{tone}\\left(261.63 \\cdot 2^{\\frac{n}{12}}, 0.35\\right)
-
-B = \\left[1...16\\right]
-\\left(B, S\\right)
-\\left(p, n\\right)
-
-// 資料夾【二、五階轉移矩陣（馬可夫鏈演化）】
-T = \\begin{bmatrix}0.1&0.3&0.1&0.2&0.4\\\\0.4&0.1&0.3&0.1&0.1\\\\0.1&0.4&0.1&0.2&0.1\\\\0.3&0.1&0.4&0.1&0.3\\\\0.1&0.1&0.1&0.4&0.1\\end{bmatrix}
-X_{0} = \\begin{bmatrix}1\\\\0\\\\0\\\\0\\\\0\\end{bmatrix}
-k = 1
-X_{k} = T^{k} \\cdot X_{0}
-
-Y_{k} = \\left[X_{k}\\left[1;1\\right], X_{k}\\left[2;1\\right], X_{k}\\left[3;1\\right], X_{k}\\left[4;1\\right], X_{k}\\left[5;1\\right]\\right]
-X = \\left[1, 2, 3, 4, 5\\right]
-\\left(X, Y_{k}\\right)`,
+// 播放主旋律（含拍尾斷音）＋ 低音和弦根音
+u = t - \\operatorname{floor}(t)
+C_{bass} = [C_3, G_3, A_3, F_3]
+\\operatorname{tone}(n, \\{u > 0.85 : 0, 0.35\\})
+\\operatorname{tone}(C_{bass}[m], 0.22)`,
       tips: `
-- **資料夾二無發聲**：第二個資料夾只畫出五個音符的機率分布變化，沒有放 \`tone()\`，不是設備或開關問題。
-- **轉移矩陣行和為 1**：在轉移矩陣中，每一「行（Column）」代表從該狀態出發轉移到各狀態的機率，其總和必須等於 1。
-- **種子滑桿 s 的作用**：random(N, s) 中的種子能固定隨機數列，相同種子會產生相同的隨機旋律。
-- **穩定狀態與起始點無關**：一般沒有死循環的轉移矩陣，無論起始向量 $X_0$ 如何設定，隨步數 $k \\to \\infty$，極限狀態 $X_\\infty$ 都會趨近同一組穩定狀態。
-      `
+- **滑桿 \`t\` 記得從 1 開始並單向循環**：把 \`t\` 範圍設為 \`1 ~ 17\`（或 \`1 ~ 65\`）、播放模式選單向向右循環（→），\`p = mod(floor(t - 1), 16) + 1\` 才會精準從第 1 小節第 1 拍開始播。
+- **為什麼 \`random\` 要寫 \`s\` 和 \`s + 100\`？**：如果兩項都用同一個種子 \`s\`，算出來的會是「同一顆骰子乘以 2」（只會出現偶數點數 \`2, 4, 6, 8, 10, 12\`），錯開種子才會模擬兩顆獨立的骰子。
+- **列表索引從 1 開始**：\`4(d - 1) + b\` 剛好讓 \`d = 1\` 讀第 \`1~4\` 格、\`d = 6\` 讀第 \`21~24\` 格，不會少一格或超出範圍。
+      `,
+      worksheet: {
+        title: "隨堂學習單：音樂骰子遊戲實驗",
+        questions: [
+          {
+            id: "q1_dice_combinations",
+            title: "固定結尾的組合數",
+            type: "text",
+            prompt: "如果老師把這個遊戲擴充成「8 小節」，但規定**第 8 小節為了保證乾淨收尾，只能使用 1 號樂句（只有 1 種選擇）**，其餘第 1～7 小節各保留 6 種樂句。\n總共能拼出幾首不同的樂曲？請寫出算式與結果。",
+            placeholder: "請寫出算式與總組合數...",
+            solution: "依乘法原理，前 7 小節各 6 種選擇、第 8 小節只有 1 種選擇，總組合數為 $6^7 \\times 1 = 279{,}936$ 首。這也正是莫札特出版版本中部分收尾小節只留固定選項的寫法。",
+            formatAnswer: (ans) => `固定結尾組合數：\n• 學生回答：${ans}\n• 參考解析：6^7 × 1 = 279,936 首。`
+          },
+          {
+            id: "q2_one_vs_two_dice",
+            title: "一顆骰子 vs. 兩顆骰子的彩蛋機率",
+            type: "textarea",
+            prompt: "比較「擲 1 顆骰子（1～6 均勻）」與「擲 2 顆骰子相加後代入 \`D = |R - 7| + 1\`」：\n1. 單一小節抽到 **6 號彩蛋樂句**的機率各是多少？\n2. 一首 4 小節的曲子中，「**至少有 1 小節**抽到 6 號彩蛋」的機率各約是多少？（提示：先算 4 小節都沒抽到的機率，再用 1 減去。）",
+            placeholder: "請寫出兩種玩法的單小節機率與 4 小節至少抽到 1 次的機率...",
+            solution: "**1. 單一小節抽到 6 號彩蛋**：\n- 1 顆骰子：$\\frac{1}{6} \\approx 16.7\\%$。\n- 2 顆骰子：只有點數和 $R = 2$（1 種）或 $R = 12$（1 種）會算出 $|R - 7| + 1 = 6$，機率為 $\\frac{2}{36} = \\frac{1}{18} \\approx 5.6\\%$。\n\n**2. 4 小節至少抽到 1 次**：\n- 1 顆骰子：$1 - \\left(\\frac{5}{6}\\right)^4 = 1 - \\frac{625}{1296} = \\frac{671}{1296} \\approx 51.8\\%$。\n- 2 顆骰子：$1 - \\left(\\frac{17}{18}\\right)^4 \\approx 1 - 0.796 = 20.4\\%$（大約每 5 首才出現 1 次彩蛋，比較耐聽）。",
+            formatAnswer: (ans) => `一顆 vs 兩顆骰子彩蛋機率：\n• 學生回答：${ans}\n• 參考解析：單小節 1/6 vs 1/18；4 小節至少 1 次約 51.8% vs 20.4%。`
+          },
+          {
+            id: "q3_custom_phrase",
+            title: "設計你的 6 號彩蛋樂句",
+            type: "textarea",
+            prompt: "挑選 $M_1$（C 和弦）或 $M_4$（F 和弦），把最後 4 格（6 號彩蛋句）改成你自己寫的 4 個音（可使用 \`C, D, E, F, G, A, B, C_5, D_5, E_5, F_5, G_5\` 與休止符 \`0\`）。\n寫下你設計的 4 個音，並簡述為什麼它們跟該小節的低音和弦配起來不會打架。",
+            placeholder: "請寫出你選的小節、4 個音符以及和聲理由...",
+            solution: "開放式創作題。參考原則：C 和弦（$M_1$）的安全音為 \`C, D, E, G, A\`（核心和弦音 \`C, E, G\`），F 和弦（$M_4$）的安全音為 \`F, G, A, C, D\`（核心和弦音 \`F, A, C\`）；避開 \`C\` 上停在 \`F\` 或 \`F\` 上停在 \`B\`，搭配適當休止符 \`0\` 即可維持順耳。",
+            formatAnswer: (ans) => `自創 6 號彩蛋樂句：\n• 學生回答：${ans}\n• 參考原則：優先使用該小節的核心和弦音與五聲音階，並避開衝突半音。`
+          }
+        ]
+      }
+    },
+
+    "5-6": {
+      id: "5-6",
+      moduleId: "module-5",
+      moduleName: "五、數學音樂創意應用",
+      title: "和弦轉移矩陣：用骰子模擬音樂情緒（選學）",
+      conceptTitle: "會收斂的是機率比例，不是旋律",
+      modelTitle: "四和弦轉移矩陣、穩定狀態與情緒切換",
+      status: "pending",
+      desmosUrl: null,
+      motivation: `
+在 \`5-5\` 的音樂骰子遊戲裡，和弦順序 $C \\to G \\to Am \\to F$ 是固定死的，骰子只負責挑每一小節的旋律積木。
+這節換另一個玩法（對應高二下數 A 的**轉移矩陣**）：**連「下一小節要去哪個和弦」也交給一顆 6 面骰子決定**，但擲法會看「現在停在哪一個和弦」。
+
+開始前先釐清一個常讓人誤會的問題：**轉移矩陣算到後面會「收斂到穩定狀態」，那音樂會不會越播越死板，最後卡死在同一個和弦上？**
+
+答案是**不會**。
+- **實際演奏的和弦**：每一小節都還在擲骰子隨機跳動，每次重播都是不一樣的進行。
+- **穩定狀態收斂的東西**：拉長統計 100 小節之後，**每個和弦「長期出現的比例」**（類似這首曲子的調性指紋）。
+
+如果「家（C）」佔的比例最高，聽起來就明亮安定；只要改幾格骰面機率，讓「小調和弦（Am）」佔的比例最高，整首歌的情緒就會立刻轉為憂鬱。
+      `,
+      mathModel: `
+### 一、 兩狀態極簡熱身：只有 C 與 G 兩個和弦
+先用最簡單的例子接回課本手算。假設世界只剩 **C（家）** 與 **G（張力）** 兩個和弦，每小節擲一顆 6 面骰：
+- 現在在 **C**：擲 \`1, 2, 3\` 留 **C**（$\\frac{3}{6}$），擲 \`4, 5, 6\` 去 **G**（$\\frac{3}{6}$）。
+- 現在在 **G**：擲 \`1, 2, 3, 4\` 回 **C**（$\\frac{4}{6}$），擲 \`5, 6\` 留 **G**（$\\frac{2}{6}$）。
+
+寫成轉移矩陣 $T_{2\\times 2}$（**每一直「行」代表目前狀態，加起來必為 1**）：
+$$T_{2\\times 2} = \\begin{bmatrix} \\frac{3}{6} & \\frac{4}{6} \\\\[4pt] \\frac{3}{6} & \\frac{2}{6} \\end{bmatrix}$$
+求穩定狀態 $T_{2\\times 2}\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} x \\\\ y \\end{bmatrix}$ 且 $x + y = 1$：
+$$\\frac{3}{6}x + \\frac{4}{6}y = x \\implies \\frac{3}{6}x = \\frac{4}{6}y \\implies 3x = 4y$$
+代入 $x + y = 1$ 得：
+$$x = \\frac{4}{7} \\approx 57.1\\%, \\qquad y = \\frac{3}{7} \\approx 42.9\\%$$
+意思是：機器永遠不會停在 \`C\` 不動，但長期聽下來約有 **57% 的小節在家（C）**、**43% 在張力（G）**。
+
+---
+
+### 二、 四和弦轉移矩陣（C、Am、F、G × 實體 6 面骰）
+把狀態擴充成 4 個常用和弦，為了避免不同和弦之間音高亂跳，我們固定採用聲部連接最平順的**鋼琴分解和弦轉位**（每小節 4 拍，依序彈低音根音與 \`1 → 2 → 3 → 2\`）：
+- **1：C**（低音 \`C_3\` ＋ \`C_4, E_4, G_4\`）
+- **2：Am**（低音 \`A_3\` ＋ \`C_4, E_4, A_4\`，只動最高音 \`G → A\`）
+- **3：F**（低音 \`F_3\` ＋ \`C_4, F_4, A_4\`，只動中間音 \`E → F\`）
+- **4：G**（低音 \`G_3\` ＋ \`B_3, D_4, G_4\`，順暢落回 C 和弦）
+
+**【組別一：明亮大調規則 $T_1$】**（每一行的機率分母都是 6，可直接用實體骰子玩）：
+
+<div class="piano-card">
+  <svg class="piano-svg" viewBox="0 0 740 315" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#456854"/>
+      </marker>
+      <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a9186"/>
+      </marker>
+      <style>
+        .mk-title { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-node { fill: #faf8f5; stroke: #456854; stroke-width: 2.2; }
+        .mk-node-home { fill: #456854; stroke: #456854; stroke-width: 2.2; }
+        .mk-node-t { font-size: 16px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-node-tw { font-size: 16px; font-weight: 700; fill: #ffffff; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-node-sub { font-size: 10.5px; fill: #6e675f; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-node-subw { font-size: 10.5px; fill: #e8e2d9; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-strong { fill: none; stroke: #456854; stroke-width: 2.6; marker-end: url(#arr-s); }
+        .mk-mid { fill: none; stroke: #6f8978; stroke-width: 1.7; marker-end: url(#arr-s); }
+        .mk-weak { fill: none; stroke: #a89f94; stroke-width: 1.3; stroke-dasharray: 4,3; marker-end: url(#arr-m); }
+        .mk-lbl-s { font-size: 11.5px; font-weight: 700; fill: #456854; text-anchor: middle; font-family: ui-monospace, monospace; }
+        .mk-lbl-m { font-size: 11px; fill: #6e675f; text-anchor: middle; font-family: ui-monospace, monospace; }
+        .mk-bg-pill { fill: #faf8f5; opacity: 0.92; }
+      </style>
+    </defs>
+    <text x="370" y="22" class="mk-title">明亮大調規則 T₁：四和弦狀態轉移圖（粗線為主要流行進行方向）</text>
+    <!-- Self loop on C (1/6) -->
+    <path d="M 152 68 C 102 22, 102 108, 148 96" class="mk-weak"/>
+    <text x="92" y="64" class="mk-lbl-m">C → C</text>
+    <text x="92" y="79" class="mk-lbl-m">1/6</text>
+
+    <!-- C <-> Am -->
+    <path d="M 226 76 L 512 76" class="mk-mid"/>
+    <rect x="338" y="54" width="64" height="17" class="mk-bg-pill"/><text x="370" y="67" class="mk-lbl-s">2/6 (1,2)</text>
+    <path d="M 514 96 L 228 96" class="mk-weak"/>
+    <rect x="342" y="100" width="56" height="16" class="mk-bg-pill"/><text x="370" y="112" class="mk-lbl-m">1/6 (6)</text>
+
+    <!-- Am <-> F -->
+    <path d="M 538 124 L 538 202" class="mk-strong"/>
+    <rect x="466" y="154" width="66" height="17" class="mk-bg-pill"/><text x="499" y="167" class="mk-lbl-s">3/6 (1~3)</text>
+    <path d="M 564 204 L 564 126" class="mk-weak"/>
+    <rect x="572" y="154" width="56" height="17" class="mk-bg-pill"/><text x="600" y="167" class="mk-lbl-m">1/6 (6)</text>
+
+    <!-- F -> G (no G->F!) -->
+    <path d="M 514 242 L 228 242" class="mk-strong"/>
+    <rect x="315" y="248" width="110" height="18" class="mk-bg-pill"/><text x="370" y="261" class="mk-lbl-s">3/6 (1~3)｜無倒退</text>
+
+    <!-- G <-> C -->
+    <path d="M 176 204 L 176 126" class="mk-strong"/>
+    <rect x="86" y="154" width="84" height="18" class="mk-bg-pill"/><text x="128" y="167" class="mk-lbl-s">4/6 回家</text>
+    <path d="M 202 124 L 202 202" class="mk-weak"/>
+    <rect x="208" y="154" width="50" height="17" class="mk-bg-pill"/><text x="233" y="167" class="mk-lbl-m">1/6</text>
+
+    <!-- Diagonals (C<->F and Am<->G) -->
+    <path d="M 222 108 Q 395 142, 518 220" class="mk-mid"/>
+    <rect x="380" y="135" width="70" height="15" class="mk-bg-pill"/><text x="415" y="147" class="mk-lbl-m">C→F 2/6</text>
+    <path d="M 514 228 Q 345 190, 224 114" class="mk-mid"/>
+    <rect x="285" y="176" width="70" height="15" class="mk-bg-pill"/><text x="320" y="188" class="mk-lbl-m">F→C 2/6</text>
+
+    <path d="M 222 220 Q 355 138, 514 106" class="mk-mid"/>
+    <rect x="266" y="133" width="90" height="15" class="mk-bg-pill"/><text x="311" y="145" class="mk-lbl-m">G→Am 2/6</text>
+    <path d="M 518 114 Q 390 198, 226 228" class="mk-mid"/>
+    <rect x="378" y="187" width="84" height="15" class="mk-bg-pill"/><text x="420" y="199" class="mk-lbl-m">Am→G 2/6</text>
+
+    <!-- Nodes -->
+    <circle cx="189" cy="86" r="36" class="mk-node-home"/>
+    <text x="189" y="84" class="mk-node-tw">C</text>
+    <text x="189" y="100" class="mk-node-subw">家（狀態 1）</text>
+
+    <circle cx="551" cy="86" r="36" class="mk-node"/>
+    <text x="551" y="84" class="mk-node-t">Am</text>
+    <text x="551" y="100" class="mk-node-sub">抒情（狀態 2）</text>
+
+    <circle cx="551" cy="242" r="36" class="mk-node"/>
+    <text x="551" y="240" class="mk-node-t">F</text>
+    <text x="551" y="256" class="mk-node-sub">鋪陳（狀態 3）</text>
+
+    <circle cx="189" cy="242" r="36" class="mk-node"/>
+    <text x="189" y="240" class="mk-node-t">G</text>
+    <text x="189" y="256" class="mk-node-sub">張力（狀態 4）</text>
+
+    <text x="370" y="299" class="mk-node-sub">每一和弦箭頭離開機率總和皆為 1（6 個骰面）：G 有 4/6 強烈回 C、2/6 假終止去 Am、0 倒退回 F</text>
+  </svg>
+</div>
+
+寫成矩陣（直行順序為目前的 \`C, Am, F, G\`）：
+$$T_1 = \\frac{1}{6}\\begin{bmatrix} 1 & 1 & 2 & 4 \\\\ 2 & 0 & 1 & 2 \\\\ 2 & 3 & 0 & 0 \\\\ 1 & 2 & 3 & 0 \\end{bmatrix}, \\qquad T_2 = \\frac{1}{6}\\begin{bmatrix} 0 & 1 & 1 & 2 \\\\ 4 & 1 & 3 & 4 \\\\ 1 & 3 & 0 & 0 \\\\ 1 & 1 & 2 & 0 \\end{bmatrix}, \\qquad T_3 = \\frac{1}{4}\\begin{bmatrix} 1 & 1 & 1 & 1 \\\\ 1 & 1 & 1 & 1 \\\\ 1 & 1 & 1 & 1 \\\\ 1 & 1 & 1 & 1 \\end{bmatrix}$$
+- **$T_1$（明亮大調）**：\`G → C\` 佔 $\\frac{4}{6}$ 強調回家、\`Am → F → G\` 推動進行，完全避免 \`G → F\` 倒退感。
+- **$T_2$（憂鬱小調）**：只把 \`C、F、G\` 三行往 \`Am\` 的權重拉高，\`Am\` 成為中心。
+- **$T_3$（完全亂跳對照）**：每格皆 $\\frac{1}{4}$，沒有任何樂理偏好。
+
+---
+
+### 三、 穩定狀態對照：改機率，真的會換情緒
+計算 $X_k = T^k X_0$（從 \`C\` 出發，$X_0 = [1, 0, 0, 0]^\\top$），拉到 $k = 20$ 時就會貼近各規則的穩定狀態：
+
+<div class="piano-card">
+  <svg class="piano-svg" viewBox="0 0 740 222" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <style>
+        .st-t { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .st-lbl { font-size: 12.5px; font-weight: 700; fill: #2b2723; text-anchor: end; font-family: -apple-system, sans-serif; }
+        .st-val { font-size: 11px; fill: #45403a; font-family: ui-monospace, monospace; }
+        .st-b1 { fill: #456854; rx: 3; }
+        .st-b2 { fill: #c06933; rx: 3; }
+        .st-leg { font-size: 11.5px; fill: #45403a; font-family: -apple-system, sans-serif; }
+        .st-grid { stroke: #e5ded3; stroke-width: 1; stroke-dasharray: 3,3; }
+      </style>
+    </defs>
+    <text x="370" y="22" class="st-t">長期穩定狀態比例：明亮大調 T₁ vs. 憂鬱小調 T₂</text>
+    <!-- Legend -->
+    <rect x="235" y="34" width="14" height="10" class="st-b1"/><text x="255" y="43" class="st-leg">T₁ 明亮大調（C 最高）</text>
+    <rect x="405" y="34" width="14" height="10" class="st-b2"/><text x="425" y="43" class="st-leg">T₂ 憂鬱小調（Am 最高）</text>
+    <!-- Grid lines: x=110 (0%) to x=610 (50%) => 10px per 1% -->
+    <line x1="110" y1="56" x2="110" y2="196" stroke="#b5ada4" stroke-width="1.2"/>
+    <line x1="210" y1="56" x2="210" y2="196" class="st-grid"/>
+    <line x1="310" y1="56" x2="310" y2="196" class="st-grid"/>
+    <line x1="410" y1="56" x2="410" y2="196" class="st-grid"/>
+    <line x1="510" y1="56" x2="510" y2="196" class="st-grid"/>
+    <line x1="610" y1="56" x2="610" y2="196" class="st-grid"/>
+    <text x="110" y="212" class="st-val" text-anchor="middle">0%</text>
+    <text x="210" y="212" class="st-val" text-anchor="middle">10%</text>
+    <text x="310" y="212" class="st-val" text-anchor="middle">20%</text>
+    <text x="410" y="212" class="st-val" text-anchor="middle">30%</text>
+    <text x="510" y="212" class="st-val" text-anchor="middle">40%</text>
+    <text x="610" y="212" class="st-val" text-anchor="middle">50%</text>
+    <!-- C: 32.2% vs 16.8% -->
+    <text x="98" y="80" class="st-lbl">C（家）</text>
+    <rect x="110" y="61" width="322" height="14" class="st-b1"/><text x="438" y="72" class="st-val">32.2%</text>
+    <rect x="110" y="78" width="168" height="14" class="st-b2"/><text x="284" y="89" class="st-val">16.8%</text>
+    <!-- Am: 22.3% vs 41.8% -->
+    <text x="98" y="114" class="st-lbl">Am（抒情）</text>
+    <rect x="110" y="96" width="223" height="14" class="st-b1"/><text x="339" y="107" class="st-val">22.3%</text>
+    <rect x="110" y="113" width="418" height="14" class="st-b2"/><text x="534" y="124" class="st-val">41.8%</text>
+    <!-- F: 21.9% vs 23.7% -->
+    <text x="98" y="149" class="st-lbl">F（鋪陳）</text>
+    <rect x="110" y="131" width="219" height="14" class="st-b1"/><text x="335" y="142" class="st-val">21.9%</text>
+    <rect x="110" y="148" width="237" height="14" class="st-b2"/><text x="353" y="159" class="st-val">23.7%</text>
+    <!-- G: 23.7% vs 17.7% -->
+    <text x="98" y="184" class="st-lbl">G（張力）</text>
+    <rect x="110" y="166" width="237" height="14" class="st-b1"/><text x="353" y="177" class="st-val">23.7%</text>
+    <rect x="110" y="183" width="177" height="14" class="st-b2"/><text x="293" y="194" class="st-val">17.7%</text>
+  </svg>
+</div>
+
+---
+
+### 四、 在 Desmos 用遞迴函數把矩陣真的彈出來（免登入、免 Ticker）
+1. **擲 16 小節的 6 面骰子**：\`D = floor(6 · random(16, s)) + 1\`（\`1 ~ 6\` 整數）。
+2. **用累積機率把骰面點數對照到矩陣 \`T\` 的第 \`i\` 行**：
+   取中點 \`(d - 0.5) / 6\`（剛好落在 6 等分區間正中央，避免浮點誤差）：
+   $$g(i, d) = \\begin{cases} 1, & \\frac{d-0.5}{6} < T[1; i] \\\\ 2, & \\frac{d-0.5}{6} < T[1; i] + T[2; i] \\\\ 3, & \\frac{d-0.5}{6} < T[1; i] + T[2; i] + T[3; i] \\\\ 4, & \\text{其他} \\end{cases}$$
+3. **兩行遞迴走出整條和弦路徑 \`H\`**：
+   $$h(1) = 1, \\qquad h(k) = g\\big(h(k - 1), \\; D[k]\\big)$$
+   $$H = [h(k) \\text{ for } k = [1 \\dots 16]]$$
+4. **把理論穩定狀態與「這首 16 小節的實測比例」畫在同一張圖**：
+   $$P_{\\text{obs}} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\text{ for } i = [1, 2, 3, 4]\\right]$$
+   拉動種子 \`s\` 時，每次播放的和弦路徑 \`H\` 都會重洗，實測點會跟著上下浮動，但平均分布會圍繞著理論穩定狀態 $T^{20} X_0$。
+
+---
+
+### 五、 轉移矩陣的真實限制：沒有「第幾小節」的感覺
+仔細聽跑出來的 16 小節，有時第 16 小節會剛好停在緊張的 **G** 或 **F**，聽起來像唱到一半還沒收尾。
+這是**齊次馬可夫鏈本身的數學限制**：它只記得「上一小節是誰」，不知道「現在是不是最後一小節」。常見解法有兩種：
+1. 規定播滿 8 或 16 小節後，下一次回到 **C** 才結束（或強制最後一小節改為 **C**）。
+2. 回到 \`5-5\` 莫札特骰子遊戲的做法，幫「每一小節」各自規劃功能表，讓起承轉合被固定下來。
+      `,
+      tasks: [
+        "1. 手算驗證 2×2 熱身題：確認 $T_{2\\times 2} = \\begin{bmatrix} 3/6 & 4/6 \\\\ 3/6 & 2/6 \\end{bmatrix}$ 的穩定狀態為 $C = \\frac{4}{7} \\approx 57.1\\%$、$G = \\frac{3}{7} \\approx 42.9\\%$。",
+        "2. 切換情緒對比：在 Desmos 依序將 \`T\` 設為 \`T_1\`（明亮大調）、\`T_2\`（憂鬱小調）與 \`T_3\`（完全亂跳），各拉動種子 \`s\` 聽 3 輪，感受三者的和弦張力與情緒差異。",
+        "3. 觀察比例 vs. 旋律：比較畫面上「理論穩定狀態點」與「實測 16 小節比例點」，思考為什麼 16 小節時兩者會有差距，以及若改成 64 小節會發生什麼變化。"
+      ],
+      formula: `// 音高與鋼琴分解和弦轉位（1=C, 2=Am, 3=F, 4=G）
+f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}
+R_0 = [-12, -3, -7, -5]
+A_1 = [0, 0, 0, -1]
+A_2 = [4, 4, 5, 2]
+A_3 = [7, 9, 9, 7]
+
+// 三組 4×4 轉移矩陣（直行順序：C, Am, F, G）
+T_1 = \\frac{1}{6}\\begin{bmatrix}1&1&2&4\\\\2&0&1&2\\\\2&3&0&0\\\\1&2&3&0\\end{bmatrix}
+T_2 = \\frac{1}{6}\\begin{bmatrix}0&1&1&2\\\\4&1&3&4\\\\1&3&0&0\\\\1&1&2&0\\end{bmatrix}
+T_3 = \\frac{1}{4}\\begin{bmatrix}1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\\\1&1&1&1\\end{bmatrix}
+T = T_1
+
+// 擲 16 顆骰子與兩行遞迴產生和弦路徑 H
+s = 1
+D = \\operatorname{floor}(6 \\cdot \\operatorname{random}(16, s)) + 1
+g(i, d) = \\left\\{\\frac{d-0.5}{6} < T[1;i] : 1, \\frac{d-0.5}{6} < T[1;i]+T[2;i] : 2, \\frac{d-0.5}{6} < T[1;i]+T[2;i]+T[3;i] : 3, 4\\right\\}
+h(1) = 1
+h(k) = g(h(k - 1), D[k])
+H = [h(k) \\operatorname{for} k = [1...16]]
+
+// 播放（每小節 4 拍：1 → 2 → 3 → 2 分解和弦＋第 1 拍低音根音）
+t = 1
+p = \\operatorname{mod}(\\operatorname{floor}(t - 1), 64) + 1
+m = \\operatorname{floor}\\left(\\frac{p - 1}{4}\\right) + 1
+b = \\operatorname{mod}(p - 1, 4) + 1
+c = H[m]
+arp = \\{b=1: A_1[c], b=2: A_2[c], b=3: A_3[c], A_2[c]\\}
+u = t - \\operatorname{floor}(t)
+\\operatorname{tone}(f(arp), \\{u > 0.88 : 0, 0.28\\})
+\\operatorname{tone}(f(R_0[c]), 0.18)
+
+// 理論穩定狀態 vs 實測比例
+X_0 = \\begin{bmatrix}1\\\\0\\\\0\\\\0\\end{bmatrix}
+k = 20
+X_k = T^k \\cdot X_0
+Y_{theo} = [X_k[1;1], X_k[2;1], X_k[3;1], X_k[4;1]]
+Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for} i = [1, 2, 3, 4]\\right]`,
+      tips: `
+- **Desmos 矩陣索引使用分號 \`;\`**：寫成 \`T[1; i]\` 代表第 \`1\` 列第 \`i\` 行，不能寫成逗號。
+- **為什麼不用 \`T = {v=1: T_1, ...}\`？**：Desmos 的分段大括號 \`{ }\` 不支援回傳矩陣，要切換情緒時直接把 \`T = T_1\` 改成 \`T = T_2\` 或 \`T = T_3\` 即可。
+- **記得每一直行和為 1**：如果你想自己改寫 \`T\` 創造新情緒，改完務必檢查每一「行（Column）」加起來是否等於 1，否則 \`g(i, d)\` 的機率分配就會偏移。
+- **大數法則現象**：16 小節的實測比例偶爾會跟穩定狀態差 10% 左右，這是正常抽樣誤差；多換幾組種子 \`s\` 觀察，平均值就會貼近理論點。
+      `,
+      worksheet: {
+        title: "隨堂學習單：和弦轉移矩陣實驗",
+        questions: [
+          {
+            id: "q1_two_state_chord",
+            title: "兩和弦熱身與穩定狀態的意義",
+            type: "textarea",
+            prompt: "假設世界只剩 \`C\` 與 \`G\` 兩個和弦，轉移矩陣為 $T_{2\\times 2} = \\begin{bmatrix} 3/6 & 4/6 \\\\ 3/6 & 2/6 \\end{bmatrix}$。\n1. 手算求出穩定狀態 $(x, y)$。\n2. 請用一句白話解釋這組數字在音樂上的意義（提示：不要寫成「最後音樂只剩 C」）。",
+            placeholder: "請寫出計算過程、穩定狀態比例與白話意義...",
+            solution: "**1.** 依 $\\frac{3}{6}x + \\frac{4}{6}y = x$ 得 $\\frac{3}{6}x = \\frac{4}{6}y \\Rightarrow 3x = 4y$，代入 $x + y = 1$ 得 $x = \\frac{4}{7} \\approx 57.1\\%$、$y = \\frac{3}{7} \\approx 42.9\\%$。\n**2.** 白話意義：每小節依然會隨機在 \`C\` 和 \`G\` 之間跳動，不會卡死在同一個和弦；但如果播很多小節再統計，大約會有 57% 的小節落在 \`C\`、43% 落在 \`G\`。",
+            formatAnswer: (ans) => `兩和弦穩定狀態與意義：\n• 學生回答：${ans}\n• 參考解析：C = 4/7 (57.1%), G = 3/7 (42.9%)；收斂的是長期比例，不是停在單一和弦。`
+          },
+          {
+            id: "q2_mood_comparison",
+            title: "聽感對照：T₁、T₂ 與 T₃",
+            type: "textarea",
+            prompt: "分別試聽明亮大調 $T_1$、憂鬱小調 $T_2$ 與完全亂跳 $T_3$（各拉動種子 $s$ 多聽幾輪），簡要比較三者在「情緒明暗」與「和弦推進順暢度（例如 \`G → F\`）」上的差別。",
+            placeholder: "請寫下 T₁、T₂、T₃ 的聽感比較...",
+            solution: "$T_1$ 因 \`C\` 比例最高（32.2%）且 \`G → C\` 佔 4/6，聽起來明亮、有明確回家感；$T_2$ 因 \`Am\` 比例最高（41.8%），情緒明顯轉為抒情憂鬱；$T_3$ 隨機均勻跳躍，常出現 \`G → F\` 鬆掉感或連續停在同一個和弦，缺乏方向性。",
+            formatAnswer: (ans) => `三組轉移矩陣聽感對照：\n• 學生回答：${ans}\n• 參考要點：T₁ 明亮有回家感、T₂ 偏憂鬱抒情、T₃ 缺乏方向感且易鬆掉。`
+          },
+          {
+            id: "q3_ending_limit",
+            title: "為什麼常唱到一半沒收尾感？",
+            type: "textarea",
+            prompt: "轉移矩陣跑完 16 小節時，偶爾會剛好停在緊張的 \`G\` 或鋪陳的 \`F\`，聽起來像還沒講完話就被切斷。\n請說明這是轉移矩陣的什麼特性造成的，並提出一種你覺得合理的修改規則（可以對照 \`5-5\` 的做法）。",
+            placeholder: "請說明原因與你的修改方法...",
+            solution: "原因：齊次轉移矩陣只看「上一小節是什麼和弦」，沒有記錄「現在是第幾小節」，因此第 16 小節不會自動偏向收在 \`C\`。\n修改方式範例：① 播滿 16 小節後繼續走，直到下一次擲到 \`C\` 才停止；② 強制規定第 16 小節直接回到 \`C\`（或在最後一小節改用另一張專門回 \`C\` 的規則表）；③ 仿照 \`5-5\` 幫每個小節位置各自指定功能。",
+            formatAnswer: (ans) => `轉移矩陣結尾限制：\n• 學生回答：${ans}\n• 參考解析：矩陣只看上一狀態、不管小節編號；可改為回到 C 才結束，或最後一小節強制收在 C。`
+          }
+        ]
+      }
     },
 
 
