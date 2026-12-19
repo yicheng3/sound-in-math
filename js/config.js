@@ -245,59 +245,59 @@ const COURSE_CONFIG = {
       items: [
         {
           name: "範本1（春日影）",
-          url: "https://www.desmos.com/calculator/oawsmfzdyj"
+          url: "https://www.desmos.com/calculator/eqrjgljtbl"
         },
         {
           name: "範本2（誰會被騙）",
-          url: "https://www.desmos.com/calculator/lp4hwddbnf"
+          url: "https://www.desmos.com/calculator/49qdr6bckt"
         },
         {
-          name: "範本3（魷魚）",
-          url: "https://www.desmos.com/calculator/jsesxbjozc"
+          name: "範本3（魷魚魷魚起來）",
+          url: "https://www.desmos.com/calculator/ij2sfiwqwf"
         },
         {
           name: "範本4（MiSolSolSiDoSiLaSol）", // 周杰倫《晴天》
-          url: "https://www.desmos.com/calculator/to5wiloqm1"
+          url: "https://www.desmos.com/calculator/h3gzrsl7fo"
         },
         {
           name: "範本5（夜曲）", // 周杰倫《夜曲》
-          url: "https://www.desmos.com/calculator/epdotz9bwv"
+          url: "https://www.desmos.com/calculator/kwnwhjzsvu"
         },
         {
           name: "範本6（富士山下）", // 陳奕迅《富士山下》
-          url: "https://www.desmos.com/calculator/zmnmer6isw"
+          url: "https://www.desmos.com/calculator/1h3az1wzog"
         },
         {
           name: "範本7（灌籃高手）", // 灌籃高手《好想大聲說喜歡你》
-          url: "https://www.desmos.com/calculator/yqslxylj5o"
+          url: "https://www.desmos.com/calculator/73vgbjf65t"
         },
         {
           name: "範本8（大笨蛋）", // 胡夏《那些年》
-          url: "https://www.desmos.com/calculator/f4i6zl5u7c"
+          url: "https://www.desmos.com/calculator/z0qr0ymlnc"
         },
         {
           name: "範本9（左手右手）", // TFBOYS《青春修煉手冊》
-          url: "https://www.desmos.com/calculator/uic8zjpqnx"
+          url: "https://www.desmos.com/calculator/0zfhpkhj13"
         },
         {
           name: "範本10（壞蘋果）", // 東方 Project《Bad Apple!!》
-          url: "https://www.desmos.com/calculator/t0epzawmtr"
+          url: "https://www.desmos.com/calculator/lujiqahs5p"
         },
         {
           name: "範本11（風箏）", // 2012 高中畢業歌《風箏》
-          url: "https://www.desmos.com/calculator/bstrkfaa9n"
+          url: "https://www.desmos.com/calculator/heknucfuqx"
         },
         {
           name: "範本12（可愛）", // HoneyWorks《可愛くてごめん》
-          url: "https://www.desmos.com/calculator/sfgdiv862v"
+          url: "https://www.desmos.com/calculator/wpxm2fvxoz"
         },
         {
           name: "範本13（我喜歡你）", // 芒果醬 Mango Jump《我喜歡你》
-          url: "https://www.desmos.com/calculator/yezjxnmigr"
+          url: "https://www.desmos.com/calculator/zlkyszqykw"
         },
         {
           name: "範本14（不在乎）", // icyball 冰球樂團《不在乎》
-          url: "https://www.desmos.com/calculator/5p85x2xqsf"
+          url: "https://www.desmos.com/calculator/rdbqjooe7i"
         },
         {
           name: "範本15（rushE）", // Sheet Music Boss《Rush E》
@@ -477,11 +477,11 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             prompt: `先看下方 5 首作品的名稱猜猜看是哪幾首歌，再點進去播放確認，記錄你猜中了幾首：
 
 <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">
-  <a href="https://www.desmos.com/calculator/lp4hwddbnf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">誰會被騙 ↗</a>
-  <a href="https://www.desmos.com/calculator/jsesxbjozc" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">魷魚 ↗</a>
-  <a href="https://www.desmos.com/calculator/to5wiloqm1" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">MiSolSolSiDoSiLaSol ↗</a>
-  <a href="https://www.desmos.com/calculator/f4i6zl5u7c" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">大笨蛋 ↗</a>
-  <a href="https://www.desmos.com/calculator/uic8zjpqnx" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">左手右手 ↗</a>
+  <a href="https://www.desmos.com/calculator/49qdr6bckt" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">誰會被騙 ↗</a>
+  <a href="https://www.desmos.com/calculator/ij2sfiwqwf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">魷魚魷魚起來 ↗</a>
+  <a href="https://www.desmos.com/calculator/h3gzrsl7fo" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">MiSolSolSiDoSiLaSol ↗</a>
+  <a href="https://www.desmos.com/calculator/z0qr0ymlnc" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">大笨蛋 ↗</a>
+  <a href="https://www.desmos.com/calculator/0zfhpkhj13" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">左手右手 ↗</a>
 </div>`,
             options: [
               "一首都沒有ＱＡＱ（0 首）",
@@ -492,7 +492,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             ],
             solution: `5 首旋律分別是：
 - **誰會被騙**：《Rickroll》（Never Gonna Give You Up）
-- **魷魚**：米津玄師《Lemon》
+- **魷魚魷魚起來**：米津玄師《Lemon》
 - **MiSolSolSiDoSiLaSol**：周杰倫《晴天》
 - **大笨蛋**：胡夏《那些年》
 - **左手右手**：TFBOYS《青春修煉手冊》
