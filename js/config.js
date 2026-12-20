@@ -285,7 +285,7 @@ const COURSE_CONFIG = {
         },
         {
           name: "風箏", // 2012 高中畢業歌《風箏》
-          url: "https://www.desmos.com/calculator/heknucfuqx"
+          url: "https://www.desmos.com/calculator/g7vs92utra"
         },
         {
           name: "可愛", // HoneyWorks《可愛くてごめん》
