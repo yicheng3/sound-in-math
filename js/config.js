@@ -273,7 +273,7 @@ const COURSE_CONFIG = {
         },
         {
           name: "大笨蛋", // 胡夏《那些年》
-          url: "https://www.desmos.com/calculator/z0qr0ymlnc"
+          url: "https://www.desmos.com/calculator/6ut9zmxsxq"
         },
         {
           name: "左手右手", // TFBOYS《青春修煉手冊》
@@ -484,7 +484,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
   <a href="https://www.desmos.com/calculator/49qdr6bckt" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">誰會被騙 ↗</a>
   <a href="https://www.desmos.com/calculator/ij2sfiwqwf" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">魷魚魷魚起來 ↗</a>
   <a href="https://www.desmos.com/calculator/h3gzrsl7fo" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">MiSolSolSiDoSiLaSol ↗</a>
-  <a href="https://www.desmos.com/calculator/z0qr0ymlnc" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">大笨蛋 ↗</a>
+  <a href="https://www.desmos.com/calculator/6ut9zmxsxq" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">大笨蛋 ↗</a>
   <a href="https://www.desmos.com/calculator/0zfhpkhj13" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">左手右手 ↗</a>
 </div>`,
             options: [
