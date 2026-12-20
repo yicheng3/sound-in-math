@@ -302,6 +302,10 @@ const COURSE_CONFIG = {
         {
           name: "rushE", // Sheet Music Boss《Rush E》
           url: "https://www.desmos.com/calculator/aqtevlg4kc"
+        },
+        {
+          name: "戀愛ing", // 五月天《戀愛ing》
+          url: "https://www.desmos.com/calculator/y5ykkkrcdu"
         }
       ]
     }
