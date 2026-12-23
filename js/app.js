@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     homeEl.className = `sidebar-home-item ${currentUnitId === 'home' ? 'active' : ''}`;
     homeEl.id = 'nav-item-home';
     homeEl.innerHTML = `
-      <span class="sidebar-home-text">課程首頁與使用導引</span>
+      <span class="sidebar-home-text">課程首頁</span>
     `;
     homeEl.addEventListener('click', () => {
       switchUnit('home');
@@ -403,10 +403,50 @@ document.addEventListener('DOMContentLoaded', () => {
     return outputHtml;
   }
 
-  // 2.2 KaTeX 全域渲染調度器（防範 CDN 延遲、動態切換與異步排程）
+  // 2.2 KaTeX 全域渲染調度器（偵測 MathML Core 以套用 CuteNote 手寫數學字型，不支援時自動退回 KaTeX HTML）
+  let _mathmlCoreSupported = null;
+  function supportsMathMLCore() {
+    if (_mathmlCoreSupported !== null) return _mathmlCoreSupported;
+    try {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;top:-9999px;left:-9999px;visibility:hidden;pointer-events:none;';
+      probe.innerHTML = '<math xmlns="http://www.w3.org/1998/Math/MathML"><mspace height="23px" width="77px"></mspace></math>';
+      document.body.appendChild(probe);
+      const mspace = probe.firstElementChild && probe.firstElementChild.firstElementChild;
+      const rect = mspace ? mspace.getBoundingClientRect() : null;
+      document.body.removeChild(probe);
+      _mathmlCoreSupported = !!(rect && Math.abs(rect.height - 23) <= 1.5 && Math.abs(rect.width - 77) <= 1.5);
+    } catch (e) {
+      _mathmlCoreSupported = false;
+    }
+    if (_mathmlCoreSupported) {
+      document.documentElement.classList.add('mathml-cutenote');
+    }
+    return _mathmlCoreSupported;
+  }
+
+  function polishCuteNoteMath(container) {
+    const ns = 'http://www.w3.org/1998/Math/MathML';
+    container.querySelectorAll('math').forEach(mathEl => {
+      if (mathEl.dataset.cutenotePolished) return;
+      mathEl.dataset.cutenotePolished = '1';
+      // 讓根號內容左右略留空隙，避免貼到根號筆畫
+      mathEl.querySelectorAll('msqrt').forEach(root => {
+        const startSpace = document.createElementNS(ns, 'mspace');
+        startSpace.setAttribute('width', '0.08em');
+        const endSpace = document.createElementNS(ns, 'mspace');
+        endSpace.setAttribute('width', '0.06em');
+        root.insertBefore(startSpace, root.firstChild);
+        root.appendChild(endSpace);
+      });
+    });
+  }
+
   function triggerMathRender(targetElement) {
     const el = targetElement || document.getElementById('main-content');
     if (!el) return;
+
+    const useMathML = supportsMathMLCore();
 
     function render() {
       if (typeof window.renderMathInElement === 'function') {
@@ -417,8 +457,12 @@ document.addEventListener('DOMContentLoaded', () => {
             { left: '\\(', right: '\\)', display: false },
             { left: '\\[', right: '\\]', display: true }
           ],
+          output: useMathML ? 'mathml' : 'htmlAndMathml',
           throwOnError: false
         });
+        if (useMathML) {
+          polishCuteNoteMath(el);
+        }
         return true;
       }
       return false;
@@ -460,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (q.type === 'textarea') {
         inputFieldHtml = `
           <div class="ws-input-container">
-            <textarea class="ws-textarea-input" id="ws-ans-${unit.id}-${q.id}" data-qid="${q.id}" rows="3" placeholder="${escapeHtml(q.placeholder || '請在此記錄你的觀察與聽感...')}"></textarea>
+            <textarea class="ws-textarea-input" id="ws-ans-${unit.id}-${q.id}" data-qid="${q.id}" rows="3" placeholder="${escapeHtml(q.placeholder || '寫下你聽到的聲音變化和想法...')}"></textarea>
           </div>
         `;
       } else {
@@ -503,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="badge ws-badge">線上作答</span>
           </div>
           <div class="ws-save-status" id="ws-save-status-${unit.id}">
-            <span class="save-text">已自動存檔於本機</span>
+            <span class="save-text">已自動暫存</span>
           </div>
         </div>
 
@@ -516,9 +560,9 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- 個人 Desmos 實驗存檔連結 (僅在指定需要繳交存檔的單元顯示) -->
           ${ws.requireDesmosLink ? `
             <div class="ws-desmos-share-box">
-              <div class="ws-desmos-share-title">個人 Desmos 實驗作品存檔連結</div>
+              <div class="ws-desmos-share-title">貼上你的 Desmos 作品連結</div>
               <p class="ws-desmos-share-desc">
-                在 Desmos 分頁點擊右上角「儲存（Save）」，並點擊分享按鈕複製作品短網址貼於此處：
+                在 Desmos 右上角按「儲存（Save）」，再點分享按鈕複製網址貼在下面：
               </p>
               <input type="url" class="ws-text-input ws-desmos-input" id="ws-desmos-link-${unit.id}" placeholder="https://www.desmos.com/calculator/..." data-qid="desmos_link">
             </div>
@@ -527,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- 底部功能按鈕 -->
           <div class="ws-toolbar">
             <button type="button" class="btn-ws-copy" id="btn-ws-copy-${unit.id}">
-              <span>一鍵複製完整作答報告（貼至 Google 表單或 Classroom 繳交）</span>
+              <span>複製全部作答內容（貼到 Google 表單或 Classroom 繳交）</span>
             </button>
             <button type="button" class="btn-ws-reset" id="btn-ws-reset-${unit.id}">
               <span>清空本單元重填</span>
@@ -661,7 +705,7 @@ document.addEventListener('DOMContentLoaded', () => {
           resEl.textContent = '✅ 完全正確！';
         } else {
           resEl.className = 'ws-check-result try-again';
-          resEl.textContent = '💡 答案不符，請重新檢查或參考下方解析。';
+          resEl.textContent = '💡 答案不太一樣，再檢查一下，或點開下面解析看看。';
         }
       });
     });
@@ -713,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (q.expected && hasAns) {
               const isMatch = isWorksheetAnswerMatch(q.expected, rawAns);
               lines.push(``);
-              lines.push(`（核對結果：${isMatch ? '✅ 完全正確' : '💡 答案不符，建議查看參考解析'}）`);
+              lines.push(`（核對結果：${isMatch ? '✅ 完全正確' : '💡 答案不太一樣，可參考解析'}）`);
             }
 
             lines.push(`----------------------------------------------------------------------`);
@@ -731,7 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lines.push(`（由《音符中的數學》線上講義匯出，可直接貼至 Google 表單或 Classroom 繳交）`);
 
         copyToClipboard(lines.join('\n'));
-        showToast('已複製完整作答報告，可直接貼至 Google 表單或 Classroom 繳交');
+        showToast('已複製全部作答內容，可以直接貼到 Google 表單或 Classroom 繳交');
       });
     }
 
@@ -925,7 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ` : `
           <a class="btn-nav-unit" href="#home">
             <span class="nav-unit-dir">← 回課程首頁</span>
-            <span class="nav-unit-title">首頁與使用導引</span>
+            <span class="nav-unit-title">課程首頁</span>
           </a>
         `}
 
@@ -988,15 +1032,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3.5 渲染課程首頁與使用導引
   function renderHome() {
-    document.title = '音符中的數學 | 課程首頁與使用導引';
+    document.title = '音符中的數學 | 課程首頁';
 
     // 模組白話介紹表
     const moduleDescriptions = {
       "module-1": "認識聲音的音高、頻率與振幅，在 Desmos 發出第一個聲音。",
       "module-2": "從畢達哥拉斯五度相生律到十二平均律，算出一個八度內 12 個半音的頻率（含樂理與純律補充）。",
-      "module-3": "把簡譜寫成音名列表，熟悉 Desmos 下標與編曲操作技巧，並用指數律完成全曲升降 Key 移調。",
-      "module-4": "利用週期函數、高斯符號與指數衰減，做出自動斷音、敲擊顆粒感與自然餘音。",
-      "module-5": "各自獨立的數學音樂應用：幾何對稱卡農、聽圖發聲、薛帕德無限音階、下落式音遊、音樂骰子遊戲與和弦轉移矩陣，可依課堂時間與興趣自由挑選操作。",
+      "module-3": "把簡譜寫成音名列表，練習 Desmos 的下標與編曲寫法，再用指數律幫整首歌升降 Key。",
+      "module-4": "用週期函數、高斯符號跟指數衰減，做出自動斷音、敲擊感和餘音。",
+      "module-5": "這幾節彼此獨立，有對稱卡農、聽圖發聲、薛帕德無限音階、下落式音遊、音樂骰子與和弦轉移矩陣，可以照課堂時間和興趣挑著玩。",
       "module-phys": "從弦與空氣柱的駐波認識泛音，並用正弦波疊加合成不同樂器的音色與波形。"
     };
 
@@ -1048,7 +1092,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span>Desmos 常用操作</span>
             </a>
             <a href="#home-guide" class="btn-hero-guide" id="btn-scroll-guide">
-              <span>查看上課方式與用法說明</span>
+              <span>上課怎麼用這份講義</span>
             </a>
           </div>
         </header>
@@ -1096,12 +1140,12 @@ document.addEventListener('DOMContentLoaded', () => {
               <p class="feature-desc">每個單元有 3～5 個操作步驟，完成一項就打勾一項，方便對照進度。</p>
             </div>
             <div class="feature-card">
-              <h3 class="feature-title">線上學習單與即時核對</h3>
-              <p class="feature-desc">部分單元附有隨堂學習單，填完後可按「核對答案」檢查，或點開折疊框查看參考解析。</p>
+              <h3 class="feature-title">線上學習單</h3>
+              <p class="feature-desc">部分單元附有隨堂學習單，填完後可以按「核對答案」檢查，或點開下面看參考解析。</p>
             </div>
             <div class="feature-card">
-              <h3 class="feature-title">自動存檔與複製繳交</h3>
-              <p class="feature-desc">填答內容會自動保存在目前瀏覽器；寫完後按「一鍵複製完整作答報告」，即可直接貼到 Google 表單或 Classroom 繳交。</p>
+              <h3 class="feature-title">自動暫存、複製繳交</h3>
+              <p class="feature-desc">寫過的內容會自動存在瀏覽器裡；寫完按「複製全部作答內容」，就可以直接貼到 Google 表單或 Classroom 繳交。</p>
             </div>
           </div>
         </section>
@@ -1191,7 +1235,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <nav class="unit-nav-footer">
         <a class="btn-nav-unit" href="#home">
           <span class="nav-unit-dir">← 回課程首頁</span>
-          <span class="nav-unit-title">首頁與使用導引</span>
+          <span class="nav-unit-title">課程首頁</span>
         </a>
         <a class="btn-nav-unit" style="text-align: right;" href="#1-1">
           <span class="nav-unit-dir">前往課程單元 →</span>

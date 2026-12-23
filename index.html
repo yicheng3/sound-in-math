@@ -17,10 +17,11 @@
   <!-- 網站分頁圖示（和紙鼠尾草綠音符 SVG） -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23456854'/%3E%3Cpath d='M42 15v24.5a7.5 7.5 0 1 1-4-6.6V23l-14 3.5v17a7.5 7.5 0 1 1-4-6.6V21.5c0-1.4.95-2.6 2.3-2.93l16.5-4.1C40.55 14.03 42 15.35 42 15z' fill='%23faf8f5'/%3E%3C/svg%3E">
 
-  <!-- 繁體中文字體：芫荽體 Iansui (Google Fonts) -->
+  <!-- 繁體中文字體：芫荽體 Iansui (Google Fonts) + 手寫數學字型 CuteNote -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
+  <link rel="preload" href="fonts/CuteNote-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- KaTeX 數學公式排版函式庫 (CDN) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -28,7 +29,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
   <!-- 課程網站專用樣式 -->
-  <link rel="stylesheet" href="css/style.css?v=7.6">
+  <link rel="stylesheet" href="css/style.css?v=7.7">
 </head>
 <body>
 
@@ -39,7 +40,7 @@
         <span class="btn-sidebar-toggle-icon">☰</span>
         <span class="btn-sidebar-toggle-text">單元目錄</span>
       </button>
-      <a href="#home" class="brand-link" title="回課程首頁與使用導引">
+      <a href="#home" class="brand-link" title="回課程首頁">
         <div class="brand-title">
           <span>音符中的數學</span>
         </div>
@@ -85,8 +86,8 @@
   <div class="toast-msg" id="toast-msg">算式已複製！</div>
 
   <!-- 資料與核心模組載入 -->
-  <script src="js/config.js?v=15.7"></script>
-  <script src="js/app.js?v=12.4"></script>
+  <script src="js/config.js?v=15.8"></script>
+  <script src="js/app.js?v=12.6"></script>
 
 </body>
 </html>
