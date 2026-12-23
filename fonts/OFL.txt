@@ -1,11 +1,9 @@
-Copyright 2020-2024 LXGW (https://github.com/lxgw/kose-font)
-Copyright 2014 Nozomi Seto (https://ja.osdn.net/projects/setofont/)
-Copyright 2022 The Shantell Sans Project Authors (https://github.com/arrowtype/shantell-sans)
-Copyright 2026 CuteNote Project Authors
+Copyright (c) 2024, Chenjing Bu, Daniel Flipo,
+with Reserved Font Name Lete Sans Math.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
 
 
 -----------------------------------------------------------
@@ -21,7 +19,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The

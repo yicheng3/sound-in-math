@@ -403,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return outputHtml;
   }
 
-  // 2.2 KaTeX 全域渲染調度器（偵測 MathML Core 以套用 CuteNote 手寫數學字型，不支援時自動退回 KaTeX HTML）
+  // 2.2 KaTeX 全域渲染調度器（偵測 MathML Core 以套用 Lete Sans Math，不支援時自動退回 KaTeX HTML）
   let _mathmlCoreSupported = null;
   function supportsMathMLCore() {
     if (_mathmlCoreSupported !== null) return _mathmlCoreSupported;
@@ -420,26 +420,9 @@ document.addEventListener('DOMContentLoaded', () => {
       _mathmlCoreSupported = false;
     }
     if (_mathmlCoreSupported) {
-      document.documentElement.classList.add('mathml-cutenote');
+      document.documentElement.classList.add('mathml-custom');
     }
     return _mathmlCoreSupported;
-  }
-
-  function polishCuteNoteMath(container) {
-    const ns = 'http://www.w3.org/1998/Math/MathML';
-    container.querySelectorAll('math').forEach(mathEl => {
-      if (mathEl.dataset.cutenotePolished) return;
-      mathEl.dataset.cutenotePolished = '1';
-      // 讓根號內容左右略留空隙，避免貼到根號筆畫
-      mathEl.querySelectorAll('msqrt').forEach(root => {
-        const startSpace = document.createElementNS(ns, 'mspace');
-        startSpace.setAttribute('width', '0.08em');
-        const endSpace = document.createElementNS(ns, 'mspace');
-        endSpace.setAttribute('width', '0.06em');
-        root.insertBefore(startSpace, root.firstChild);
-        root.appendChild(endSpace);
-      });
-    });
   }
 
   function triggerMathRender(targetElement) {
@@ -460,9 +443,6 @@ document.addEventListener('DOMContentLoaded', () => {
           output: useMathML ? 'mathml' : 'htmlAndMathml',
           throwOnError: false
         });
-        if (useMathML) {
-          polishCuteNoteMath(el);
-        }
         return true;
       }
       return false;

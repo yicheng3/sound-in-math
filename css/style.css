@@ -5,18 +5,18 @@
  * 專為雙視窗（50% 螢幕寬度）與電腦教室長時專注閱讀優化
  */
 
-/* 開源手寫數學字型 CuteNote（SIL OFL 1.1，授權見 fonts/OFL.txt） */
+/* 開源數學字型 Lete Sans Math（SIL OFL 1.1，授權見 fonts/OFL.txt） */
 @font-face {
-  font-family: "CuteNote";
-  src: url("../fonts/CuteNote-Regular.woff2") format("woff2");
+  font-family: "LeteSansMath";
+  src: url("../fonts/LeteSansMath.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "CuteNote";
-  src: url("../fonts/CuteNote-Bold.woff2") format("woff2");
+  font-family: "LeteSansMath";
+  src: url("../fonts/LeteSansMath-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -956,21 +956,21 @@ body.dark-mode .scale-table th {
 }
 
 /* =========================================================
- * CuteNote 手寫數學字型（搭配瀏覽器原生 MathML Core）
+ * Lete Sans Math 開源數學字型（搭配瀏覽器原生 MathML Core）
  * 舊版瀏覽器若不支援 MathML Core，會自動退回上方 KaTeX HTML 規則
  * ========================================================= */
-html.mathml-cutenote .katex,
-html.mathml-cutenote body.large-font .katex {
-  font-family: "CuteNote", "Iansui", "PingFang TC", "Microsoft JhengHei", math, sans-serif;
+html.mathml-custom .katex,
+html.mathml-custom body.large-font .katex {
+  font-family: "LeteSansMath", "Iansui", "PingFang TC", "Microsoft JhengHei", math, sans-serif;
   font-size: 1.06em;
   line-height: 1.35;
 }
 
-html.mathml-cutenote .math-display {
+html.mathml-custom .math-display {
   padding: 0.2rem 0.25rem 0.45rem;
 }
 
-html.mathml-cutenote .katex:has(> math[display="block"]) {
+html.mathml-custom .katex:has(> math[display="block"]) {
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
@@ -979,94 +979,73 @@ html.mathml-cutenote .katex:has(> math[display="block"]) {
   text-align: center;
 }
 
-html.mathml-cutenote .math-display .katex:has(> math[display="block"]) {
+html.mathml-custom .math-display .katex:has(> math[display="block"]) {
   margin: 0;
   padding: 0.1rem 0.1rem 0.2rem;
 }
 
-html.mathml-cutenote math {
-  font-family: "CuteNote", "Iansui", "PingFang TC", "Microsoft JhengHei", math, sans-serif;
+html.mathml-custom math {
+  font-family: "LeteSansMath", "Iansui", "PingFang TC", "Microsoft JhengHei", math, sans-serif;
   font-weight: inherit;
   color: inherit;
   math-style: compact;
 }
 
-html.mathml-cutenote math[display="block"] {
+html.mathml-custom math[display="block"] {
   display: block math;
   math-style: normal;
-  font-size: 1.08em;
+  font-size: 1.1em;
   line-height: 1.45;
   margin: 0 auto;
 }
 
 /* 公式內的中文字（如 \text{高音}、\text{時（靜音）}）優先使用繁體芫荽體 */
-html.mathml-cutenote math mtext {
-  font-family: "Iansui", "CuteNote", "PingFang TC", "Microsoft JhengHei", sans-serif;
+html.mathml-custom math mtext {
+  font-family: "Iansui", "LeteSansMath", "PingFang TC", "Microsoft JhengHei", sans-serif;
   font-size: 0.94em;
 }
 
-/* MathML Core 粗體補償（如 \mathbf{1.0136}） */
-html.mathml-cutenote math mi[mathvariant="bold"],
-html.mathml-cutenote math mn[mathvariant="bold"],
-html.mathml-cutenote math mo[mathvariant="bold"],
-html.mathml-cutenote math mtext[mathvariant="bold"] {
+/* MathML Core 粗體補償（如 \mathbf{1.0136}，套用 LeteSansMath-Bold） */
+html.mathml-custom math mi[mathvariant="bold"],
+html.mathml-custom math mn[mathvariant="bold"],
+html.mathml-custom math mo[mathvariant="bold"],
+html.mathml-custom math mtext[mathvariant="bold"] {
   font-weight: 700;
   text-transform: none;
 }
 
-html.mathml-cutenote math mi[mathvariant="sans-serif"] {
+html.mathml-custom math mi[mathvariant="sans-serif"] {
   text-transform: none;
 }
 
 /* 分數與相鄰分數留白 */
-html.mathml-cutenote math mfrac {
-  margin-inline: 0.13em;
+html.mathml-custom math mfrac {
+  margin-inline: 0.12em;
 }
 
-html.mathml-cutenote math mfrac + mfrac {
+html.mathml-custom math mfrac + mfrac {
   margin-left: 0.22em;
 }
 
 /* 矩陣與分類討論 cases 排版（補齊 MathML Core 預設對齊與間距） */
-html.mathml-cutenote math mtable {
+html.mathml-custom math mtable {
   border-spacing: 0.22em 0.12em;
 }
 
-html.mathml-cutenote math mtd {
+html.mathml-custom math mtd {
   padding: 0.06em 0.16em;
 }
 
-html.mathml-cutenote math mtable[columnalign^="left"] mtd {
+html.mathml-custom math mtable[columnalign^="left"] mtd {
   text-align: left;
 }
 
-html.mathml-cutenote math mrow:has(> mtable) + mrow:has(> mtable) {
+html.mathml-custom math mrow:has(> mtable) + mrow:has(> mtable) {
   margin-left: 0.12em;
 }
 
-/* CuteNote 兩檔小字筆畫補償（OpenType ss01 / ss02），讓次方與小分數清晰不發虛 */
-html.mathml-cutenote math mfrac mi,
-html.mathml-cutenote math mfrac mn,
-html.mathml-cutenote math mfrac mo,
-html.mathml-cutenote math msup > :nth-child(2),
-html.mathml-cutenote math msub > :nth-child(2),
-html.mathml-cutenote math msubsup > :nth-child(2),
-html.mathml-cutenote math msubsup > :nth-child(3) {
-  font-feature-settings: "ssty" 0, "ss01" 1;
-}
-
-html.mathml-cutenote math msup mfrac mi,
-html.mathml-cutenote math msup mfrac mn,
-html.mathml-cutenote math msup mfrac mo,
-html.mathml-cutenote math msub mfrac mi,
-html.mathml-cutenote math msub mfrac mn,
-html.mathml-cutenote math mfrac mfrac mi,
-html.mathml-cutenote math mfrac mfrac mn {
-  font-feature-settings: "ssty" 0, "ss02" 1;
-}
-
-/* 表格與按鈕內公式字級微調 */
-html.mathml-cutenote .scale-table math {
+/* 表格內公式字級微調 */
+html.mathml-custom .scale-table math {
   font-size: 0.98em;
 }
 
