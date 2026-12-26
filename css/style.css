@@ -1637,8 +1637,9 @@ body.dark-mode .scale-svg text.badge-text-start {
    鋼琴鍵盤與樂理圖解 (Piano Keyboard & Music Theory SVG Card)
    ========================================================================== */
 .piano-card {
+  --piano-card-bg: #fcfbf9;
   margin: 1.25rem 0 1.5rem 0;
-  background: #fcfbf9;
+  background: var(--piano-card-bg);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 1.2rem 0.75rem 0.85rem 0.75rem;
@@ -1649,7 +1650,8 @@ body.dark-mode .scale-svg text.badge-text-start {
 }
 
 body.dark-mode .piano-card {
-  background: #201e1b;
+  --piano-card-bg: #201e1b;
+  background: var(--piano-card-bg);
   border-color: #38342e;
 }
 
@@ -3095,5 +3097,506 @@ body.dark-mode .template-showcase-badge {
     width: 2.6rem;
     height: 2.6rem;
   }
+}
+
+/* ========================================================
+ * 新版「想一想」互動思考卡（日系和紙素雅風・基礎/進階雙層）
+ * ======================================================== */
+.sidebar-level-wrap {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.sidebar-level-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-level-toggle:hover {
+  background: var(--bg-secondary);
+  color: var(--text-main);
+}
+
+.sidebar-level-checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent-indigo);
+  cursor: pointer;
+}
+
+.think-card {
+  border-top: 3px solid var(--accent-sage);
+}
+
+.think-basic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.think-item {
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.think-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.think-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.think-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  height: 1.65rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: rgba(69, 104, 84, 0.12);
+  color: var(--accent-sage);
+  font-size: 0.84rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+body.dark-mode .think-num {
+  background: rgba(123, 162, 139, 0.2);
+  color: #a1c8b0;
+}
+
+.think-num-adv {
+  background: rgba(59, 90, 117, 0.12);
+  color: var(--accent-indigo);
+}
+
+body.dark-mode .think-num-adv {
+  background: rgba(122, 163, 198, 0.2);
+  color: #a4c2db;
+}
+
+.think-item-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.think-prompt {
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
+}
+
+.think-prompt p:last-child,
+.think-prompt ol:last-child,
+.think-prompt ul:last-child {
+  margin-bottom: 0.55rem;
+}
+
+.think-widget {
+  margin-top: 0.75rem;
+}
+
+.think-sub-label {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+/* 個人紀錄與行內填空 */
+.think-inline-field,
+.think-blank-unit {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+}
+
+.think-blanks-wrap {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.think-layout-inline {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.think-layout-rows {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.think-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.65rem 1rem;
+}
+
+.think-lead-text {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.think-record-input,
+.think-blank-input {
+  padding: 0.36rem 0.65rem;
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.think-record-input:focus,
+.think-blank-input:focus {
+  border-color: var(--accent-sage);
+  background: var(--bg-card);
+}
+
+.think-blank-input.is-correct {
+  border-color: #2f7d57;
+  background: rgba(47, 125, 87, 0.08);
+}
+
+.think-blank-input.is-wrong {
+  border-color: var(--accent-tea);
+  background: rgba(192, 105, 51, 0.08);
+}
+
+body.dark-mode .think-blank-input.is-correct {
+  border-color: #6ab085;
+  background: rgba(106, 176, 133, 0.14);
+}
+
+body.dark-mode .think-blank-input.is-wrong {
+  border-color: #e08b52;
+  background: rgba(224, 139, 82, 0.14);
+}
+
+.think-w-xs { width: 5.2rem; text-align: center; }
+.think-w-sm { width: 7.5rem; }
+.think-w-md { width: 12.5rem; }
+.think-w-lg { width: min(22rem, 100%); }
+
+.think-blanks-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+}
+
+.btn-think-check,
+.btn-think-reveal {
+  padding: 0.38rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-sage);
+  background: var(--accent-sage);
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn-think-check:hover,
+.btn-think-reveal:hover {
+  opacity: 0.9;
+}
+
+.btn-think-check:active,
+.btn-think-reveal:active {
+  transform: scale(0.98);
+}
+
+body.dark-mode .btn-think-check,
+body.dark-mode .btn-think-reveal {
+  background: #6f9880;
+  border-color: #6f9880;
+  color: #171614;
+}
+
+.think-predict-actions {
+  margin-top: 0.55rem;
+}
+
+/* 1 秒點選膠囊 */
+.think-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.think-pill {
+  padding: 0.42rem 0.95rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.think-pill:hover {
+  border-color: var(--accent-sage);
+  color: var(--text-main);
+}
+
+.think-pill.is-selected {
+  border-color: var(--accent-indigo);
+  background: rgba(59, 90, 117, 0.1);
+  color: var(--accent-indigo);
+  font-weight: 600;
+}
+
+.think-pill.is-correct {
+  border-color: #2f7d57;
+  background: rgba(47, 125, 87, 0.12);
+  color: #235f42;
+  font-weight: 600;
+}
+
+.think-pill.is-wrong {
+  border-color: var(--accent-tea);
+  background: rgba(192, 105, 51, 0.12);
+  color: #8a4317;
+  font-weight: 600;
+}
+
+body.dark-mode .think-pill.is-selected {
+  border-color: #7aa3c6;
+  background: rgba(122, 163, 198, 0.18);
+  color: #b7d3ec;
+}
+
+body.dark-mode .think-pill.is-correct {
+  border-color: #6ab085;
+  background: rgba(106, 176, 133, 0.18);
+  color: #a6d6b9;
+}
+
+body.dark-mode .think-pill.is-wrong {
+  border-color: #e08b52;
+  background: rgba(224, 139, 82, 0.18);
+  color: #f4be95;
+}
+
+.think-feedback {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.45rem;
+  min-height: 1.2em;
+}
+
+.think-blanks-action .think-feedback {
+  margin-top: 0;
+}
+
+.think-feedback.is-correct { color: #2a6e4c; }
+.think-feedback.is-warn { color: #a4511f; }
+.think-feedback.is-neutral { color: var(--accent-indigo); }
+
+body.dark-mode .think-feedback.is-correct { color: #88c7a0; }
+body.dark-mode .think-feedback.is-warn { color: #edb385; }
+body.dark-mode .think-feedback.is-neutral { color: #9fc0dc; }
+
+/* 聽覺／視覺確認點 */
+.think-audio-check {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(69, 104, 84, 0.06);
+  border-left: 3px solid var(--accent-sage);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+body.dark-mode .think-audio-check {
+  background: rgba(123, 162, 139, 0.11);
+}
+
+.think-audio-tag {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-sage);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.dark-mode .think-audio-tag {
+  color: #9dc7ae;
+}
+
+/* 兩段折疊（提示 / 說明）與進階延伸折疊盒 */
+.think-folds {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.think-fold {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.think-fold-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.think-fold-summary::-webkit-details-marker {
+  display: none;
+}
+
+.think-fold-summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.85em;
+  color: var(--accent-sage);
+}
+
+.think-fold[open] > .think-fold-summary::before {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .think-fold-summary::before,
+  .think-advanced-summary::before {
+    transition: transform 0.18s ease;
+  }
+}
+
+.think-fold-summary:hover {
+  color: var(--text-main);
+}
+
+.think-fold-body {
+  padding: 0.65rem 0.95rem 0.8rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-card);
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.think-fold-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* 進階挑戰折疊盒 */
+.think-advanced-box {
+  margin-top: 1.6rem;
+  border: 1px solid rgba(59, 90, 117, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(59, 90, 117, 0.04);
+  overflow: hidden;
+}
+
+body.dark-mode .think-advanced-box {
+  border-color: rgba(122, 163, 198, 0.3);
+  background: rgba(122, 163, 198, 0.06);
+}
+
+.think-advanced-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.05rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent-indigo);
+  cursor: pointer;
+  user-select: none;
+}
+
+body.dark-mode .think-advanced-summary {
+  color: #a4c2db;
+}
+
+.think-advanced-summary::-webkit-details-marker {
+  display: none;
+}
+
+.think-advanced-summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 0.9em;
+}
+
+.think-advanced-box[open] > .think-advanced-summary::before {
+  transform: rotate(90deg);
+}
+
+.think-advanced-count {
+  margin-left: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem;
+}
+
+.think-advanced-body {
+  padding: 1.15rem 1.15rem 1.25rem;
+  border-top: 1px solid rgba(59, 90, 117, 0.22);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+@media (max-width: 640px) {
+  .think-w-lg { width: 100%; }
+  .think-audio-check { flex-direction: column; gap: 0.25rem; }
 }
 

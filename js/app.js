@@ -16,6 +16,26 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentUnitId = "1-1";
   let toastTimer = null;
 
+  // 進階挑戰預設展開狀態（支援網址 ?level=plus / ?level=basic 與側邊欄開關）
+  function initAdvancedMode() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLevel = params.get('level');
+    if (urlLevel === 'plus') {
+      try { localStorage.setItem('sound_math_level', 'plus'); } catch (e) {}
+      return true;
+    }
+    if (urlLevel === 'basic') {
+      try { localStorage.setItem('sound_math_level', 'basic'); } catch (e) {}
+      return false;
+    }
+    try {
+      return localStorage.getItem('sound_math_level') === 'plus';
+    } catch (e) {
+      return false;
+    }
+  }
+  let showAdvancedMode = initAdvancedMode();
+
   // 實作任務勾選進度本機讀寫
   function getTaskProgress(unitId) {
     try {
@@ -223,6 +243,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 初始化所有單元的任務進度標示
     Object.keys(COURSE_CONFIG.units).forEach(updateSidebarTaskBadge);
+
+    // 側邊欄底部：強弱班雙層分流開關（預設收合進階挑戰；強校可切開或用 ?level=plus）
+    const levelWrap = document.createElement('div');
+    levelWrap.className = 'sidebar-level-wrap';
+    levelWrap.innerHTML = `
+      <label class="sidebar-level-toggle" for="toggle-advanced-mode">
+        <span class="sidebar-level-label">預設展開進階挑戰</span>
+        <input type="checkbox" id="toggle-advanced-mode" class="sidebar-level-checkbox" ${showAdvancedMode ? 'checked' : ''}>
+      </label>
+    `;
+    sidebarNav.appendChild(levelWrap);
+
+    const advToggle = levelWrap.querySelector('#toggle-advanced-mode');
+    if (advToggle) {
+      advToggle.addEventListener('change', (e) => {
+        showAdvancedMode = e.target.checked;
+        try {
+          localStorage.setItem('sound_math_level', showAdvancedMode ? 'plus' : 'basic');
+        } catch (err) {}
+        document.querySelectorAll('.think-advanced-box').forEach(box => {
+          box.open = showAdvancedMode;
+        });
+        showToast(showAdvancedMode ? '已切換為預設展開進階挑戰' : '已切換為預設收合進階挑戰');
+      });
+    }
   }
 
   // 2. 簡易 Markdown 轉換器（支援段落、條列、區塊引用、加粗、HTML 與 KaTeX 數學區塊保護）
@@ -460,7 +505,348 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 2.5 渲染隨堂線上互動學習單
+  // 2.4 渲染新版「想一想」互動卡片（無交作業外殼，支援 explore / predict / check / lab 與基礎・進階分流）
+  function renderThinkItem(unitId, item, idx, tier) {
+    const prefixKey = `${unitId}-${tier}-${item.id}`;
+    const widgetsHtml = (item.widgets || []).map((w, wIdx) => {
+      const wid = `${prefixKey}-w${wIdx}`;
+      if (w.kind === 'record') {
+        const widthClass = `think-w-${w.width || 'sm'}`;
+        return `
+          <div class="think-widget think-widget-record">
+            <label class="think-inline-field" for="${wid}">
+              ${w.prefix ? `<span class="think-inline-text">${parseInlineMarkdown(w.prefix)}</span>` : ''}
+              <input type="text" id="${wid}" class="think-record-input ${widthClass}" data-think-save="${item.id}_${w.id || wIdx}" placeholder="${escapeHtml(w.placeholder || '')}" aria-label="${escapeHtml(w.ariaLabel || item.title || '個人紀錄')}">
+              ${w.suffix ? `<span class="think-inline-text">${parseInlineMarkdown(w.suffix)}</span>` : ''}
+            </label>
+          </div>
+        `;
+      }
+
+      if (w.kind === 'choice') {
+        const isPredict = w.mode === 'predict';
+        const hasCorrect = typeof w.correct === 'number';
+        return `
+          <div class="think-widget think-widget-choice" data-choice-id="${wid}" data-correct="${hasCorrect ? w.correct : ''}" data-mode="${isPredict ? 'predict' : 'instant'}" data-save-key="${item.id}_${w.id || wIdx}">
+            ${w.label ? `<div class="think-sub-label">${parseInlineMarkdown(w.label)}</div>` : ''}
+            <div class="think-pill-group" role="group" aria-label="${escapeHtml(w.ariaLabel || w.label || item.title || '選項')}">
+              ${(w.options || []).map((opt, oIdx) => `
+                <button type="button" class="think-pill" data-opt-idx="${oIdx}" aria-pressed="false">${parseInlineMarkdown(opt)}</button>
+              `).join('')}
+            </div>
+            ${isPredict && hasCorrect ? `
+              <div class="think-predict-actions" hidden>
+                <button type="button" class="btn-think-reveal">驗證完畢，核對猜測</button>
+              </div>
+            ` : ''}
+            <div class="think-feedback" aria-live="polite"></div>
+          </div>
+        `;
+      }
+
+      if (w.kind === 'blanks') {
+        const layout = w.layout || 'rows';
+        const itemsHtml = (w.items || []).map((b, bIdx) => {
+          const bid = `${wid}-b${bIdx}`;
+          const widthClass = `think-w-${b.width || 'sm'}`;
+          return `
+            <label class="think-blank-unit" for="${bid}">
+              ${b.prefix ? `<span class="think-inline-text">${parseInlineMarkdown(b.prefix)}</span>` : ''}
+              <input type="text" id="${bid}" class="think-blank-input ${widthClass}"
+                data-think-save="${item.id}_${b.id || `${wIdx}_${bIdx}`}"
+                data-expected="${escapeHtml(b.expected || '')}"
+                data-match-mode="${escapeHtml(b.matchMode || '')}"
+                data-tolerance="${b.tolerance !== undefined ? escapeHtml(String(b.tolerance)) : ''}"
+                placeholder="${escapeHtml(b.placeholder || '')}"
+                aria-label="${escapeHtml(b.ariaLabel || b.prefix || '填空')}"
+                aria-invalid="false">
+              ${b.suffix ? `<span class="think-inline-text">${parseInlineMarkdown(b.suffix)}</span>` : ''}
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div class="think-widget think-widget-blanks" data-blanks-id="${wid}">
+            ${w.label ? `<div class="think-sub-label">${parseInlineMarkdown(w.label)}</div>` : ''}
+            <div class="think-blanks-wrap think-layout-${layout}">
+              ${w.leadText ? `<span class="think-inline-text think-lead-text">${parseInlineMarkdown(w.leadText)}</span>` : ''}
+              ${itemsHtml}
+            </div>
+            <div class="think-blanks-action">
+              <button type="button" class="btn-think-check">對答案</button>
+              <span class="think-feedback" aria-live="polite"></span>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }).join('');
+
+    const badgeText = tier === 'advanced' ? `進階 ${idx + 1}` : `${idx + 1}`;
+    return `
+      <article class="think-item ${tier === 'advanced' ? 'think-item-adv' : ''}" id="think-item-${prefixKey}">
+        <div class="think-item-head">
+          <span class="think-num ${tier === 'advanced' ? 'think-num-adv' : ''}">${badgeText}</span>
+          ${item.title ? `<h3 class="think-item-title">${parseInlineMarkdown(item.title)}</h3>` : ''}
+        </div>
+        ${item.prompt ? `<div class="think-prompt">${parseMarkdown(item.prompt)}</div>` : ''}
+        ${widgetsHtml}
+        ${item.audioCheck ? `
+          <div class="think-audio-check">
+            <span class="think-audio-tag">確認點</span>
+            <div class="think-audio-text">${parseInlineMarkdown(item.audioCheck)}</div>
+          </div>
+        ` : ''}
+        ${(item.hint || item.explain) ? `
+          <div class="think-folds">
+            ${item.hint ? `
+              <details class="think-fold think-fold-hint">
+                <summary class="think-fold-summary">${escapeHtml(item.hintLabel || '需要提示？')}</summary>
+                <div class="think-fold-body">${parseMarkdown(item.hint)}</div>
+              </details>
+            ` : ''}
+            ${item.explain ? `
+              <details class="think-fold think-fold-explain">
+                <summary class="think-fold-summary">${escapeHtml(item.explainLabel || '看說明')}</summary>
+                <div class="think-fold-body">${parseMarkdown(item.explain)}</div>
+              </details>
+            ` : ''}
+          </div>
+        ` : ''}
+      </article>
+    `;
+  }
+
+  function renderThinkCard(unit, unitId) {
+    if (!unit.think) return '';
+    const safeUid = String(unitId || unit.id).replace(/\s+/g, '-');
+    const think = unit.think;
+    const basicItems = think.basic || [];
+    const advItems = think.advanced || [];
+    if (basicItems.length === 0 && advItems.length === 0) return '';
+
+    const basicHtml = basicItems.map((item, idx) => renderThinkItem(safeUid, item, idx, 'basic')).join('');
+    const advHtml = advItems.length > 0 ? `
+      <details class="think-advanced-box" id="think-adv-${safeUid}" ${showAdvancedMode ? 'open' : ''}>
+        <summary class="think-advanced-summary">
+          <span class="think-advanced-title">延伸挑戰（進階）</span>
+          <span class="think-advanced-count">${advItems.length} 題</span>
+        </summary>
+        <div class="think-advanced-body">
+          ${advItems.map((item, idx) => renderThinkItem(safeUid, item, idx, 'advanced')).join('')}
+        </div>
+      </details>
+    ` : '';
+
+    return `
+      <section class="teaching-card think-card" id="think-${safeUid}">
+        <div class="card-header think-card-header">
+          <h2 class="card-title">${escapeHtml(think.title || '想一想')}</h2>
+        </div>
+        <div class="card-body">
+          <div class="think-basic-list">${basicHtml}</div>
+          ${advHtml}
+        </div>
+      </section>
+    `;
+  }
+
+  function initThinkCard(unit, unitId) {
+    if (!unit.think) return;
+    const safeUid = String(unitId || unit.id).replace(/\s+/g, '-');
+    const card = document.getElementById(`think-${safeUid}`);
+    if (!card) return;
+
+    const storageKey = `sound_math_think_${safeUid}`;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    } catch (e) {
+      saved = {};
+    }
+    const persist = () => {
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (e) {}
+    };
+
+    // 1. 恢復並監聽個人紀錄與填空輸入
+    card.querySelectorAll('input[data-think-save]').forEach(inp => {
+      const k = inp.dataset.thinkSave;
+      if (saved[k] !== undefined && saved[k] !== null) {
+        inp.value = saved[k];
+      }
+      inp.addEventListener('input', () => {
+        saved[k] = inp.value;
+        persist();
+        if (inp.classList.contains('think-blank-input')) {
+          inp.classList.remove('is-correct', 'is-wrong');
+          inp.setAttribute('aria-invalid', 'false');
+        }
+      });
+    });
+
+    // 2. 寬容答案比對工具（支援分數/空白/大小寫/序列/小數誤差）
+    function normalizeSeq(str) {
+      return (str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\s,，、:：;；|\-]+/g, ' ')
+        .trim();
+    }
+
+    function normalizeToken(str) {
+      return (str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/／/g, '/');
+    }
+
+    function parseNumericValue(str) {
+      const clean = normalizeToken(str);
+      if (/^-?\d+(\.\d+)?$/.test(clean)) return Number(clean);
+      const frac = clean.match(/^(-?\d+)\/(\d+)$/);
+      if (frac && Number(frac[2]) !== 0) return Number(frac[1]) / Number(frac[2]);
+      return null;
+    }
+
+    function isBlankMatch(inp) {
+      const rawUser = inp.value.trim();
+      const rawExpected = (inp.dataset.expected || '').trim();
+      if (!rawUser || !rawExpected) return false;
+      const mode = inp.dataset.matchMode || '';
+      const tol = inp.dataset.tolerance ? Number(inp.dataset.tolerance) : null;
+      const allowed = rawExpected.split('|').map(s => s.trim()).filter(Boolean);
+
+      return allowed.some(exp => {
+        if (mode === 'sequence') {
+          return normalizeSeq(rawUser) === normalizeSeq(exp);
+        }
+        if (normalizeToken(rawUser) === normalizeToken(exp)) return true;
+        if (tol !== null && !Number.isNaN(tol)) {
+          const uNum = parseNumericValue(rawUser);
+          const eNum = parseNumericValue(exp);
+          if (uNum !== null && eNum !== null && Math.abs(uNum - eNum) <= tol) {
+            return true;
+          }
+        }
+        return false;
+      });
+    }
+
+    // 3. 綁定填空組核對按鈕與 Enter 鍵
+    card.querySelectorAll('.think-widget-blanks').forEach(group => {
+      const inputs = Array.from(group.querySelectorAll('.think-blank-input'));
+      const checkBtn = group.querySelector('.btn-think-check');
+      const feedback = group.querySelector('.think-feedback');
+
+      function runCheck() {
+        const emptyCount = inputs.filter(i => !i.value.trim()).length;
+        if (emptyCount === inputs.length) {
+          feedback.className = 'think-feedback is-warn';
+          feedback.textContent = '先填入內容再對答案。';
+          return;
+        }
+        let wrongCount = 0;
+        inputs.forEach(inp => {
+          const ok = isBlankMatch(inp);
+          inp.classList.toggle('is-correct', ok);
+          inp.classList.toggle('is-wrong', !ok);
+          inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
+          if (!ok) wrongCount++;
+        });
+        if (wrongCount === 0) {
+          feedback.className = 'think-feedback is-correct';
+          feedback.textContent = inputs.length === 1 ? '✓ 答對了' : `✓ 全部 ${inputs.length} 格都答對了`;
+        } else {
+          feedback.className = 'think-feedback is-warn';
+          feedback.textContent = inputs.length === 1
+            ? '不太一樣，再檢查一下或點開下方提示／說明。'
+            : `有 ${wrongCount} 格不太一樣，再檢查一下標記的格子。`;
+        }
+      }
+
+      if (checkBtn) checkBtn.addEventListener('click', runCheck);
+      inputs.forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runCheck();
+          }
+        });
+      });
+    });
+
+    // 4. 綁定 1 秒點選膠囊（instant 即時核對 / predict 先鎖定猜測再核對）
+    card.querySelectorAll('.think-widget-choice').forEach(widget => {
+      const pills = Array.from(widget.querySelectorAll('.think-pill'));
+      const feedback = widget.querySelector('.think-feedback');
+      const predictActions = widget.querySelector('.think-predict-actions');
+      const revealBtn = widget.querySelector('.btn-think-reveal');
+      const mode = widget.dataset.mode || 'instant';
+      const correctStr = widget.dataset.correct;
+      const hasCorrect = correctStr !== '';
+      const correctIdx = hasCorrect ? Number(correctStr) : -1;
+      const saveKey = widget.dataset.saveKey;
+      let chosenIdx = saved[saveKey] !== undefined ? Number(saved[saveKey]) : -1;
+      let revealed = false;
+
+      function applyChoiceState() {
+        pills.forEach((p, idx) => {
+          const isPicked = idx === chosenIdx;
+          p.setAttribute('aria-pressed', isPicked ? 'true' : 'false');
+          p.classList.toggle('is-selected', isPicked);
+          p.classList.remove('is-correct', 'is-wrong');
+          if (hasCorrect && (mode === 'instant' || revealed)) {
+            if (isPicked) {
+              p.classList.add(idx === correctIdx ? 'is-correct' : 'is-wrong');
+            } else if (revealed && idx === correctIdx) {
+              p.classList.add('is-correct');
+            }
+          }
+        });
+
+        if (chosenIdx < 0) return;
+
+        if (mode === 'predict' && !revealed && hasCorrect) {
+          if (predictActions) predictActions.hidden = false;
+          feedback.className = 'think-feedback is-neutral';
+          feedback.textContent = '已記下你的猜測，去 Desmos 實際聽聽看再核對。';
+        } else if (hasCorrect) {
+          if (predictActions) predictActions.hidden = true;
+          if (chosenIdx === correctIdx) {
+            feedback.className = 'think-feedback is-correct';
+            feedback.textContent = '✓ 答對了';
+          } else {
+            feedback.className = 'think-feedback is-warn';
+            feedback.textContent = '跟實際結果不太一樣，再想一下或點開下方說明看看。';
+          }
+        }
+      }
+
+      if (chosenIdx >= 0 && chosenIdx < pills.length) {
+        applyChoiceState();
+      }
+
+      pills.forEach((pill, idx) => {
+        pill.addEventListener('click', () => {
+          chosenIdx = idx;
+          saved[saveKey] = idx;
+          persist();
+          applyChoiceState();
+        });
+      });
+
+      if (revealBtn) {
+        revealBtn.addEventListener('click', () => {
+          revealed = true;
+          applyChoiceState();
+        });
+      }
+    });
+  }
+
+  // 2.5 渲染隨堂線上互動學習單（保留供尚未改版的單元向下相容）
   function renderWorksheet(unit) {
     if (!unit.worksheet || !unit.worksheet.questions || unit.worksheet.questions.length === 0) {
       return '';
@@ -644,20 +1030,35 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // 共用答案核對函式（避免輸入單字元如 "f"、"1" 誤判通過）
+    // 共用答案核對函式（支援常見分隔符與空白正規化，並避免單字元誤判）
+    function normalizeListSeparators(str) {
+      return (str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s*\/\s*/g, '/')
+        .replace(/[\s,，、:：;；<＜]+/g, ',')
+        .replace(/^,+|,+$/g, '');
+    }
+
     function isWorksheetAnswerMatch(rawExpected, rawUserInput) {
       const userVal = (rawUserInput || '').trim().toLowerCase().replace(/\s+/g, '');
+      const userNorm = normalizeListSeparators(rawUserInput);
       if (!userVal || !rawExpected) return false;
-      const allowed = rawExpected.toLowerCase().split('|').map(s => s.trim().replace(/\s+/g, '')).filter(Boolean);
-      return allowed.some(ans => {
+      const allowed = rawExpected.toLowerCase().split('|').map(s => s.trim()).filter(Boolean);
+      return allowed.some(rawAns => {
+        const ans = rawAns.replace(/\s+/g, '');
         if (userVal === ans) return true;
+        if (ans.includes(',')) {
+          const ansNorm = normalizeListSeparators(rawAns);
+          if (userNorm === ansNorm) return true;
+        }
         // 純整數答案需檢查數字邊界，避免填 "14" 誤中 "1"
         if (/^-?\d+$/.test(ans)) {
           const escaped = ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const boundaryRegex = new RegExp(`(?:^|[^0-9-])${escaped}(?:$|[^0-9])`);
           return boundaryRegex.test(userVal);
         }
-        return userVal.includes(ans);
+        return !ans.includes(',') && userVal.includes(ans);
       });
     }
 
@@ -933,8 +1334,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </section>
       ` : ''}
 
-      <!-- 隨堂線上互動學習單 -->
-      ${renderWorksheet(unit)}
+      <!-- 想一想（新版互動思考卡；未改版單元退回既有學習單） -->
+      ${unit.think ? renderThinkCard(unit, unitId) : renderWorksheet(unit)}
 
       <!-- 補充參考影片 -->
       ${renderSupplementalVideos(unit)}
@@ -1003,8 +1404,12 @@ document.addEventListener('DOMContentLoaded', () => {
       refreshTaskProgressUI();
     }
 
-    // 初始化隨堂線上互動學習單
-    initWorksheet(unit);
+    // 初始化「想一想」或舊版學習單
+    if (unit.think) {
+      initThinkCard(unit, unitId);
+    } else {
+      initWorksheet(unit);
+    }
 
     // 滾動回頂端
     window.scrollTo({ top: 0, behavior: 'smooth' });

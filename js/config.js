@@ -306,6 +306,14 @@ const COURSE_CONFIG = {
         {
           name: "戀愛ing", // 五月天《戀愛ing》
           url: "https://www.desmos.com/calculator/y5ykkkrcdu"
+        },
+        {
+          name: "上課的學生總是", // 黃氏兄弟《不專心》
+          url: "https://www.desmos.com/calculator/ldlxzmowiy"
+        },
+        {
+          name: "偷偷愛", // 美秀集團《偷偷愛》
+          url: "https://www.desmos.com/calculator/fbjgoadwjp"
         }
       ]
     }
@@ -464,7 +472,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
       tasks: [
         "1. 比較「同時響」跟「依序響」：開啟右上角 Desmos 範本，分別點亮 $\\operatorname{tone}(L)$ 與 $\\operatorname{tone}(L[t])$（按下 $t$ 旁的播放鍵 ▶），聽看看「全部一起響」和「一個一個照順序播」的差別。",
         "2. 自己改一串列表 $L$：直接修改範本裡的 $L = [440, 880, 220, 110, 1760]$，把數字換掉、多加幾個數字讓它變長，並在中間插一個 $0$ 聽看看會發生什麼事（加長後若後面的音沒播到，自己把滑桿 $t$ 的上限調大，也可試著調快或調慢 $t$ 的播放速度）。",
-        "3. 課堂猜歌並挑 1 首動手改：先看下方 5 首作品的名稱猜歌、再點進去播放確認，完成第 1 題；接著隨便挑 1 首打開，試著關資料夾、調速度或改幾個音，把觀察記在第 2 題。"
+        "3. 課堂猜歌並挑 1 首動手改：先看下方 7 首作品的名稱猜歌、再點進去播放確認，完成第 1 題；接著隨便挑 1 首打開，試著關資料夾、調速度或改幾個音，把觀察記在第 2 題。"
       ],
       formula: `// 1. 同時播放多個音符 (和弦)\n\\operatorname{tone}([440, 880], 1)\n\n// 2. 定義列表 L (直接寫 tone(L) 會同時發出全部聲音)\nL = [440, 880, 220, 110, 1760]\n\\operatorname{tone}(L)\n\n// 3. 列表旋律依序播放 (L[t] 代表只輸出列表中第 t 個音符)\nt = 1\n\\operatorname{tone}(L[t])`,
       tips: `
@@ -478,7 +486,7 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
             id: "q1_songs",
             title: "你猜中幾首歌？",
             type: "radio",
-            prompt: `先看下方 5 首作品的名稱猜猜看是哪幾首歌，再點進去播放確認，記錄你猜中了幾首：
+            prompt: `先看下方 7 首作品的名稱猜猜看是哪幾首歌，再點進去播放確認，記錄你猜中了幾首：
 
 <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.45rem;">
   <a href="https://www.desmos.com/calculator/49qdr6bckt" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">誰會被騙 ↗</a>
@@ -486,20 +494,24 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
   <a href="https://www.desmos.com/calculator/h3gzrsl7fo" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">MiSolSolSiDoSiLaSol ↗</a>
   <a href="https://www.desmos.com/calculator/6ut9zmxsxq" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">大笨蛋 ↗</a>
   <a href="https://www.desmos.com/calculator/0zfhpkhj13" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">左手右手 ↗</a>
+  <a href="https://www.desmos.com/calculator/73vgbjf65t" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">一片海中間有一座島 ↗</a>
+  <a href="https://www.desmos.com/calculator/ldlxzmowiy" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.25rem 0.65rem;border-radius:999px;background:var(--bg-secondary);border:1px solid var(--border-color);color:var(--accent-indigo);font-size:0.9rem;font-weight:600;text-decoration:none;">上課的學生總是 ↗</a>
 </div>`,
             options: [
               "一首都沒有ＱＡＱ（0 首）",
               "小試身手，猜中 1～2 首",
-              "不錯喔！猜中 3 首",
-              "差一點點滿分，猜中 4 首",
-              "我超強，5 首全部猜中！"
+              "不錯喔！猜中 3～4 首",
+              "差一點點滿分，猜中 5～6 首",
+              "我超強，7 首全部猜中！"
             ],
-            solution: `5 首旋律分別是：
+            solution: `7 首旋律分別是：
 - **誰會被騙**：《Rickroll》（Never Gonna Give You Up）
 - **魷魚魷魚起來**：米津玄師《Lemon》
 - **MiSolSolSiDoSiLaSol**：周杰倫《晴天》
 - **大笨蛋**：胡夏《那些年》
 - **左手右手**：TFBOYS《青春修煉手冊》
+- **一片海中間有一座島**：灌籃高手《好想大聲說喜歡你》
+- **上課的學生總是**：黃氏兄弟《不專心》
 
 在 Desmos 裡，只要把頻率存成列表 $L$，配上時間滑桿 $t$ 與 \`tone(L[t])\`，電腦就能依序讀取頻率，自動播出一整首歌。`,
             formatAnswer: (ans) => `課堂猜歌成果：【${ans}】。\n解析：在 Desmos 中透過列表 L 與時間變數 t，電腦能依序讀出頻率發聲，自動演奏旋律。`
@@ -682,10 +694,9 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
 **結論**：整數比越簡單（分子分母越小），波形重合越快，聽起來越和諧。
       `,
       tasks: [
-        "1. 拉滑桿聽整數比：打開右上角「2-1 範本 ↗」，展開第 1 個資料夾【和諧音】播放 $\\operatorname{tone}([220, 220a])$，拉動滑桿 $a$ 停在 $a = 2$（$1:2$）、$a = 3$（$1:3$）跟 $a = 1.5$（$2:3$），和旁邊的小數比比看順不順耳。",
-        "2. 跟隔壁同學玩盲測：展開第 2 個資料夾【人耳聲音分辨程度】，一個人戴耳機閉眼，旁邊同學輪流偷按 $\\operatorname{tone}(442)$ 或 $\\operatorname{tone}(442b)$，找出自己最小能聽出高低差的 $b$。",
-        "3. 把兩個差一點點的音一起播：把 $b$ 調到很接近 $1$（例如 $b = 1.0004$），兩個音同時點亮，聽聽看「嗡～嗡～嗡」忽大忽小的拍音。",
-        "4. 看波形怎麼打架：展開第 3 個資料夾【圖示為何會有此現象】，按下滑桿 $t$ 播放，看藍波 $y_1$ 和綠波 $y_2$ 慢慢錯開時，紅線合成波什麼時候變大、什麼時候幾乎抵消。"
+        "1. 打開右上角「2-1 範本 ↗」展開【和諧音】，開啟 `tone([220, 220a])`，把滑桿 $a$ 分別停在 $2$、$3$、$1.5$，再拉到旁邊隨便一個小數（例如 $1.41$），聽聽看順耳和刺耳的差別。",
+        "2. 展開【人耳聲音分辨程度】，把 $b$ 調到 $1.002$，**同時點亮** `tone(442)` 與 `tone(442b)`，聽看看「嗡～嗡～嗡」忽大忽小的拍音。",
+        "3. 展開【圖示為何會有此現象】，按下時間 $t$ 播放，觀察藍波 $y_1$ 與綠波 $y_2$ 錯開時，紅線合成波什麼時候變大、什麼時候幾乎抵消。"
       ],
       formula: `// 1. 和諧整數比實驗 (比例滑桿 a)\n// 依序試試 a=2 (1:2)、a=3 (1:3) 與 a=1.5 (2:3)\n\\operatorname{tone}([220, 220a])\na = 1\n\n// 2. 人耳聲音分辨度與拍音 (滑桿 b)\n\\operatorname{tone}(442)\n\\operatorname{tone}(442b)\nb = 1.0004\n\n// 3. 看兩個波怎麼疊在一起 (動態波形)\nt = 0\nf_1 = 1\nf_2 = 1.1\ny_1 = \\sin(f_1(x-t))\ny_2 = \\sin(f_2(x-t))\ny_3 = y_1 + y_2`,
       tips: `
@@ -693,26 +704,74 @@ $$L = [440, 880, 220, 110, 1760], \\quad t = 1, \\quad \\operatorname{tone}(L[t]
 - 比例太複雜時兩道波一直對不齊、波峰波谷互相打架，聽起來就容易刺耳。
 - 兩個頻率只差幾 Hz 一起播，就會聽到「嗡～嗡～嗡」忽大忽小的拍音（Beats）。
       `,
-      worksheet: {
-        title: "隨堂學習單：好聽的比例與人耳辨音極限",
-        questions: [
+      think: {
+        title: "想一想",
+        basic: [
           {
-            id: "q2_ratio",
-            title: "雙音頻率比實驗",
-            type: "textarea",
-            prompt: "請問你自己覺得兩個音頻率比為何的時候聲音最好聽？（答案範例：我覺得 1:3.14 的時候好聽）\n在 Desmos 第 1 個資料夾【和諧音】中播放 `tone([220, 220a])`，拉動比例滑桿 $a$（從 1 到 4），除了 $a = 2, 3, 1.5$ 之外，你還有找到哪個聽起來順耳（或特別刺耳）的數值？",
-            placeholder: "請寫下你覺得順耳或刺耳的比例，以及聽起來的感覺...",
-            solution: "這題沒有標準答案。當頻率比是簡單整數比（如 1:2、1:3、2:3，或像 4/3 ≈ 1.33、5/4 = 1.25 等）時，兩道聲波很快就會重新對齊，聽起來比較順耳；比例越複雜通常越容易覺得刺耳。",
-            formatAnswer: (ans) => `雙音頻率比聽感記錄：\n${ans}\n\n（解析：簡單整數比很快就會重新對齊，聽起來比較順耳。）`
+            id: "q1_other_ratio",
+            title: "找出「2, 3, 1.5 之外」的順耳比例",
+            prompt: "回到【和諧音】，在 $1$ 到 $4$ 之間慢慢拉動滑桿 $a$，除了剛剛聽過的 $2$、$3$、$1.5$ 之外，你還能用耳朵找出另一個聽起來很順耳的數字嗎？",
+            widgets: [
+              {
+                kind: "record",
+                id: "other_a",
+                prefix: "我找到的另一個順耳比例是 `1 :`",
+                placeholder: "例如 1.25",
+                width: "sm",
+                ariaLabel: "順耳比例"
+              }
+            ],
+            explainLabel: "看常見對照",
+            explain: "這題沒有唯一答案。很多人會停在 `1.25`（$5:4$）、`1.33`（$4:3$）、`2.5`（$5:2$）或 `4`（$4:1$），全都是分子分母很小的簡單整數比。"
           },
           {
-            id: "q3_jnd",
-            title: "耳朵能分多細？盲測與拍音",
-            type: "textarea",
-            prompt: "兩人一組盲測：一人戴耳機閉眼，隔壁同學在第 2 個資料夾【人耳聲音分辨程度】隨機輪流播 `tone(442)` 或 `tone(442b)`。\n1. 你能聽出高低差異的最小比例 $b$ 大約是多少？（答案範例：1:1.002）\n2. 把這兩個差一點點的音「同時播放」時，你聽到了什麼現象？當 $b$ 越靠近 $1$，這個變化的速度會變快還是變慢？",
-            placeholder: "1. 最小比例 b 大約是...\n2. 同時播放時聽到...，b 越靠近 1 會變...",
-            solution: "在 442Hz 附近，一般人耳辨識高低差異約在比例 $b = 1.005$ 左右（戴耳機、環境安靜時，不少人能分得更細）。兩音頻率非常接近且同時發聲時，會產生忽大忽小的拍音（Beats）；$b$ 越靠近 $1$、兩音頻率差越小，忽大忽小的速度會變慢。",
-            formatAnswer: (ans) => `兩人盲測結果與觀察：\n${ans}\n\n（解析：兩音頻率差極小時，同時播放會產生忽大忽小的拍音；比例越靠近 1，起伏速度越慢。）`
+            id: "q2_ear_limit",
+            title: "測測看自己耳朵有多細",
+            prompt: "1. 回到【人耳聲音分辨程度】，這次改為**輪流單獨點亮** `tone(442)` 和 `tone(442b)`（不要同時播），慢慢把 $b$ 往 $1$ 縮小（例如 $1.02 \\to 1.01 \\to 1.005$；想盲測也可請旁邊同學幫你隨機點），記下你勉強還聽得出高低差的最小 $b$。",
+            widgets: [
+              {
+                kind: "record",
+                id: "min_b",
+                prefix: "我能分辨的最小比例 $b$ 大約是 `1 :`",
+                placeholder: "例如 1.005",
+                width: "sm",
+                ariaLabel: "最小可分辨比例"
+              },
+              {
+                kind: "choice",
+                id: "beat_speed",
+                label: "2. 回想剛才**同時點亮**聽拍音時，把 $b$ 越調越靠近 $1$（例如從 $1.01$ 降到 $1.002$），「嗡～嗡～」起伏的速度會怎麼變？",
+                options: ["變快", "變慢", "不變"],
+                correct: 1
+              }
+            ],
+            explain: "多數人戴耳機在安靜環境下大概能分到 `1.005`（差 `0.5%`）左右，記住你測出來的數字，`2-3` 會拿它來檢驗古希臘人的音階。另外，兩音越靠近 $1$，波形要跑更多輪才重新重合，拍音就會**變慢**。"
+          }
+        ],
+        advanced: [
+          {
+            id: "adv_lcm_105",
+            title: "用操場跑步預言波形重合",
+            prompt: "在【圖示為何會有此現象】中，原本 $f_1 = 1$、$f_2 = 1.1$，低音跑 $10$ 輪、高音跑 $11$ 輪就會重新重合。如果把 $f_2$ 改成更接近 $1$ 的 $1.05$，先算完再改進 Desmos 按播放驗證，看看紅線合成波的週期是不是真的拉長成 2 倍。",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "inline",
+                items: [
+                  {
+                    id: "rounds",
+                    prefix: "低音要改跑",
+                    suffix: "輪才會重新重合",
+                    expected: "20",
+                    placeholder: "?",
+                    width: "xs",
+                    ariaLabel: "低音重合輪數"
+                  }
+                ]
+              }
+            ],
+            hint: "`1.05` 寫成分數是 $\\frac{21}{20}$，想想看 $1$ 要乘幾倍才能讓兩邊同時變成整數。",
+            explain: "低音跑 $20$ 輪、高音剛好跑完 $21$ 輪重新重合（原本 $10$ 輪的 $2$ 倍），這也正好解釋了為什麼兩音越接近、拍音就越慢。"
           }
         ]
       }
@@ -845,10 +904,9 @@ $$
 *(以基準音 $261.63\\text{Hz}$ 為例，各音頻率即為基準頻率乘上該比例)*
       `,
       tasks: [
-        "1. 跟著圖自己驗算一次：看上面的圖，自己算一次「乘 $\\frac{3}{2}$、超過 $2$ 除以 $2$」，確認這五個分數（$1, \\frac{3}{2}, \\frac{9}{8}, \\frac{27}{16}, \\frac{81}{64}$）怎麼跑出來的。",
-        "2. 由低到高聽聽看五聲音階：打開 Desmos 範本【資料夾一】（基準音設為 $261.63\\text{Hz}$），依序點亮五個分數：$\\operatorname{tone}(261.63 \\cdot 1)$, $\\operatorname{tone}(261.63 \\cdot \\frac{9}{8})$, $\\operatorname{tone}(261.63 \\cdot \\frac{81}{64})$, $\\operatorname{tone}(261.63 \\cdot \\frac{3}{2})$, $\\operatorname{tone}(261.63 \\cdot \\frac{27}{16})$，聽看看宮、商、角、徵、羽。",
-        "3. 播播看《滄海一聲笑》：展開【音符】與【超偷懶樂譜】資料夾，看英文變數怎麼對應五個音（$C$=宮, $D$=商, $E$=角, $G$=徵, $A$=羽），點亮 $\\operatorname{tone}(L[t])$ 並按播放鍵聽這首五聲音階旋律。",
-        "4. 隨意改改看：動手調換列表 $L$ 裡的音符順序並播放，感受為什麼五聲音階怎麼排都不太容易刺耳。"
+        "1. 打開右上角「2-2 範本 ↗」展開【資料夾一】，由低到高依序點亮五個分數（$1, \\frac{9}{8}, \\frac{81}{64}, \\frac{3}{2}, \\frac{27}{16}$），聽聽看宮、商、角、徵、羽。",
+        "2. 展開【音符】與【超偷懶樂譜】資料夾，點亮 `tone(L[t])` 並按滑桿 $t$ 播放《滄海一聲笑》。",
+        "3. 隨意調換列表 $L$ 裡幾個 $C, D, E, G, A$ 的順序再播一次，感受五聲音階怎麼排都不太容易刺耳。"
       ],
       formula: `// 1. 五聲音階純分數發聲 (以基準音 261.63Hz 為例，由低到高排列)\n\\operatorname{tone}(261.63 \\cdot 1)            // 宮 (基準音 1)\n\\operatorname{tone}(261.63 \\cdot \\frac{9}{8})        // 商 (9/8)\n\\operatorname{tone}(261.63 \\cdot \\frac{81}{64})      // 角 (81/64)\n\\operatorname{tone}(261.63 \\cdot \\frac{3}{2})        // 徵 (3/2)\n\\operatorname{tone}(261.63 \\cdot \\frac{27}{16})      // 羽 (27/16)\n\n// 2. Desmos 樂曲變數設定 (因 Desmos 僅支援英文變數，暫借代號表示五聲)\nC = 261.63              // 宮 (基準音)\nD = C \\cdot \\frac{9}{8}        // 商\nE = C \\cdot \\frac{81}{64}      // 角\nG = C \\cdot \\frac{3}{2}        // 徵\nA = C \\cdot \\frac{27}{16}      // 羽\nA_2 = C \\cdot \\frac{27}{32}    // 低音羽\nG_2 = C \\cdot \\frac{3}{4}      // 低音徵\n\n// 3. 《滄海一聲笑》五聲樂譜 (羽 徵 角 商 宮 倒序開頭)\nL = [A, G, E, D, C, C, 0, 0, E, E, D, C, A_2, G_2, G_2, 0, 0, G_2, A_2, G_2, A_2, C, D, E, G, A, G, E, D, C, C]\nt = 0\n\\operatorname{tone}(L[t])`,
       tips: `
@@ -856,18 +914,94 @@ $$
 - **算出來的順序 ≠ 音高順序**：算出來是 $1 \\to 3/2 \\to 9/8 \\to 27/16 \\to 81/64$，但照高低排開才會變成 $1, 9/8, 81/64, 3/2, 27/16, 2$。
 - **為什麼五聲音階怎麼排都順耳**：它跳過了緊貼在一起的半音，音跟音隔得比較開，亂排也不太會撞出刺耳的聲音。
       `,
-      worksheet: {
-        title: "隨堂學習單：五聲音階推導",
-        questions: [
+      think: {
+        title: "想一想",
+        basic: [
           {
-            id: "q4_pentatonic",
-            title: "五聲音階規則推導",
-            type: "text",
-            prompt: "五聲音階規則：規則一從 1 開始乘 3/2，規則二大於 2 除以 2。\n請算出前 5 個音的分數比值，並依由小到大的順序填入（用逗號、頓號或冒號隔開皆可）：",
-            placeholder: "請依由小到大順序填入 5 個分數（如 1, ..., ..., ..., ...）",
-            expected: "1:9/8:81/64:3/2:27/16 | 1,9/8,81/64,3/2,27/16 | 1、9/8、81/64、3/2、27/16 | 1<9/8<81/64<3/2<27/16",
-            solution: "推導過程：\n1. 第 1 音：$1$\n2. 第 2 音：$1 \\times \\dfrac{3}{2} = \\dfrac{3}{2}$（小於 2，保留）\n3. 第 3 音：$\\dfrac{3}{2} \\times \\dfrac{3}{2} = \\dfrac{9}{4} > 2$，除以 2 折回 $\\longrightarrow \\dfrac{9}{8}$\n4. 第 4 音：$\\dfrac{9}{8} \\times \\dfrac{3}{2} = \\dfrac{27}{16}$（小於 2，保留）\n5. 第 5 音：$\\dfrac{27}{16} \\times \\dfrac{3}{2} = \\dfrac{81}{32} > 2$，除以 2 折回 $\\longrightarrow \\dfrac{81}{64}$\n\n**由小到大排序**：$1 < \\dfrac{9}{8} < \\dfrac{81}{64} < \\dfrac{3}{2} < \\dfrac{27}{16}$（依序對應宮、商、角、徵、羽）。",
-            formatAnswer: (ans) => `五度相生推導步驟：\n1. 第 1 音：1\n2. 第 2 音：1 × (3/2) = 3/2（小於 2 保留）\n3. 第 3 音：(3/2) × (3/2) = 9/4 > 2，除以 2 得 9/8\n4. 第 4 音：(9/8) × (3/2) = 27/16（小於 2 保留）\n5. 第 5 音：(27/16) × (3/2) = 81/32 > 2，除以 2 得 81/64\n\n排序結果：\n學生填答：${ans}\n標準比例：1 : 9/8 : 81/64 : 3/2 : 27/16（依序對應宮、商、角、徵、羽）`
+            id: "q1_pentatonic_256",
+            title: "換個整數起點，自己跑一次五度規則",
+            prompt: "上面是用比例 $1$（對應 $261.63\\text{Hz}$）示範分數。如果改從很接近中央 C 的整數 **$256\\text{Hz}$** 出發，照完全一樣的規則：「每次乘 $1.5$（也就是 $\\frac{3}{2}$），超過高八度 $512$ 就除以 $2$」，連算 4 次得到 5 個音，它們竟然**全都是整數**（可以直接拿 Desmos 當計算機算）。\n\n1. 把這 5 個整數**由低到高**填入下方格子。\n2. 算完在 Desmos 新增 `L_2 = [256, 288, 324, 384, 432]` 與 `tone(L_2[t])`，把原本的 `tone(L[t])` 關掉，手動把滑桿 $t$ 從 $1$ 拉到 $5$ 聽聽看。",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "inline",
+                leadText: "256 ，",
+                items: [
+                  { id: "n2", expected: "288", placeholder: "第 2 低", width: "xs", suffix: "，", ariaLabel: "第 2 低音頻率" },
+                  { id: "n3", expected: "324", placeholder: "第 3 低", width: "xs", suffix: "，", ariaLabel: "第 3 低音頻率" },
+                  { id: "n4", expected: "384", placeholder: "第 4 低", width: "xs", suffix: "，", ariaLabel: "第 4 低音頻率" },
+                  { id: "n5", expected: "432", placeholder: "最高", width: "xs", ariaLabel: "第 5 高音頻率" }
+                ]
+              }
+            ],
+            audioCheck: "耳朵聽到跟原本一模一樣的 Do、Re、Mi、Sol、La，代表五聲音階看的是「頻率比例」，起點換成誰都一樣。",
+            hint: "照順序算出來是 $256 \\to 384 \\to 576 \\div 2 = 288 \\to 432 \\to 648 \\div 2 = 324$，算完記得由小排到大。",
+            explain: "由低到高排列為 `256, 288, 324, 384, 432`（高八度為 `512`），剛好就是 $256$ 分別乘上 $1, \\frac{9}{8}, \\frac{81}{64}, \\frac{3}{2}, \\frac{27}{16}$。"
+          },
+          {
+            id: "q2_sixth_note",
+            title: "如果硬多算「第 6 個音」，會發生什麼事？",
+            prompt: "回到原本從 $1$ 開始的分數，第 5 音是 $\\frac{81}{64}$。現在再照規則多乘一次 $\\frac{3}{2}$，並在 Desmos 新增一行 `tone([261.63 * 243/128, 261.63 * 2])` 點亮聽聽看。",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "inline",
+                items: [
+                  {
+                    id: "sixth",
+                    prefix: "1. 第 6 音的分數是",
+                    suffix: "（約 1.898，小於 2 不用除以 2）",
+                    expected: "243/128",
+                    placeholder: "分子/分母",
+                    width: "sm",
+                    ariaLabel: "第 6 音分數"
+                  }
+                ]
+              },
+              {
+                kind: "choice",
+                id: "sixth_pos",
+                label: "2. 把它排進原本由低到高的五聲音階裡，它會落在哪裡？",
+                options: ["緊貼在 1 旁邊", "落在 3/2 旁邊", "緊貼在高音宮 2 旁邊"],
+                correct: 2
+              }
+            ],
+            audioCheck: "同時點亮 `243/128` 與 `2` 時，立刻聽到粗糙刺耳的摩擦聲。五聲音階剛好停在第 5 音，避開了這個緊貼在一起的窄縫。",
+            explain: "$\\frac{81}{64} \\times \\frac{3}{2} = \\frac{243}{128} \\approx 1.898$，介於 $\\frac{27}{16} = 1.6875$ 與高音宮 $2$ 之間，緊貼在 $2$ 旁邊。古人停在第 5 音，剛好讓整個音階沒有緊貼打架的半音。"
+          }
+        ],
+        advanced: [
+          {
+            id: "adv_pentatonic_ratios",
+            title: "用比值看穿五聲音階「零半音」的切點",
+            prompt: "把排好隊的五聲音階 $1, \\frac{9}{8}, \\frac{81}{64}, \\frac{3}{2}, \\frac{27}{16}, 2$ 兩兩拿後一個除以前一個，全部只會出現兩種寬鬆的比值；一旦把第 6 音 $\\frac{243}{128}$ 插進來，就會誕生第一個窄縫（填入最簡分數）。",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "rows",
+                items: [
+                  {
+                    id: "wide_ratio",
+                    prefix: "1. 五聲音階相鄰比值一種是 $\\frac{9}{8}$（$1.125$），另一種是",
+                    suffix: "（約 $1.185$）",
+                    expected: "32/27",
+                    placeholder: "分子/分母",
+                    width: "sm",
+                    ariaLabel: "另一種五聲音階相鄰比值"
+                  },
+                  {
+                    id: "narrow_ratio",
+                    prefix: "2. 插進第 6 音後，高音宮 $2$ 除以 $\\frac{243}{128}$ 縮小成",
+                    suffix: "（約 $1.053$）",
+                    expected: "256/243",
+                    placeholder: "分子/分母",
+                    width: "sm",
+                    ariaLabel: "第 6 音與高音宮比值"
+                  }
+                ]
+              }
+            ],
+            explain: "$\\frac{3}{2} \\div \\frac{81}{64} = \\frac{32}{27}$、$2 \\div \\frac{27}{16} = \\frac{32}{27}$。五聲音階裡相鄰兩音的間隔都不小於 $1.125$，完全沒有緊貼的半音；一算到第 6 音就誕生了第一個比值只有 $\\frac{256}{243} \\approx 1.053$ 的半音縫隙。"
           }
         ]
       }
@@ -960,15 +1094,105 @@ $$
 2. **換調會走音**：仔細比對會發現，這 12 個音相鄰兩格的倍數沒有全部一樣。一旦換調（例如唱歌升 Key）演奏，音階間距跑掉就會走音。
       `,
       tasks: [
-        "1. 算算看第 12 次差多少：在 Desmos 輸入 `3^12 / 2^19`（即 $\\frac{3^{12}}{2^{19}}$），看看它是不是約 $1.0136$，很接近 1 又多了一點點。",
-        "2. 聽聽看五度相生排出的 12 個音：打開 Desmos 範本第 1 個資料夾，由上往下依序點聽這 12 個分數。",
-        "3. 想想怎麼解決轉調走音：既然每個半音的倍數不一樣會走音，如果我們規定「每跨一個半音都乘一樣的倍數」，那個倍數該怎麼算？"
+        "1. 打開右上角「2-3 範本 ↗」，在算式欄輸入 `3^12 / 2^19`，確認算出來的數值約為 $1.0136$（多出 $1.36\\%$）。",
+        "2. 展開第 1 個資料夾，由上往下依序點聽五度相生排出的 12 個分數音階。"
       ],
-      formula: `// 1. 畢達哥拉斯十二律相生音階清單 (範本第一資料夾)\n\\operatorname{tone}(261.63 \\cdot 1)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{2187}{2048}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{9}{8}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{19683}{16384}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{81}{64}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{177147}{131072}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{729}{512}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{3}{2}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{6561}{4096}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{27}{16}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{59049}{32768}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{243}{128}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot 2\\right)\n\n// 2. 算式驗算\n\\frac{3^{12}}{2^{19}}`,
+      formula: `// 1. 畢達哥拉斯十二律相生音階清單 (範本第一資料夾)\n\\operatorname{tone}(261.63 \\cdot 1)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{2187}{2048}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{9}{8}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{19683}{16384}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{81}{64}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{177147}{131072}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{729}{512}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{3}{2}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{6561}{4096}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{27}{16}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{59049}{32768}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{243}{128}\\right)\n\\operatorname{tone}\\left(261.63 \\cdot 2\\right)\n\n// 2. 算式驗算與真假高音 C 拍音對照\n\\frac{3^{12}}{2^{19}}\n\\operatorname{tone}\\left(261.63 \\cdot \\frac{3^{12}}{2^{18}}\\right)`,
       tips: `
 - **為什麼剛好是 12 個音**：因為 $3^{12} \\approx 2^{19}$（$\\dfrac{531441}{524288} \\approx 1.0136$），算到第 12 次幾乎就繞回原點了，所以東西方不約而同都把一個八度分成 12 個音。
 - **換調會走音**：因為相鄰兩音的倍數沒全部一樣，一換調彈就會走音。
-      `
+      `,
+      think: {
+        title: "想一想",
+        basic: [
+          {
+            id: "q1_comma_beats",
+            title: "對比 2-1 的耳朵極限：1.36% 合奏會走音嗎？",
+            prompt: "回想你在 `2-1` 測過的人耳分辨極限（多數人約 `0.5%`）。算 12 次繞回來的高音 C 比真高音 C 多出了 `1.36%`，先猜猜看如果把 `tone(261.63 * 2)` 和 `tone(261.63 * 3^12 / 2^18)` **同時播出來**會怎麼樣，再到 Desmos 先分開聽、再同時點亮驗證。",
+            widgets: [
+              {
+                kind: "choice",
+                id: "comma_predict",
+                mode: "predict",
+                options: [
+                  "差太小了，完全融在一起沒雜音",
+                  "會出現明顯的嗡嗡拍音",
+                  "聽起來像低八度"
+                ],
+                correct: 1
+              }
+            ],
+            audioCheck: "分開聽幾乎像同一個音，但一同時點亮立刻出現每秒約 7 次的拍音，代表多出的 1.36% 已經大到足以讓合奏走音。",
+            explain: "真高音 C 約 $523.26\\text{Hz}$，繞 12 次算出的高音 C 約 $530.40\\text{Hz}$，兩者差了約 $7.1\\text{Hz}$，同時播放會產生明顯的拍音。"
+          },
+          {
+            id: "q2_unequal_semitones",
+            title: "把「相鄰半音不一樣寬」真的算出來看",
+            prompt: "正文提到這 12 個音「相鄰兩格的倍數沒有全部一樣」。拿 Desmos 當計算機，算算看上面十二律表格裡「頭」跟「尾」這兩組相鄰半音的倍數（取到小數第三位）。",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "rows",
+                items: [
+                  {
+                    id: "semi_large",
+                    prefix: "`升Do ÷ Do`（$2187 / 2048$）$\\approx$",
+                    expected: "1.068|2187/2048",
+                    tolerance: 0.002,
+                    placeholder: "1.0??",
+                    width: "sm",
+                    ariaLabel: "升Do 除以 Do 倍數"
+                  },
+                  {
+                    id: "semi_small",
+                    prefix: "`高音Do ÷ Si`（$2 \\div \\frac{243}{128}$）$\\approx$",
+                    expected: "1.053|256/243",
+                    tolerance: 0.002,
+                    placeholder: "1.0??",
+                    width: "sm",
+                    ariaLabel: "高音Do 除以 Si 倍數"
+                  }
+                ]
+              }
+            ],
+            explain: "兩格明明都叫「跨一個半音」，一個乘了 `1.068`、一個只乘 `1.053`，所以一換調（升 Key 或降 Key）彈奏，音階間距跑掉就會走音。"
+          }
+        ],
+        advanced: [
+          {
+            id: "adv_comma_53",
+            title: "畢氏音差藏在哪裡，以及「53 律」",
+            prompt: "用 Desmos 繼續往下算兩個數字，看看數學上藏著什麼巧合：",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "rows",
+                items: [
+                  {
+                    id: "semi_ratio",
+                    prefix: "1. 把剛才的「大半音 `2187/2048`」除以「小半音 `256/243`」（取小數第四位）：",
+                    expected: "1.0136|531441/524288",
+                    tolerance: 0.0005,
+                    placeholder: "1.0???",
+                    width: "sm",
+                    ariaLabel: "大半音除以小半音"
+                  },
+                  {
+                    id: "edo53",
+                    prefix: "2. 下一個比 12 更準的位置要算到第 53 次，算算看 `3^53 / 2^84`（取小數第三位）：",
+                    expected: "1.002",
+                    tolerance: 0.0006,
+                    placeholder: "1.0??",
+                    width: "sm",
+                    ariaLabel: "53 律逼近值"
+                  }
+                ]
+              }
+            ],
+            explain: "1. $\\frac{2187}{2048} \\div \\frac{256}{243} = \\frac{3^{12}}{2^{19}} = \\frac{531441}{524288} \\approx 1.0136$，大半音與小半音的比值竟然剛好就是**畢氏音差本身**。\n2. 第 53 次誤差縮到只剩 `0.2%`，歷史上確實有「五十三律」；但一個八度如果塞 53 個鍵，樂器根本沒辦法彈，所以東西方才不約而同停在 12 音。"
+          }
+        ]
+      }
     },
 
     "supp-theory": {
@@ -1071,9 +1295,8 @@ $$
    - 減時線（下方橫線）：如 $\\underline{1}$ 為 0.5 拍。
       `,
       tasks: [
-        "1. 先找兩個特別的位置：看上面的鋼琴圖，記住只有 E-F 跟 B-C 中間沒有黑鍵（只差 $1$ 個半音），後面算音高很常用到。",
-        "2. 熟一下 1～7 對到哪個字母：確認看到簡譜的 $1$ 到 $7$ 時，能很快反應是 C 到 B 的哪個音（例如 5 是 G、6 是 A）。",
-        "3. 做下面學習單的簡譜猜歌：哼看看學習單裡那兩串數字是什麼歌，順便把第一首改寫成 C, D, E... 音名。"
+        "1. 看上面的鋼琴鍵盤圖，找出哪兩組相鄰白鍵中間**沒有黑鍵**（E–F 與 B–C，只差 $1$ 格半音）。",
+        "2. 對照簡譜數字 $1 \\sim 7$ 與大寫音名 $C \\sim B$，特別熟記後半段的 $4 = F$、$5 = G$、$6 = A$、$7 = B$。"
       ],
       formula: `// 1. C 大調簡譜、音名與唱名對照表\n// 簡譜 1 = C (Do)\n// 簡譜 2 = D (Re)\n// 簡譜 3 = E (Mi)\n// 簡譜 4 = F (Fa)  <-- E 到 F 無黑鍵，相距 1 個半音\n// 簡譜 5 = G (Sol)\n// 簡譜 6 = A (La)\n// 簡譜 7 = B (Si / Ti)  <-- B 到 C 無黑鍵，相距 1 個半音\n\n// 2. 簡譜轉音名列表示範：《小星星》前段\n// 簡譜：1 1 5 5 | 6 6 5 -\n// 音名列表：[C, C, G, G, A, A, G, G]`,
       tips: `
@@ -1081,17 +1304,78 @@ $$
 - **半音位置**：只有 **E-F** 跟 **B-C** 中間沒有黑鍵（差 1 個半音）；其他相鄰白鍵都差 2 個半音（全音）。
 - **休止符**：數字 0 代表靜音。
       `,
-      worksheet: {
-        title: "隨堂學習單：簡譜猜歌與音名翻譯",
-        questions: [
+      think: {
+        title: "想一想",
+        basic: [
           {
-            id: "q3_score_guess",
-            title: "簡譜猜歌與音名翻譯",
-            type: "textarea",
-            prompt: "簡譜上這兩首是哪兩首歌呢？\n第一首：`1 1 5 5 6 6 5 - 4 4 3 3 2 2 1 -`\n第二首：`3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 -`\n請寫出歌名，並把第一首改寫成音名（C, D, E...）：",
-            placeholder: "請寫出第一首歌名與音名，以及第二首歌名（格式範例：第一首歌名為...，音名為...；第二首是...）",
-            solution: "1. 第一首是《小星星》，翻譯音名為：C C G G A A G 0 F F E E D D C 0\n2. 第二首是貝多芬的《歡樂頌》（Ode to Joy）。",
-            formatAnswer: (ans) => `簡譜猜歌與翻譯成果：\n${ans}\n\n（解析：第一首為《小星星》，第二首為《歡樂頌》；簡譜 1~7 對應音名 C, D, E, F, G, A, B。）`
+            id: "q1_count_semitones",
+            title: "看鋼琴圖數半音格數（為 2-4 鋪路）",
+            prompt: "對照上面的鋼琴鍵盤，從左往右數**總共跨幾格半音**（白鍵和黑鍵都要算 1 格）：",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "grid",
+                items: [
+                  { id: "cd", prefix: "`C → D`：", suffix: "格", expected: "2", placeholder: "?", width: "xs", ariaLabel: "C 到 D 半音格數" },
+                  { id: "ef", prefix: "`E → F`：", suffix: "格", expected: "1", placeholder: "?", width: "xs", ariaLabel: "E 到 F 半音格數" },
+                  { id: "cg", prefix: "`C → G`：", suffix: "格", expected: "7", placeholder: "?", width: "xs", ariaLabel: "C 到 G 半音格數" },
+                  { id: "ca", prefix: "`C → A`：", suffix: "格", expected: "9", placeholder: "?", width: "xs", ariaLabel: "C 到 A 半音格數" }
+                ]
+              }
+            ],
+            hint: "中間有夾黑鍵的相鄰白鍵算 2 格，沒黑鍵的緊鄰白鍵只算 1 格。",
+            explain: "這幾個半音格數（$D=2$、$E \\to F=1$、$G=7$、$A=9$）在 `2-4` 寫發聲公式時會直接派上用場。"
+          },
+          {
+            id: "q2_jianpu_translate",
+            title: "簡譜猜歌與翻譯前 8 音",
+            prompt: "看下面兩串簡譜（在心裡哼看看），先猜出歌名，再把**第二首前 8 個音** `3 3 4 5 5 4 3 2` 翻譯成大寫英文字母音名（用空白或逗號隔開皆可）：\n- 第一首：`1 1 5 5 6 6 5 - 4 4 3 3 2 2 1 -`\n- 第二首：`3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 -`",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "rows",
+                items: [
+                  { id: "song1", prefix: "第一首歌名：", expected: "小星星|一閃一閃亮晶晶", placeholder: "歌名", width: "sm", ariaLabel: "第一首歌名" },
+                  { id: "song2", prefix: "第二首歌名：", expected: "歡樂頌|快樂頌|Ode to Joy", placeholder: "歌名", width: "sm", ariaLabel: "第二首歌名" },
+                  {
+                    id: "ode8",
+                    prefix: "第二首前 8 音音名：",
+                    expected: "E E F G G F E D",
+                    matchMode: "sequence",
+                    placeholder: "例如 C D E ...",
+                    width: "lg",
+                    ariaLabel: "歡樂頌前 8 音音名"
+                  }
+                ]
+              }
+            ],
+            explain: "第一首是《小星星》，第二首是貝多芬的《歡樂頌》；簡譜 `1~7` 依序對應 `C, D, E, F, G, A, B`，所以 `3 3 4 5 5 4 3 2` 翻成 `E E F G G F E D`。"
+          }
+        ],
+        advanced: [
+          {
+            id: "adv_two_tigers",
+            title: "把休止符與長音翻進 Desmos 試播",
+            prompt: "把《兩隻老虎》前兩句簡譜 `1 2 3 1 | 1 2 3 1 | 3 4 5 -` 翻成 12 格大寫音名（最後一拍 `-` 先寫 `0` 留白或重複 `G` 皆可），再貼進右上角範本的列表 `L` 按播放鍵驗收。",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "rows",
+                items: [
+                  {
+                    id: "tigers",
+                    prefix: "12 格音名：",
+                    expected: "C D E C C D E C E F G 0|C D E C C D E C E F G G",
+                    matchMode: "sequence",
+                    placeholder: "填入 12 個音名（空白隔開）",
+                    width: "lg",
+                    ariaLabel: "兩隻老虎前兩句音名"
+                  }
+                ]
+              }
+            ],
+            audioCheck: "按播放鍵聽到清楚的「兩隻老虎、兩隻老虎、跑得快」，就翻譯正確。",
+            explain: "對應音名為 `C D E C C D E C E F G 0`（最後一格寫 `G` 讓尾音延長兩拍也可以）。"
           }
         ]
       }
@@ -1147,16 +1431,62 @@ $$
 2. **一換調就走音**：這組數字是專為 C 大調量身訂做的，只要換別的調彈，比例整個跑掉就會走音。
       `,
       tasks: [
-        "1. 看看純律 7 個音的分數：打開範本展開第 2 個資料夾【純律(只給7個基礎音)】，看看 $C, D(\\frac{9}{8}), E(\\frac{5}{4}), F(\\frac{4}{3}), G(\\frac{3}{2}), A(\\frac{5}{3}), B(\\frac{15}{8})$ 的分母是不是都比畢氏律小很多。",
-        "2. 聽比看 81/64 跟 5/4：把第 1 資料夾的畢氏大三度 $261.63\\cdot\\frac{81}{64}$ 和第 2 資料夾的純律大三度 $261.63\\cdot\\frac{5}{4}$，各自配 $261.63$ 一起播，聽看看哪一組比較沒有嗡嗡的拍音。",
-        "3. 聽 4:5:6 和弦，再想想轉調：試聽純律大三和弦 $[261.63, 261.63\\cdot\\frac{5}{4}, 261.63\\cdot\\frac{3}{2}]$（也就是 $4:5:6$）；再比一下 Do→Re 是 $\\frac{9}{8}$、Re→Mi 是 $\\frac{10}{9}$，想想看如果要改從 D 開始當 Do，哪裡會出事？"
+        "1. 打開右上角「補充 2 範本 ↗」展開第 2 個資料夾【純律(只給7個基礎音)】，看看 $1, \\frac{9}{8}, \\frac{5}{4}, \\frac{4}{3}, \\frac{3}{2}, \\frac{5}{3}, \\frac{15}{8}$ 的分母是不是比畢氏律簡單許多。",
+        "2. 輪流點亮「畢氏大三度（$\\frac{81}{64}$）」與「純律大三度（$\\frac{5}{4}$）」對照聽拍音差別，再點亮純律大三和弦 $[261.63, 261.63\\cdot\\frac{5}{4}, 261.63\\cdot\\frac{3}{2}]$（$4:5:6$）聽三音合一的乾淨感。"
       ],
       formula: `// 1. 基準音 (中央 C ≈ 261.63 Hz)\nC = 261.63\n\n// 2. 畢氏大三度 vs 純律大三度對照\nE_pyth = 261.63 * (81 / 64)   // 畢氏大三度 (有微弱拍音)\nE_just = 261.63 * (5 / 4)     // 純律大三度 (聽起來很穩、沒拍音)\n// tone([C, E_pyth])          // 試聽畢氏大三度\n// tone([C, E_just])          // 試聽純律大三度\n\n// 3. 純律 7 個基礎音與 4:5:6 大三和弦 (C - E - G)\n// 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8, 2\nG = 261.63 * (3 / 2)\n// tone([C, E_just, G])       // 試聽 4:5:6 和弦`,
       tips: `
 - **81/64 換成 5/4**：兩個數字只差約 1.2%，換成 $\\dfrac{5}{4}$ 後波形很快就對齊，拍音直接消失。
 - **4 : 5 : 6**：純律裡 C-E-G 大三和弦的頻率比就是 $4 : 5 : 6$。
 - **為什麼不能隨便轉調**：純律只幫單一調性調準，每個全音大小不一樣，一換調就走音。
-      `
+      `,
+      think: {
+        title: "想一想",
+        basic: [
+          {
+            id: "q1_just_whole_tones",
+            title: "檢查後半段另外兩組全音",
+            prompt: "正文算過前半段 `Do → Re` 是 $\\frac{9}{8}$、`Re → Mi` 是 $\\frac{10}{9}$。現在換你檢查純律後半段的另外兩組全音（已知 $F = \\frac{4}{3}$、$G = \\frac{3}{2}$、$A = \\frac{5}{3}$，填入最簡分數）：",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "rows",
+                items: [
+                  { id: "gf", prefix: "`Fa → Sol`（$G \\div F$）$=$", expected: "9/8", placeholder: "分子/分母", width: "sm", ariaLabel: "G 除以 F" },
+                  { id: "ag", prefix: "`Sol → La`（$A \\div G$）$=$", expected: "10/9", placeholder: "分子/分母", width: "sm", ariaLabel: "A 除以 G" }
+                ]
+              }
+            ],
+            explain: "$\\frac{3}{2} \\div \\frac{4}{3} = \\frac{9}{8}$、$\\frac{5}{3} \\div \\frac{3}{2} = \\frac{10}{9}$。前半段跟後半段一樣，兩種不同大小的全音交錯出現；只要換成從別的音當 Do 開始彈，全音順序立刻對不上而走音。"
+          }
+        ],
+        advanced: [
+          {
+            id: "adv_wolf_fifth",
+            title: "抓出純律裡藏起來的「歪五度」",
+            prompt: "純律主打簡單整數比，但算算看 $D$（$\\frac{9}{8}$）到 $A$（$\\frac{5}{3}$）這組五度的頻率比 $A \\div D$ 是多少？算完回 Desmos，把「從 $D$ 往上乘 $1.5$ 的標準純五度」跟「純律的 $A$」同時播出來聽：`tone([261.63 * 27/16, 261.63 * 5/3])`。",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "inline",
+                items: [
+                  {
+                    id: "ad_ratio",
+                    prefix: "$A \\div D$ 最簡分數 $=$",
+                    suffix: "（約 $1.481$，比標準純五度 $1.5$ 矮了超過 $1.2\\%$）",
+                    expected: "40/27",
+                    placeholder: "分子/分母",
+                    width: "sm",
+                    ariaLabel: "A 除以 D 最簡分數"
+                  }
+                ]
+              }
+            ],
+            audioCheck: "同時點亮 `tone([261.63 * 27/16, 261.63 * 5/3])` 時，立刻聽到每秒超過 5 次的劇烈拍音。",
+            explain: "$\\frac{5}{3} \\div \\frac{9}{8} = \\frac{40}{27} \\approx 1.481$，距離純五度 $\\frac{3}{2} = \\frac{40.5}{27}$ 少了一截。就算不轉調，純律在同一個調裡依然藏著這組走音五度。"
+          }
+        ]
+      }
     },
 
     "2-4": {
@@ -1307,35 +1637,95 @@ C = f(0),\\; D = f(2),\\; E = f(4),\\; F = f(5),\\; G = f(7),\\; A = f(9),\\; B 
 $$
       `,
       tasks: [
-        "1. 自己算一次 $x^{12} = 2$：拿紙把 12 個相鄰音分數乘起來、斜著約掉看看，確認最後真的只剩高音 $C$ 除以 $C$ 等於 $2$。",
-        "2. 拉滑桿一格一格聽：打開 Desmos 範本展開【tone函數】，看 `440 * 2^(-9/12)` 是不是約 $261.63$，再開啟 `tone(f(t), 1)` 拉滑桿 $t$ 聽音高一格一格往上爬。",
-        "3. 對照鋼琴圖看七個白鍵：展開【C大調音符(一個八度內)】，對一下上面的鋼琴圖，確認 `C = f(0)` 到 `B = f(11)` 為什麼 E 到 F 是 4 跳 5、其他白鍵都跳 2。"
+        "1. 打開右上角「2-4 範本 ↗」展開【tone函數】，看 `440 * 2^(-9/12)` 算出來約 $261.63$（由標準音 $A_4$ 往左退 $9$ 格得中央 C）。",
+        "2. 點亮 `tone(f(t), 1)` 拉動滑桿 $t$（$-12$ 到 $12$）聽等比半音階；接著關掉它、試試用固定加法每格加 $21.8\\text{Hz}$ 的對照音階 `g(x) = 261.63 + (261.63/12)x`（點亮 `tone(g(t), 1)` 拉 $t = 0 \\sim 12$），聽聽看為什麼不能用加法切 12 格。",
+        "3. 展開【C大調音符(一個八度內)】，對照上方鋼琴鍵盤圖看 `C = f(0)` 到 `B = f(11)` 的位置。"
       ],
       formula: `// 1. tone函數資料夾：A4 = 440Hz 反推中央 C4 ≈ 261.63Hz 與發聲函數\n440 \\cdot 2^{-\\frac{9}{12}}\nf(x) = 261.63 \\cdot 2^{\\left(\\frac{x}{12}\\right)}\nt = 0  // 滑桿範圍 -12 到 12，步長 1\n\\operatorname{tone}(f(t), 1)\n\n// 2. C大調音符(一個八度內)\nC = f(0)    // Do\nD = f(2)    // Re\nE = f(4)    // Mi\nF = f(5)    // Fa (E-F 無黑鍵，只差 1 半音)\nG = f(7)    // Sol\nA = f(9)    // La\nB = f(11)   // Si`,
       tips: `
 - **為什麼 12 個分數乘起來變 $2$**：連乘的時候，前一個的分子跟下一個的分母會剛好約掉，最後只剩 $(\\text{高音}C)/C = 2$，所以 $x^{12} = 2$。
 - **基準音與起點**：$A_4 = 440\\text{Hz}$ 是國際標準，$261.63\\text{Hz}$ 是往左退 9 個半音算出的近似值；後面單元寫旋律都會統一從中央 $C = f(0)$ 起算。
       `,
-      worksheet: {
-        title: "隨堂學習單：十二平均律發聲函數與轉調原理",
-        questions: [
+      think: {
+        title: "想一想",
+        basic: [
           {
-            id: "q1_func_meaning",
-            title: "十二平均律函數的意義",
-            type: "text",
-            prompt: "在課堂發聲函數 $f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}$ 裡，這個函數是在算什麼？當 $x$ 多 $1$、或是多 $12$ 時，頻率跟聽起來的音高各會怎麼變？",
-            placeholder: "請說明 f(x) 代表什麼，以及 x 增加 1、增加 12 時的變化...",
-            solution: "$f(x)$ 代表距離中央 C 相差 $x$ 個半音的頻率。$x$ 每增加 $1$，代表音高升高「一個半音」（頻率乘以 $2^{\\frac{1}{12}} \\approx 1.05946$）；當 $x$ 增加 $12$ 時，頻率乘以 $2^{\\frac{12}{12}} = 2$，剛好升高一個八度。",
-            formatAnswer: (ans) => `十二平均律函數意義：\n• 學生回答：${ans}\n• 解析：x 每增加 1 代表音高升高一個半音（頻率乘以 2^(1/12)）；每增加 12 代表升高一個八度（頻率變為 2 倍）。`
+            id: "q1_find_392",
+            title: "聽音尋鍵：用耳朵找出神秘白鍵",
+            prompt: "留在【tone函數】資料夾，新開一行輸入 `tone(392)`（一個神秘白鍵的頻率），同時點亮 `tone(f(t), 1)`，慢慢拉動整數滑桿 $t$（$0$ 到 $11$），直到兩個音完全沒有「嗡～嗡～」拍音、融成同一個音為止：",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "inline",
+                items: [
+                  { id: "t_val", prefix: "此時 $t =$", expected: "7", placeholder: "?", width: "xs", suffix: "，", ariaLabel: "滑桿 t 的整數值" },
+                  { id: "note_name", prefix: "對照鋼琴圖，這個白鍵是", expected: "G|Sol", placeholder: "C～B", width: "xs", ariaLabel: "白鍵音名" }
+                ]
+              }
+            ],
+            audioCheck: "拉到錯的格數會刺耳或抖動；一停在正確的 $t$，拍音瞬間消失，兩音合而為一。",
+            explain: "$f(7) = 261.63 \\cdot 2^{7/12} \\approx 392.00\\text{Hz}$，對照上方鋼琴鍵盤圖正好是白鍵 `G`（Sol）。"
           },
           {
-            id: "q2_equal_temperament_ratio",
-            title: "為什麼十二平均律可以自由轉調",
-            type: "textarea",
-            prompt: "在鍵盤上，從 $C$ 到 $D$（Do 到 Re）與從 $G$ 到 $A$（Sol 到 La）都相隔 $1$ 個全音（$2$ 個半音）。\n1. 用課堂發聲函數 $f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}$，分別算出頻率比 $\\frac{D}{C}$ 和 $\\frac{A}{G}$（用 $2$ 的次方表示）。這兩個比值一樣嗎？\n2. 換個位置也一樣嗎？在十二平均律裡，任挑兩個相距 $d$ 個半音的音，它們的頻率比跟「從哪個音開始」有沒有關係？想一下，這為什麼能解決前面畢氏律和純律「換調會走音」的毛病？",
-            placeholder: "請寫下 D/C 與 A/G 的比值，以及任意相距 d 個半音時的推論...",
-            solution: "**1.** 對照鍵盤，$C = f(0)$、$D = f(2)$、$G = f(7)$、$A = f(9)$，代入發聲函數相除：\n$$\\frac{D}{C} = \\frac{261.63 \\cdot 2^{\\frac{2}{12}}}{261.63 \\cdot 2^{\\frac{0}{12}}} = 2^{\\frac{2}{12}} = 2^{\\frac{1}{6}}, \\qquad \\frac{A}{G} = \\frac{261.63 \\cdot 2^{\\frac{9}{12}}}{261.63 \\cdot 2^{\\frac{7}{12}}} = 2^{\\frac{9 - 7}{12}} = 2^{\\frac{2}{12}} = 2^{\\frac{1}{6}}$$\n兩者完全相等。\n**2.** 設兩個音的位置分別為 $x$ 與 $x + d$，相除得 $\\frac{f(x + d)}{f(x)} = 2^{\\frac{d}{12}}$，基準值與起點 $x$ 都會約掉，頻率比**只跟相差的半音數 $d$ 有關，與起點位置無關**。因此不管把曲子移到哪個調性，所有音程比例都維持不變，不會走音。",
-            formatAnswer: (ans) => `十二平均律與自由轉調：\n• 學生回答：${ans}\n• 參考解析：D/C = f(2)/f(0) = 2^(2/12) = 2^(1/6)，A/G = f(9)/f(7) = 2^(2/12) = 2^(1/6)，兩者相等；任意相距 d 個半音的兩音頻率比皆為 2^(d/12)，與起點無關，因此移調不會走音。`
+            id: "q2_func_and_keyboard",
+            title: "看懂公式與鍵盤的兩件關鍵事",
+            prompt: "對照發聲函數 $f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}$ 與上方鋼琴鍵盤圖，快速選答下面兩題：",
+            widgets: [
+              {
+                kind: "choice",
+                id: "add_12",
+                label: "1. 如果把 $x$ **直接加上 $12$**（例如從 $f(0)$ 變 $f(12)$），頻率會怎麼變？",
+                options: ["頻率多 12 Hz", "頻率變 2 倍（高一個八度）", "頻率變 12 倍"],
+                correct: 1
+              },
+              {
+                kind: "choice",
+                id: "why_f5",
+                label: "2. 白鍵 `C = f(0)`、`D = f(2)`、`E = f(4)` 都是每次加 $2$，為什麼下一個白鍵 `F` 是 `f(5)` 而不是 `f(6)`？",
+                options: ["因為 E 和 F 中間沒有黑鍵，只差 1 個半音", "因為 5 比較好算", "因為 F 比 E 還要低"],
+                correct: 0
+              }
+            ],
+            explain: "$x$ 每加 $12$，頻率剛好乘上 $2^{12/12} = 2$（高一個八度）；對照 `補充 1` 鋼琴鍵盤，只有 `E–F` 與 `B–高音C` 中間沒有黑鍵，所以 `E` 到 `F` 只加 $1$。"
+          }
+        ],
+        advanced: [
+          {
+            id: "adv_intersection",
+            title: "用兩條線的交點反推琴鍵（不用對數也能算）",
+            prompt: "不靠滑桿硬試，改用高一學過的圖形交點反推：在 Desmos 點亮 `y = f(x)` 的圖形，再新增一條水平線 `y = 329.63`，用滑鼠點一下兩條線的交點，看交點的 $x$ 坐標最接近哪個整數？",
+            widgets: [
+              {
+                kind: "blanks",
+                layout: "inline",
+                items: [
+                  { id: "x_int", prefix: "交點 $x \\approx$", expected: "4", tolerance: 0.05, placeholder: "?", width: "xs", suffix: "，", ariaLabel: "交點 x 坐標" },
+                  { id: "note_e", prefix: "代表 `329.63 Hz` 是白鍵", expected: "E|Mi", placeholder: "C～B", width: "xs", ariaLabel: "對應白鍵音名" }
+                ]
+              }
+            ],
+            hint: "如果畫面看不到線，點右上角扳手把顯示範圍調成 $0 \\le x \\le 12$、$200 \\le y \\le 550$。",
+            explain: "找 $y = 261.63 \\cdot 2^{x/12}$ 與水平線 $y = 329.63$ 的交點，會落在 $(4, 329.63)$，對應白鍵 `E`（Mi）。這本質上就是在解指數方程式，也是第 5 章用對數算琴鍵位置的前身。"
+          },
+          {
+            id: "adv_10edo_vs_12edo",
+            title: "為什麼鋼琴切 12 鍵，不是好算的 10 鍵？",
+            prompt: "既然要等比平分八度，為什麼不切成比較好算的「10 平均律」（每格乘 $2^{1/10}$）？比較兩種制度裡最接近純五度 $1.5$ 的那一格：\n- 10 平均律第 6 格：$2^{6/10} \\approx 1.516$（離 $1.5$ 差超過 $1\\%$）\n- 12 平均律第 7 格：$2^{7/12} \\approx 1.498$（離 $1.5$ 只差 $0.1\\%$）\n\n先猜再回 Desmos，各自拿來跟真正的純五度 `261.63 * 1.5` 同時播對決：\n- 組別 A（10 平均律 vs 純五度）：`tone([261.63 * 1.5, 261.63 * 2^(6/10)])`\n- 組別 B（12 平均律 vs 純五度）：`tone([261.63 * 1.5, 261.63 * 2^(7/12)])`",
+            widgets: [
+              {
+                kind: "choice",
+                id: "edo_compare",
+                mode: "predict",
+                label: "哪一組會聽到明顯快速的「嗡～嗡～」拍音？",
+                options: [
+                  "組別 A（10 平均律）拍音很快很明顯",
+                  "組別 B（12 平均律）拍音很快很明顯",
+                  "兩組一樣平穩"
+                ],
+                correct: 0
+              }
+            ],
+            explain: "10 平均律離純五度差了約 $4\\text{Hz}$，會聽到每秒 4 次的劇烈拍音；12 平均律只差 $0.45\\text{Hz}$，幾乎貼死在 $1.5$ 上。12 鍵是在「鍵數不會太多」和「五度夠準」之間找到的平衡點。"
           }
         ]
       }
@@ -1523,20 +1913,18 @@ k = 0
           {
             id: "q1_accidental_octave",
             title: "找升降半音與跨八度的位置",
-            type: "text",
+            type: "textarea",
             prompt: "對照補充 3 的命名方式（原本的 $C$～$B$ 為第 4 八度，升半音用下標 `r`、降半音用下標 `b`，皆以中央 $C = f(0)$ 為準），請寫出：\n1. 升 Fa（$F_r$）、降 Si（$B_b$）與高一個八度的 Re（$D_5$）分別是 $f(?)$？\n2. 升 Fa（$F_r$）與降 Sol（$G_b$）算出來的 $x$ 分別是多少？這代表在十二平均律中它們是什麼關係？",
-            placeholder: "例如：F_r = f(?)、B_b = f(?)、D_5 = f(?)；F_r 與 G_b 都是...",
-            expected: "6 | 10 | 14 | f(6) | f(10) | f(14)",
+            placeholder: "例如：1. F_r = f(?)、B_b = f(?)、D_5 = f(?)\n2. F_r 與 G_b 都是...",
             solution: "1. $F = f(5)$ 升半音得 $F_r = f(6)$；$B = f(11)$ 降半音得 $B_b = f(10)$；$D = f(2)$ 高一個八度加 12 個半音得 $D_5 = f(14)$。\n2. $F_r = f(6)$、$G_b = f(7 - 1) = f(6)$，兩者 $x$ 相同，代表在十二平均律中它們是**相同的頻率（同一個黑鍵）**。",
             formatAnswer: (ans) => `升降半音與跨八度定位：\n• 學生回答：${ans}\n• 正確答案：F_r = f(6)、B_b = f(10)、D_5 = f(14)；F_r 與 G_b 皆為 f(6)（同音／同黑鍵）。`
           },
           {
             id: "q4_jian_ao",
             title: "《煎熬》唱不上去怎麼降 Key？",
-            type: "text",
+            type: "textarea",
             prompt: "李佳薇的《煎熬》副歌第一句「心一跳」飆到超高音：$f(20), f(23), f(21)$。\n1. 如果去 KTV 唱不上去想要【降兩個半音】，這三個音會變成哪三個函數？\n2. 如果要【降一整個八度】才唱得上去，又會變成哪三個函數？\n3. 如果這段旋律已經存成 Desmos 列表 $L$，想用 `tone(L[t] * 倍率)` 直接降兩個半音或降一個八度，應該分別乘上什麼倍率？",
-            placeholder: "請填寫函數與倍率，例如：降兩半音 f(?), f(?), f(?)，乘上...",
-            expected: "f(18), f(21), f(19) | 18, 21, 19 | 8, 11, 9",
+            placeholder: "請依序填寫三小題的函數與倍率...",
             solution: "1. 降兩個半音就是括號內減 2：$f(18), f(21), f(19)$。\n2. 降一個八度就是括號內減 12：$f(8), f(11), f(9)$。\n3. 換成乘法移調：降兩個半音乘上 $2^{-\\frac{2}{12}}$（即 $2^{-\\frac{1}{6}}$）；降一個八度乘上 $2^{-\\frac{12}{12}} = \\frac{1}{2}$。",
             formatAnswer: (ans) => `《煎熬》降 Key 計算：\n• 學生回答：${ans}\n• 正確答案：降兩半音為 f(18), f(21), f(19)（乘上 2^(-2/12)）；降一個八度為 f(8), f(11), f(9)（乘上 1/2）。`
           }
@@ -2695,7 +3083,7 @@ X_{2}=\\operatorname{mod}\\left(\\operatorname{floor}\\left(t\\right)+12\\cdot K
 - **縱坐標 $Y$**：用 $\\frac{M - t}{3}$ 讓音符隨時間 $t$ 等速往下掉，剛好掉到判定線 $Y=0$ 的時候發聲。
       `,
       mathModel: `
-下落音遊可參考三個展示專案（可由「範本總覽」底部的成果展示開啟）：範本 2《**Rickroll**》、範本 3《**Lemon**》、範本 1《**春日影**》。
+下落音遊可參考三個展示專案（可由「範本總覽」底部的音樂作品成果展示開啟）：《**誰會被騙**》、《**魷魚魷魚起來**》、《**春日影**》。
 
 下落音遊的算式分為三個部分：
 
@@ -2742,7 +3130,7 @@ $$\\left(24\\log_{2}\\left(\\frac{L_{4}+1}{440}\\right)+1, \\; \\frac{M-t+240}{3
 **注意正負號方向**：發聲列表的索引是**減去**偏移量（$L_k[t - \\text{offset}]$，對照補充 4），而下落畫面的縱坐標是**加上**偏移量（$\\frac{M - t + \\text{offset}}{3}$），這樣在 $t = M + \\text{offset}$ 時聲音與畫面才會同時對齊判定線。
       `,
       tasks: [
-        "1. 到「範本總覽」打開範本 2《Rickroll》或範本 3《Lemon》，按播放鍵看音符掉到 $Y = 0$ 判定線時怎麼剛好發聲。",
+        "1. 到「範本總覽」底部的成果展示打開《誰會被騙》或《魷魚魷魚起來》（若畫面上沒看到下落音符，可點亮左側「下落音符」資料夾），按播放鍵看音符掉到 $Y = 0$ 判定線時怎麼剛好發聲。",
         "2. 打開算式看懂 $24\\log_2\\left(\\frac{L+1}{440}\\right)+1$ 的兩個小細節：為什麼乘 $24$ 會讓琴鍵等距排開？還有休止符 $L = 0$ 時，如果把裡面的 $+1$ 刪掉會發生什麼事？",
         "3. 挑一首你喜歡的歌，試著用這套坐標寫法做出自己的 Desmos 下落式音遊，完成後按右上角儲存並分享連結。"
       ],
@@ -2797,17 +3185,17 @@ M = [1 ... 80]
   <svg class="piano-svg" viewBox="0 0 740 285" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <style>
-        .dg-hdr { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .dg-sub { font-size: 11px; fill: #6e675f; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .dg-cell { fill: #faf8f5; stroke: #d8d0c5; stroke-width: 1.2; rx: 6; }
+        .dg-hdr { font-size: 13px; font-weight: 700; fill: var(--text-main, #2b2723); text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .dg-sub { font-size: 11px; fill: var(--text-muted, #6e675f); text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .dg-cell { fill: var(--bg-card, #faf8f5); stroke: var(--border-color, #d8d0c5); stroke-width: 1.2; rx: 6; }
         .dg-pick { fill: #456854; stroke: #456854; stroke-width: 1.4; rx: 6; }
-        .dg-ssr { fill: #fff3eb; stroke: #c06933; stroke-width: 1.3; stroke-dasharray: 4,2; rx: 6; }
+        .dg-ssr { fill: rgba(192, 105, 51, 0.12); stroke: var(--accent-tea, #c06933); stroke-width: 1.3; stroke-dasharray: 4,2; rx: 6; }
         .dg-ssr-pick { fill: #c06933; stroke: #c06933; stroke-width: 1.4; rx: 6; }
-        .dg-txt { font-size: 11.5px; fill: #45403a; text-anchor: middle; font-family: ui-monospace, monospace; }
+        .dg-txt { font-size: 11.5px; fill: var(--text-secondary, #45403a); text-anchor: middle; font-family: ui-monospace, monospace; }
         .dg-txt-w { font-size: 11.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; font-family: ui-monospace, monospace; }
-        .dg-txt-s { font-size: 11.5px; font-weight: 700; fill: #c06933; text-anchor: middle; font-family: ui-monospace, monospace; }
-        .dg-row { font-size: 11.5px; font-weight: 700; fill: #6e675f; text-anchor: end; font-family: -apple-system, sans-serif; }
-        .dg-bar { fill: #f1ede6; stroke: #d8d0c5; stroke-width: 1.2; rx: 8; }
+        .dg-txt-s { font-size: 11.5px; font-weight: 700; fill: var(--accent-tea, #c06933); text-anchor: middle; font-family: ui-monospace, monospace; }
+        .dg-row { font-size: 11.5px; font-weight: 700; fill: var(--text-muted, #6e675f); text-anchor: end; font-family: -apple-system, sans-serif; }
+        .dg-bar { fill: var(--bg-secondary, #f1ede6); stroke: var(--border-color, #d8d0c5); stroke-width: 1.2; rx: 8; }
       </style>
     </defs>
     <text x="370" y="22" class="dg-hdr">示範：擲出 d₁ = 3、d₂ = 5、d₃ = 2、d₄ = 6，拼成一首 16 拍旋律</text>
@@ -2822,7 +3210,7 @@ M = [1 ... 80]
     <text x="72" y="136" class="dg-row">3 號</text>
     <text x="72" y="166" class="dg-row">4 號</text>
     <text x="72" y="196" class="dg-row">5 號</text>
-    <text x="72" y="226" class="dg-row" fill="#c06933">6 號彩蛋</text>
+    <text x="72" y="226" class="dg-row" style="fill: var(--accent-tea, #c06933);">6 號彩蛋</text>
     <!-- Col 1: C (pick 3) -->
     <rect x="85" y="58" width="140" height="24" class="dg-cell"/><text x="155" y="74" class="dg-txt">E  G  E  C</text>
     <rect x="85" y="88" width="140" height="24" class="dg-cell"/><text x="155" y="104" class="dg-txt">G  G  E  G</text>
@@ -2887,20 +3275,20 @@ $$\\operatorname{tone}\\left(n, \\; \\{u > 0.85 : 0, \\; 0.35\\}\\right), \\qqua
   <svg class="piano-svg" viewBox="0 0 740 230" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <style>
-        .pb-title { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .pb-lbl { font-size: 11px; fill: #45403a; text-anchor: middle; font-family: ui-monospace, monospace; }
-        .pb-sub { font-size: 10px; fill: #6e675f; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .pb-axis { stroke: #b5ada4; stroke-width: 1.2; }
-        .pb-bar { fill: #456854; rx: 3; }
+        .pb-title { font-size: 13px; font-weight: 700; fill: var(--text-main, #2b2723); text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .pb-lbl { font-size: 11px; fill: var(--text-secondary, #45403a); text-anchor: middle; font-family: ui-monospace, monospace; }
+        .pb-sub { font-size: 10px; fill: var(--text-muted, #6e675f); text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .pb-axis { stroke: var(--border-focus, #b5ada4); stroke-width: 1.2; }
+        .pb-bar { fill: var(--accent-sage, #456854); rx: 3; }
         .pb-bar-m { fill: #6c8c78; rx: 3; }
-        .pb-bar-r { fill: #c06933; rx: 3; }
+        .pb-bar-r { fill: var(--accent-tea, #c06933); rx: 3; }
       </style>
     </defs>
     <text x="370" y="22" class="pb-title">兩顆骰子點數和 R 的機率分布（對應 D = |R - 7| + 1）</text>
     <line x1="65" y1="168" x2="675" y2="168" class="pb-axis"/>
     <!-- 11 bars, x centers from 95 to 645 step 55, max height 120 for 6/36 (20px per 1/36) -->
     <!-- R=2: 1/36 -->
-    <rect x="78" y="148" width="34" height="20" class="pb-bar-r"/><text x="95" y="142" class="pb-lbl">1/36</text><text x="95" y="186" class="pb-lbl">2</text><text x="95" y="203" class="pb-sub" fill="#c06933">6 號</text>
+    <rect x="78" y="148" width="34" height="20" class="pb-bar-r"/><text x="95" y="142" class="pb-lbl">1/36</text><text x="95" y="186" class="pb-lbl">2</text><text x="95" y="203" class="pb-sub" style="fill: var(--accent-tea, #c06933);">6 號</text>
     <!-- R=3: 2/36 -->
     <rect x="133" y="128" width="34" height="40" class="pb-bar-m"/><text x="150" y="122" class="pb-lbl">2/36</text><text x="150" y="186" class="pb-lbl">3</text><text x="150" y="203" class="pb-sub">5 號</text>
     <!-- R=4: 3/36 -->
@@ -2920,7 +3308,7 @@ $$\\operatorname{tone}\\left(n, \\; \\{u > 0.85 : 0, \\; 0.35\\}\\right), \\qqua
     <!-- R=11: 2/36 -->
     <rect x="573" y="128" width="34" height="40" class="pb-bar-m"/><text x="590" y="122" class="pb-lbl">2/36</text><text x="590" y="186" class="pb-lbl">11</text><text x="590" y="203" class="pb-sub">5 號</text>
     <!-- R=12: 1/36 -->
-    <rect x="628" y="148" width="34" height="20" class="pb-bar-r"/><text x="645" y="142" class="pb-lbl">1/36</text><text x="645" y="186" class="pb-lbl">12</text><text x="645" y="203" class="pb-sub" fill="#c06933">6 號</text>
+    <rect x="628" y="148" width="34" height="20" class="pb-bar-r"/><text x="645" y="142" class="pb-lbl">1/36</text><text x="645" y="186" class="pb-lbl">12</text><text x="645" y="203" class="pb-sub" style="fill: var(--accent-tea, #c06933);">6 號</text>
     <text x="370" y="222" class="pb-sub">最常見：1、2 號合計 16/36（44.4%）　｜　最稀有：6 號彩蛋（2 或 12 點）合計僅 2/36（5.6%）</text>
   </svg>
 </div>
@@ -3052,25 +3440,25 @@ $$x = \\frac{4}{7} \\approx 57.1\\%, \\qquad y = \\frac{3}{7} \\approx 42.9\\%$$
   <svg class="piano-svg" viewBox="0 0 740 315" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#456854"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--accent-sage, #456854);"/>
       </marker>
       <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a9186"/>
+        <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--text-dim, #9a9186);"/>
       </marker>
       <style>
-        .mk-title { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .mk-node { fill: #faf8f5; stroke: #456854; stroke-width: 2.2; }
+        .mk-title { font-size: 13px; font-weight: 700; fill: var(--text-main, #2b2723); text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-node { fill: var(--bg-card, #faf8f5); stroke: var(--accent-sage, #456854); stroke-width: 2.2; }
         .mk-node-home { fill: #456854; stroke: #456854; stroke-width: 2.2; }
-        .mk-node-t { font-size: 16px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-node-t { font-size: 16px; font-weight: 700; fill: var(--text-main, #2b2723); text-anchor: middle; font-family: -apple-system, sans-serif; }
         .mk-node-tw { font-size: 16px; font-weight: 700; fill: #ffffff; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .mk-node-sub { font-size: 10.5px; fill: #6e675f; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .mk-node-sub { font-size: 10.5px; fill: var(--text-muted, #6e675f); text-anchor: middle; font-family: -apple-system, sans-serif; }
         .mk-node-subw { font-size: 10.5px; fill: #e8e2d9; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .mk-strong { fill: none; stroke: #456854; stroke-width: 2.6; marker-end: url(#arr-s); }
+        .mk-strong { fill: none; stroke: var(--accent-sage, #456854); stroke-width: 2.6; marker-end: url(#arr-s); }
         .mk-mid { fill: none; stroke: #6f8978; stroke-width: 1.7; marker-end: url(#arr-s); }
-        .mk-weak { fill: none; stroke: #a89f94; stroke-width: 1.3; stroke-dasharray: 4,3; marker-end: url(#arr-m); }
-        .mk-lbl-s { font-size: 11.5px; font-weight: 700; fill: #456854; text-anchor: middle; font-family: ui-monospace, monospace; }
-        .mk-lbl-m { font-size: 11px; fill: #6e675f; text-anchor: middle; font-family: ui-monospace, monospace; }
-        .mk-bg-pill { fill: #faf8f5; opacity: 0.92; }
+        .mk-weak { fill: none; stroke: var(--text-dim, #a89f94); stroke-width: 1.3; stroke-dasharray: 4,3; marker-end: url(#arr-m); }
+        .mk-lbl-s { font-size: 11.5px; font-weight: 700; fill: var(--accent-sage, #456854); text-anchor: middle; font-family: ui-monospace, monospace; }
+        .mk-lbl-m { font-size: 11px; fill: var(--text-muted, #6e675f); text-anchor: middle; font-family: ui-monospace, monospace; }
+        .mk-bg-pill { fill: var(--piano-card-bg, #fcfbf9); opacity: 0.94; }
       </style>
     </defs>
     <text x="370" y="22" class="mk-title">明亮大調規則 T₁：四和弦狀態轉移圖（粗線為主要流行進行方向）</text>
@@ -3148,13 +3536,13 @@ $$T_1 = \\frac{1}{6}\\begin{bmatrix} 1 & 1 & 2 & 4 \\\\ 2 & 0 & 1 & 2 \\\\ 2 & 3
   <svg class="piano-svg" viewBox="0 0 740 222" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <style>
-        .st-t { font-size: 13px; font-weight: 700; fill: #2b2723; text-anchor: middle; font-family: -apple-system, sans-serif; }
-        .st-lbl { font-size: 12.5px; font-weight: 700; fill: #2b2723; text-anchor: end; font-family: -apple-system, sans-serif; }
-        .st-val { font-size: 11px; fill: #45403a; font-family: ui-monospace, monospace; }
-        .st-b1 { fill: #456854; rx: 3; }
-        .st-b2 { fill: #c06933; rx: 3; }
-        .st-leg { font-size: 11.5px; fill: #45403a; font-family: -apple-system, sans-serif; }
-        .st-grid { stroke: #e5ded3; stroke-width: 1; stroke-dasharray: 3,3; }
+        .st-t { font-size: 13px; font-weight: 700; fill: var(--text-main, #2b2723); text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .st-lbl { font-size: 12.5px; font-weight: 700; fill: var(--text-main, #2b2723); text-anchor: end; font-family: -apple-system, sans-serif; }
+        .st-val { font-size: 11px; fill: var(--text-secondary, #45403a); font-family: ui-monospace, monospace; }
+        .st-b1 { fill: var(--accent-sage, #456854); rx: 3; }
+        .st-b2 { fill: var(--accent-tea, #c06933); rx: 3; }
+        .st-leg { font-size: 11.5px; fill: var(--text-secondary, #45403a); font-family: -apple-system, sans-serif; }
+        .st-grid { stroke: var(--border-color, #e5ded3); stroke-width: 1; stroke-dasharray: 3,3; }
       </style>
     </defs>
     <text x="370" y="22" class="st-t">長期穩定狀態比例：明亮大調 T₁ vs. 憂鬱小調 T₂</text>
@@ -3162,7 +3550,7 @@ $$T_1 = \\frac{1}{6}\\begin{bmatrix} 1 & 1 & 2 & 4 \\\\ 2 & 0 & 1 & 2 \\\\ 2 & 3
     <rect x="235" y="34" width="14" height="10" class="st-b1"/><text x="255" y="43" class="st-leg">T₁ 明亮大調（C 最高）</text>
     <rect x="405" y="34" width="14" height="10" class="st-b2"/><text x="425" y="43" class="st-leg">T₂ 憂鬱小調（Am 最高）</text>
     <!-- Grid lines: x=110 (0%) to x=610 (50%) => 10px per 1% -->
-    <line x1="110" y1="56" x2="110" y2="196" stroke="#b5ada4" stroke-width="1.2"/>
+    <line x1="110" y1="56" x2="110" y2="196" style="stroke: var(--border-focus, #b5ada4);" stroke-width="1.2"/>
     <line x1="210" y1="56" x2="210" y2="196" class="st-grid"/>
     <line x1="310" y1="56" x2="310" y2="196" class="st-grid"/>
     <line x1="410" y1="56" x2="410" y2="196" class="st-grid"/>
@@ -3354,20 +3742,20 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
   <svg class="piano-svg" viewBox="0 0 740 355" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <style>
-        .sw-wall { stroke: #45403a; stroke-width: 3; stroke-linecap: round; }
-        .sw-axis { stroke: #b5ada4; stroke-width: 1; stroke-dasharray: 4,4; }
-        .sw-solid { fill: none; stroke: #456854; stroke-width: 2.6; stroke-linecap: round; }
-        .sw-dash { fill: none; stroke: #456854; stroke-width: 2; stroke-dasharray: 6,4; opacity: 0.55; }
-        .sw-lobe { fill: #456854; opacity: 0.08; }
-        .sw-node { fill: #c06933; stroke: #ffffff; stroke-width: 1.5; }
-        .sw-label-l { font-size: 14px; font-weight: 700; fill: #2b2723; font-family: -apple-system, sans-serif; }
-        .sw-label-sub { font-size: 12px; fill: #6e675f; font-family: -apple-system, sans-serif; }
-        .sw-label-r { font-size: 13.5px; font-weight: 700; fill: #456854; font-family: -apple-system, sans-serif; }
-        .sw-tag { font-size: 11px; font-weight: 700; fill: #c06933; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .sw-wall { stroke: var(--text-secondary, #45403a); stroke-width: 3; stroke-linecap: round; }
+        .sw-axis { stroke: var(--border-focus, #b5ada4); stroke-width: 1; stroke-dasharray: 4,4; }
+        .sw-solid { fill: none; stroke: var(--accent-sage, #456854); stroke-width: 2.6; stroke-linecap: round; }
+        .sw-dash { fill: none; stroke: var(--accent-sage, #456854); stroke-width: 2; stroke-dasharray: 6,4; opacity: 0.55; }
+        .sw-lobe { fill: var(--accent-sage, #456854); opacity: 0.1; }
+        .sw-node { fill: var(--accent-tea, #c06933); stroke: var(--bg-card, #ffffff); stroke-width: 1.5; }
+        .sw-label-l { font-size: 14px; font-weight: 700; fill: var(--text-main, #2b2723); font-family: -apple-system, sans-serif; }
+        .sw-label-sub { font-size: 12px; fill: var(--text-muted, #6e675f); font-family: -apple-system, sans-serif; }
+        .sw-label-r { font-size: 13.5px; font-weight: 700; fill: var(--accent-sage, #456854); font-family: -apple-system, sans-serif; }
+        .sw-tag { font-size: 11px; font-weight: 700; fill: var(--accent-tea, #c06933); text-anchor: middle; font-family: -apple-system, sans-serif; }
       </style>
     </defs>
     <!-- 頂部說明 -->
-    <text x="350" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#45403a">【駐波圖解一】兩端固定弦／兩端封閉管：長度 L = n · (λ/2)，兩端皆為波節 (N-N)</text>
+    <text x="350" y="20" text-anchor="middle" font-size="13" font-weight="700" style="fill: var(--text-main, #45403a);">【駐波圖解一】兩端固定弦／兩端封閉管：長度 L = n · (λ/2)，兩端皆為波節 (N-N)</text>
     <line x1="150" y1="30" x2="150" y2="335" class="sw-wall" />
     <line x1="550" y1="30" x2="550" y2="335" class="sw-wall" />
     <text x="150" y="350" class="sw-tag">端點 x = 0 (波節 N)</text>
@@ -3380,7 +3768,7 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
     <path d="M 150 68 C 294 108, 406 108, 550 68" class="sw-dash" />
     <circle cx="150" cy="68" r="5" class="sw-node" />
     <circle cx="550" cy="68" r="5" class="sw-node" />
-    <text x="350" y="62" class="sw-tag" fill="#456854">波腹 A</text>
+    <text x="350" y="62" class="sw-tag" style="fill: var(--accent-sage, #456854);">波腹 A</text>
     <text x="20" y="64" class="sw-label-l">n = 1（基音）</text>
     <text x="20" y="82" class="sw-label-sub">長度 L = ½λ</text>
     <text x="568" y="73" class="sw-label-r">第一諧音 (1f₀)</text>
@@ -3441,20 +3829,20 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
   <svg class="piano-svg" viewBox="0 0 740 365" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <style>
-        .op-pipe { stroke: #5a534c; stroke-width: 2.5; stroke-linecap: round; }
-        .op-axis { stroke: #b5ada4; stroke-width: 1; stroke-dasharray: 4,4; }
-        .op-solid { fill: none; stroke: #456854; stroke-width: 2.6; stroke-linecap: round; }
-        .op-dash { fill: none; stroke: #456854; stroke-width: 2; stroke-dasharray: 6,4; opacity: 0.55; }
-        .op-lobe { fill: #456854; opacity: 0.08; }
-        .op-node { fill: #c06933; stroke: #ffffff; stroke-width: 1.5; }
-        .op-label-l { font-size: 14px; font-weight: 700; fill: #2b2723; font-family: -apple-system, sans-serif; }
-        .op-label-sub { font-size: 12px; fill: #6e675f; font-family: -apple-system, sans-serif; }
-        .op-label-r { font-size: 13.5px; font-weight: 700; fill: #456854; font-family: -apple-system, sans-serif; }
-        .op-tag { font-size: 11px; font-weight: 700; fill: #c06933; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .op-pipe { stroke: var(--text-secondary, #5a534c); stroke-width: 2.5; stroke-linecap: round; }
+        .op-axis { stroke: var(--border-focus, #b5ada4); stroke-width: 1; stroke-dasharray: 4,4; }
+        .op-solid { fill: none; stroke: var(--accent-sage, #456854); stroke-width: 2.6; stroke-linecap: round; }
+        .op-dash { fill: none; stroke: var(--accent-sage, #456854); stroke-width: 2; stroke-dasharray: 6,4; opacity: 0.55; }
+        .op-lobe { fill: var(--accent-sage, #456854); opacity: 0.1; }
+        .op-node { fill: var(--accent-tea, #c06933); stroke: var(--bg-card, #ffffff); stroke-width: 1.5; }
+        .op-label-l { font-size: 14px; font-weight: 700; fill: var(--text-main, #2b2723); font-family: -apple-system, sans-serif; }
+        .op-label-sub { font-size: 12px; fill: var(--text-muted, #6e675f); font-family: -apple-system, sans-serif; }
+        .op-label-r { font-size: 13.5px; font-weight: 700; fill: var(--accent-sage, #456854); font-family: -apple-system, sans-serif; }
+        .op-tag { font-size: 11px; font-weight: 700; fill: var(--accent-tea, #c06933); text-anchor: middle; font-family: -apple-system, sans-serif; }
       </style>
     </defs>
     <!-- 頂部說明 -->
-    <text x="350" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#45403a">【駐波圖解二】兩端開放管（開管，如長笛）：管長 L = n · (λ/2)，兩端管口皆為波腹 (A-A)</text>
+    <text x="350" y="20" text-anchor="middle" font-size="13" font-weight="700" style="fill: var(--text-main, #45403a);">【駐波圖解二】兩端開放管（開管，如長笛）：管長 L = n · (λ/2)，兩端管口皆為波腹 (A-A)</text>
     <text x="150" y="355" class="op-tag">左端管口 (波腹 A)</text>
     <text x="550" y="355" class="op-tag">右端管口 (波腹 A)</text>
 
@@ -3550,23 +3938,23 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
   <svg class="piano-svg" viewBox="0 0 740 365" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <style>
-        .cp-pipe { fill: none; stroke: #5a534c; stroke-width: 2.5; stroke-linejoin: round; }
-        .cp-axis { stroke: #b5ada4; stroke-width: 1; stroke-dasharray: 4,4; }
-        .cp-solid { fill: none; stroke: #456854; stroke-width: 2.6; stroke-linecap: round; }
-        .cp-dash { fill: none; stroke: #456854; stroke-width: 2; stroke-dasharray: 6,4; opacity: 0.55; }
-        .cp-lobe { fill: #456854; opacity: 0.08; }
-        .cp-bad-solid { fill: none; stroke: #b85d43; stroke-width: 2.2; stroke-dasharray: 4,3; }
-        .cp-bad-lobe { fill: #b85d43; opacity: 0.06; }
-        .cp-node { fill: #c06933; stroke: #ffffff; stroke-width: 1.5; }
-        .cp-label-l { font-size: 14px; font-weight: 700; fill: #2b2723; font-family: -apple-system, sans-serif; }
-        .cp-label-sub { font-size: 12px; fill: #6e675f; font-family: -apple-system, sans-serif; }
-        .cp-label-ok { font-size: 13.5px; font-weight: 700; fill: #456854; font-family: -apple-system, sans-serif; }
-        .cp-label-ng { font-size: 13.5px; font-weight: 700; fill: #b85d43; font-family: -apple-system, sans-serif; }
-        .cp-tag { font-size: 11px; font-weight: 700; fill: #c06933; text-anchor: middle; font-family: -apple-system, sans-serif; }
+        .cp-pipe { fill: none; stroke: var(--text-secondary, #5a534c); stroke-width: 2.5; stroke-linejoin: round; }
+        .cp-axis { stroke: var(--border-focus, #b5ada4); stroke-width: 1; stroke-dasharray: 4,4; }
+        .cp-solid { fill: none; stroke: var(--accent-sage, #456854); stroke-width: 2.6; stroke-linecap: round; }
+        .cp-dash { fill: none; stroke: var(--accent-sage, #456854); stroke-width: 2; stroke-dasharray: 6,4; opacity: 0.55; }
+        .cp-lobe { fill: var(--accent-sage, #456854); opacity: 0.1; }
+        .cp-bad-solid { fill: none; stroke: #c96349; stroke-width: 2.2; stroke-dasharray: 4,3; }
+        .cp-bad-lobe { fill: #c96349; opacity: 0.08; }
+        .cp-node { fill: var(--accent-tea, #c06933); stroke: var(--bg-card, #ffffff); stroke-width: 1.5; }
+        .cp-label-l { font-size: 14px; font-weight: 700; fill: var(--text-main, #2b2723); font-family: -apple-system, sans-serif; }
+        .cp-label-sub { font-size: 12px; fill: var(--text-muted, #6e675f); font-family: -apple-system, sans-serif; }
+        .cp-label-ok { font-size: 13.5px; font-weight: 700; fill: var(--accent-sage, #456854); font-family: -apple-system, sans-serif; }
+        .cp-label-ng { font-size: 13.5px; font-weight: 700; fill: #c96349; font-family: -apple-system, sans-serif; }
+        .cp-tag { font-size: 11px; font-weight: 700; fill: var(--accent-tea, #c06933); text-anchor: middle; font-family: -apple-system, sans-serif; }
       </style>
     </defs>
     <!-- 頂部說明 -->
-    <text x="350" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#45403a">【駐波圖解三】單邊封閉管（閉管）：左端必為波節 (N)、右端管口必為波腹 (A)</text>
+    <text x="350" y="20" text-anchor="middle" font-size="13" font-weight="700" style="fill: var(--text-main, #45403a);">【駐波圖解三】單邊封閉管（閉管）：左端必為波節 (N)、右端管口必為波腹 (A)</text>
 
     <!-- Row 1: n = 1 (1/4 lambda) -->
     <path d="M 550 40 L 150 40 L 150 96 L 550 96" class="cp-pipe" />
@@ -3575,7 +3963,7 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
     <path d="M 150 68 C 294 42, 420 42, 550 42" class="cp-solid" />
     <path d="M 150 68 C 294 94, 420 94, 550 94" class="cp-dash" />
     <circle cx="150" cy="68" r="5" class="cp-node" />
-    <text x="542" y="64" class="cp-tag" fill="#456854">波腹 A</text>
+    <text x="542" y="64" class="cp-tag" style="fill: var(--accent-sage, #456854);">波腹 A</text>
     <text x="20" y="64" class="cp-label-l">n = 1（基音）</text>
     <text x="20" y="82" class="cp-label-sub">管長 L = ¼λ</text>
     <text x="565" y="73" class="cp-label-ok">✓ 第一諧音 (1f₀)</text>
@@ -3587,8 +3975,8 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
     <path d="M 150 148 C 294 114, 406 114, 550 148" class="cp-bad-solid" />
     <path d="M 150 148 C 294 182, 406 182, 550 148" class="cp-bad-solid" opacity="0.5" />
     <circle cx="150" cy="148" r="5" class="cp-node" />
-    <circle cx="550" cy="148" r="5" fill="#b85d43" stroke="#fff" stroke-width="1.5" />
-    <text x="20" y="144" class="cp-label-l" fill="#b85d43">n = 2（偶數倍）</text>
+    <circle cx="550" cy="148" r="5" fill="#c96349" stroke="var(--bg-card, #ffffff)" stroke-width="1.5" />
+    <text x="20" y="144" class="cp-label-l" style="fill: #c96349;">n = 2（偶數倍）</text>
     <text x="20" y="162" class="cp-label-sub">管長 L = ½λ</text>
     <text x="565" y="145" class="cp-label-ng">✕ 第二諧音 (2f₀) 不存在</text>
     <text x="565" y="163" class="cp-label-sub">（管口變成波節，違反物理邊界）</text>
@@ -3602,7 +3990,7 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
     <circle cx="150" cy="228" r="5" class="cp-node" />
     <circle cx="416.7" cy="228" r="5" class="cp-node" />
     <text x="416.7" y="216" class="cp-tag">N</text>
-    <text x="542" y="224" class="cp-tag" fill="#456854">波腹 A</text>
+    <text x="542" y="224" class="cp-tag" style="fill: var(--accent-sage, #456854);">波腹 A</text>
     <text x="20" y="224" class="cp-label-l">n = 3（第一泛音）</text>
     <text x="20" y="242" class="cp-label-sub">管長 L = ¾λ</text>
     <text x="565" y="233" class="cp-label-ok">✓ 第三諧音 (3f₀)</text>
@@ -3618,13 +4006,13 @@ Y_{obs} = \\left[\\frac{\\operatorname{length}(H[H = i])}{16} \\operatorname{for
     <circle cx="470" cy="308" r="5" class="cp-node" />
     <text x="310" y="296" class="cp-tag">N</text>
     <text x="470" y="296" class="cp-tag">N</text>
-    <text x="542" y="304" class="cp-tag" fill="#456854">波腹 A</text>
+    <text x="542" y="304" class="cp-tag" style="fill: var(--accent-sage, #456854);">波腹 A</text>
     <text x="20" y="304" class="cp-label-l">n = 5（第二泛音）</text>
     <text x="20" y="322" class="cp-label-sub">管長 L = ⁵⁄₄λ</text>
     <text x="565" y="313" class="cp-label-ok">✓ 第五諧音 (5f₀)</text>
 
     <text x="150" y="356" class="cp-tag">左端封閉吹嘴 (波節 N)</text>
-    <text x="530" y="356" class="cp-tag" fill="#456854">右端開放管口 (波腹 A)</text>
+    <text x="530" y="356" class="cp-tag" style="fill: var(--accent-sage, #456854);">右端開放管口 (波腹 A)</text>
   </svg>
 </div>
 
@@ -3970,7 +4358,7 @@ $$\\operatorname{tone}\\big(f(B(t)), \\; 0.3\\big)$$
 ---
 
 **二、 長曲分段接力寫法（以《春日影》為例）**
-在範本總覽打開範本 1《春日影》，展開【聲音】跟【上聲調音符】資料夾，可以看到分段接力的寫法：
+在範本總覽底部的成果展示打開《春日影》，展開【聲音】跟【上聲調音符】資料夾，可以看到分段接力的寫法：
 $$t = 0$$
 $$\\operatorname{tone}\\left(L_{111}[t], \\; T_{111}[t]\\right)$$
 $$\\operatorname{tone}\\left(L_{112}[t - 72], \\; T_{112}[t - 72]\\right)$$
@@ -3984,8 +4372,8 @@ $$\\dots$$
       `,
       tasks: [
         "1. 在空白 Desmos 輸入 $f(x) = 261.63 \\cdot 2^{\\frac{x}{12}}$、$C_{\\text{bass}} = [-12, -5, -3, -7]$ 跟 $B = C_{\\text{bass}}[\\operatorname{mod}(\\operatorname{floor}(t - 1), 4) + 1]$，拉動 $t$（從 $1$ 開始）看它怎麼在 $C_3 \\to G_3 \\to A_3 \\to F_3$ 之間循環。",
-        "2. 到範本總覽打開範本 1《春日影》，展開【聲音】資料夾，看 $L_{111}[t]$、$L_{112}[t-72]$、$L_{113}[t-144]$ 的索引偏移怎麼寫。",
-        "3. 按時間 $t$ 播放範本 1《春日影》，試著把音符資料夾「打開」跟「收起來」各播一次，感受一下順不順暢差多少。"
+        "2. 到範本總覽底部的成果展示打開《春日影》，展開【聲音】資料夾，看 $L_{111}[t]$、$L_{112}[t-72]$、$L_{113}[t-144]$ 的索引偏移怎麼寫。",
+        "3. 按時間 $t$ 播放《春日影》，試著把音符資料夾「打開」跟「收起來」各播一次，感受一下順不順暢差多少。"
       ],
       formula: `t=1
 f\\left(x\\right)=261.63\\cdot2^{\\frac{x}{12}}
